@@ -36,9 +36,11 @@ project:
     every integer point is selected), and every bounded box holds finitely
     many of them; each cell is the projection of half of a unit cube of
     the lattice at a selected point, spanned by the three signed axes of
-    its face, the eight corners of that cube being selected points; two
-    cells meet exactly in the projection of the meeting of their lattice
-    half-cubes. This formalises
+    its face, the eight corners of that cube being selected points; in
+    space that cube is the prolate golden rhombohedron (Kowalewski 1938;
+    equal edges at cos = 1/sqrt 5), so each cell is half of one, cut
+    through its centre; two cells meet exactly in the projection of the
+    meeting of their lattice half-cubes. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
@@ -680,9 +682,19 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Not every integer point is selected: a point with four nonzero coordinates is not."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.golden_rhombohedron"
+      module: "Challenge"
+      status: "proved"
+      note: "The projected unit cube of every cone is the prolate golden rhombohedron: equal edges at cos = 1/sqrt 5."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cell_rhombohedron"
+      module: "Challenge"
+      status: "proved"
+      note: "Each cell is half of a prolate golden rhombohedron, cut through its centre."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
   credits as listed under sources and as cited in the paper: Fuller (the
   jitterbug); Mackay; Kramer and Neri; Duneau and Katz; Elser; Batyrev;
-  Watanabe and Watanabe; Casagrande.
+  Watanabe and Watanabe; Casagrande; Kowalewski (the golden rhombohedra).

@@ -112,7 +112,9 @@
     "DictoHeptahedra.Networks.cells_meet_lattice",
     "DictoHeptahedra.Networks.cones_cover",
     "DictoHeptahedra.Networks.vertices_finite",
-    "DictoHeptahedra.Networks.not_all_selected"
+    "DictoHeptahedra.Networks.not_all_selected",
+    "DictoHeptahedra.Networks.golden_rhombohedron",
+    "DictoHeptahedra.Networks.cell_rhombohedron"
   ],
   "definition_names": [],
   "permitted_axioms": [

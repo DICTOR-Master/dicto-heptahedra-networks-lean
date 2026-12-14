@@ -725,4 +725,14 @@ theorem vertices_finite (R : ℝ) :
 theorem not_all_selected : (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) ∉ Sel :=
   sorry
 
+theorem golden_rhombohedron : ∀ f ∈ faces, ∀ i j : Fin 3, i ≠ j →
+    sc (f.getD i (true, 0)) ⬝ᵥ sc (f.getD i (true, 0)) = 2 + φ ∧
+      √5 * (sc (f.getD i (true, 0)) ⬝ᵥ sc (f.getD j (true, 0))) = 2 + φ :=
+  sorry
+
+theorem cell_rhombohedron (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) :
+    placeR f '' Families.piece b n = {x | ∃ t ∈ Families.piece b 0,
+      x = placeR f (fun i => (n i : ℝ)) + ∑ i : Fin 3, t i • ((2 / 3 : ℝ) • sc (f.getD i (true, 0)))} :=
+  sorry
+
 end DictoHeptahedra.Networks

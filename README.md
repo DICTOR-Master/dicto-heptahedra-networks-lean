@@ -21,7 +21,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 111 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 113 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -56,6 +56,7 @@ definitions block of `Challenge.lean`:
 | `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
 | `sel_iff`, `projR_inj`, `vertices_eq`, `vertex_proj` | Theorem 5 | The selected integer points of six-dimensional space (nonzero coordinates on the axes of one face, with its corners' signs); the projection is one to one on the integer lattice; the grid vertices of the network (the corners of the cubes of the cut grid) are exactly the projections of the selected points. |
 | `cones_cover`, `vertices_finite`, `not_all_selected` | Theorem 5 | The cones over the twenty faces cover space; every bounded box holds finitely many grid vertices; not every integer point is selected. |
+| `golden_rhombohedron`, `cell_rhombohedron` | Theorem 5 | Projected, the unit cube of every cone is the prolate golden rhombohedron (Kowalewski 1938): equal edges at cos = 1/√5; each cell is half of one, cut through its centre. |
 | `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each cell is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, the eight corners of that cube being selected points; two cells meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two cells meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
@@ -125,7 +126,7 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lea
 official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
 dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
 far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
-one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, and the proof that the cones cover space without the strict inequality at the faces.
+one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, the proof that the cones cover space without the strict inequality at the faces, and the rhombohedron's edges claimed at 60°.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

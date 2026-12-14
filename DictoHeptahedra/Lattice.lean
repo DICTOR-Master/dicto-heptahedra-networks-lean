@@ -277,4 +277,43 @@ theorem not_all_selected : (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) ∉ Sel := by
         else -(![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) k) := by decide
   exact key f hf h
 
+/-! ## The projected unit cube is the prolate golden rhombohedron -/
+
+set_option maxHeartbeats 4000000 in
+/-- **the three edges of the projected unit cube of every cone**: the signed corners of the face have equal length
+(`|e|² = 2 + φ`) and meet pairwise at `cos = 1/√5` (`√5 (e · e') = 2 + φ`), so every face of the parallelepiped is a
+golden rhombus and the parallelepiped is the prolate golden rhombohedron -/
+theorem golden_rhombohedron : ∀ f ∈ faces, ∀ i j : Fin 3, i ≠ j →
+    sc (f.getD i (true, 0)) ⬝ᵥ sc (f.getD i (true, 0)) = 2 + φ ∧
+      √5 * (sc (f.getD i (true, 0)) ⬝ᵥ sc (f.getD j (true, 0))) = 2 + φ := by
+  intro f hf i j hij
+  simp only [faces, List.mem_cons, List.not_mem_nil, or_false] at hf
+  have hs5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h5 := s5
+  rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases i <;> fin_cases j <;> simp at hij <;>
+    simp [sc, Lift.v, dotProduct, Fin.sum_univ_three, φ] <;> constructor <;> nlinarith
+
+/-- **each cell is half of a prolate golden rhombohedron**: the cell at grid point `n` is the grid vertex plus the half of
+the parallelepiped spanned by the three edges `(2/3) e` of `golden_rhombohedron`, cut through its centre -/
+theorem cell_rhombohedron (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) :
+    placeR f '' Families.piece b n = {x | ∃ t ∈ Families.piece b 0,
+      x = placeR f (fun i => (n i : ℝ)) + ∑ i : Fin 3, t i • ((2 / 3 : ℝ) • sc (f.getD i (true, 0)))} := by
+  have mem : ∀ t : Fin 3 → ℝ, (fun i => (n i : ℝ) + t i) ∈ Families.piece b n ↔ t ∈ Families.piece b 0 := by
+    intro t
+    cases b <;> simp only [Families.piece, Families.cube, Families.sig, Families.nsum, Set.mem_setOf_eq,
+      Pi.zero_apply, Int.cast_zero, zero_add] <;> constructor <;> rintro ⟨h1, h2⟩ <;>
+      refine ⟨fun i => ⟨by linarith [(h1 i).1], by linarith [(h1 i).2]⟩, by linarith⟩
+  have key : ∀ t : Fin 3 → ℝ, placeR f (fun i => (n i : ℝ) + t i) =
+      placeR f (fun i => (n i : ℝ)) + ∑ i : Fin 3, t i • ((2 / 3 : ℝ) • sc (f.getD i (true, 0))) := by
+    intro t
+    simp only [placeR_eq, cr, add_smul, Finset.sum_add_distrib, smul_add, Finset.smul_sum, smul_smul]
+    congr 1; refine Finset.sum_congr rfl fun i _ => ?_; congr 1; ring
+  ext x
+  constructor
+  · rintro ⟨u, hu, rfl⟩
+    refine ⟨fun i => u i - n i, (mem _).1 (by simpa using hu), ?_⟩
+    rw [← key]; congr 1; funext i; ring
+  · rintro ⟨t, ht, rfl⟩
+    exact ⟨_, (mem t).2 ht, key t⟩
+
 end DictoHeptahedra.Shadow

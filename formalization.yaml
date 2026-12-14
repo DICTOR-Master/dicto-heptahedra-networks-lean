@@ -29,12 +29,12 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 3, 5 and the construction in Theorem 4"
+  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 2b, 3, 5, Propositions 1, 2, 4, the count in Proposition 3, and the construction and convexity in Theorem 4"
     authors:
       - "DICTO"
-    id: "PENDING-DOI"
+    id: "doi:10.5281/zenodo.25179193"
     type: "paper"
-    location: "PENDING-DOI"
+    location: "DICTO paper #136, Version 1, 14 December 2026, Zenodo, https://doi.org/10.5281/zenodo.25179193"
     relationship: "formalizes"
     note: >-
       Theorems 1 (seams of the Platonic parents), 2 (the jitterbug twin

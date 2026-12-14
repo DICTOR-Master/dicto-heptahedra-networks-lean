@@ -89,7 +89,7 @@ definitions block of `Challenge.lean`:
 | `faces_distinct` | Theorem 5 | Each face is ±v a, ±v b, ±v c with distinct a, b, c. |
 | `ico_edge_…` (30 theorems) | Theorem 5 | The thirty edges of the twenty faces have squared length 4. |
 | `no_flat_seam` | Proposition 4 | Every plane σ = c, c > 0, of a sector passes through the inside of a piece. |
-| `rd_family_convex` | Theorem 2b | For 1 ≤ s ≤ 2, one face plane: the neighbouring apex lies on its inner side (all faces: `cubeS_convex`). |
+| `rd_family_convex` | Theorem 2b | For 1 ≤ s ≤ 2, all fourteen corners lie on the inner side of one face plane (all 24 face planes: `cubeS_convex`). |
 | `cut_grid_fills` | Proposition 1 | Every point of a cone lies in the heptahedron or the window of a cube of the grid. |
 | `same_fan` | Proposition 2 | A linear map sending a cone's corners to another's carries the grid placed by one frame onto the other's. |
 | `wall_agree` | Proposition 2 | Two cones sharing a wall place the same points on it. |

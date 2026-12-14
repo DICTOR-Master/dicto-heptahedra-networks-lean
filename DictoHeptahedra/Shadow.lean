@@ -18,9 +18,8 @@ and the projection sends `m` to `(2/3) Σ m k • v k`.
   window (frame coordinates rational) is the projection of a point of `ℚ⁶`, and the grid points of the network are the
   projections of the points of `ℤ⁶` on the coordinate faces chosen by the faces of the icosahedron.
 * `proj_inj`: the projection is one to one on `ℚ⁶` (the six vectors are independent over the rationals).
-* `incidence`: points of any two cones coincide in space exactly when their lifts coincide in six dimensions. So two
-  pieces of the network share a corner, an edge or a face exactly when their lifts do: the network is the image, one
-  to one, of pieces of the six-dimensional cubic lattice, with its incidences.
+* `incidence`: points with rational frame coordinates (every corner of every piece among them) coincide in space exactly
+  when their lifts coincide in six dimensions.
 
 With Claude (Anthropic).
 -/

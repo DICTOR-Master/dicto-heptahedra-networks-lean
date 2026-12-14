@@ -34,12 +34,12 @@ project:
     of the selected integer points (those whose nonzero coordinates lie on
     the axes of the corners of one face, each with that corner's sign; not
     every integer point is selected), and every bounded box holds finitely
-    many of them; each cell is the projection of half of a unit cube of
+    many of them; each piece is the projection of half of a unit cube of
     the lattice at a selected point, spanned by the three signed axes of
     its face, the eight corners of that cube being selected points; in
     space that cube is the prolate golden rhombohedron (Kowalewski 1938;
-    equal edges at cos = 1/sqrt 5), so each cell is half of one, cut
-    through its centre; two cells meet exactly in the projection of the
+    equal edges at cos = 1/sqrt 5), so each piece is half of one, cut
+    through its centre, and each cell is a whole one; two pieces meet exactly in the projection of the
     meeting of their lattice half-cubes. Across each of the thirty walls the
     projected cube is the oblate golden rhombohedron, so the network carries
     both rhombohedra of Ammann's three-dimensional Penrose tiling, prolate in
@@ -48,7 +48,7 @@ project:
     shared with exactly one neighbour, the arrangement of the rhombic
     hexecontahedron. At the network's edge length the two rhombohedra have
     volumes (8/27)(3 + sqrt 5) and (8/27)(1 + sqrt 5), in ratio phi, and each
-    cell has half the prolate volume, so no finite union of cells meeting
+    piece has half the prolate volume, so no finite union of pieces meeting
     pairwise in measure zero has the volume of p prolate and q >= 1 oblate
     rhombohedra. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
@@ -666,7 +666,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.cell_proj"
       module: "Challenge"
       status: "proved"
-      note: "Each cell is the projection of half of a unit cube of the lattice, at a selected point, spanned by the signed axes of its face."
+      note: "Each piece is the projection of half of a unit cube of the lattice, at a selected point, spanned by the signed axes of its face."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.latCell_corners"
       module: "Challenge"
@@ -676,7 +676,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.cells_meet_lattice"
       module: "Challenge"
       status: "proved"
-      note: "Two cells meet exactly in the projection of the meeting of their lattice half-cubes."
+      note: "Two pieces meet exactly in the projection of the meeting of their lattice half-cubes."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.cones_cover"
       module: "Challenge"
@@ -701,7 +701,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.cell_rhombohedron"
       module: "Challenge"
       status: "proved"
-      note: "Each cell is half of a prolate golden rhombohedron, cut through its centre."
+      note: "Each piece is half of a prolate golden rhombohedron, cut through its centre; each cell is a whole one."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.wall_rhombohedron"
       module: "Challenge"
@@ -761,7 +761,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.half_cells_ne"
       module: "Challenge"
       status: "proved"
-      note: "Half-cell volumes never equal p prolate + q oblate with q >= 1 (sqrt 5 irrational)."
+      note: "Volumes of pieces (half-cells) never equal p prolate + q oblate with q >= 1 (sqrt 5 irrational)."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.volume_piece"
       module: "Challenge"
@@ -781,12 +781,12 @@ alignment:
       lean: "DictoHeptahedra.Networks.volume_cell"
       module: "Challenge"
       status: "proved"
-      note: "Each cell has half the prolate volume."
+      note: "Each piece has half the prolate volume."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.cells_volume_ne"
       module: "Challenge"
       status: "proved"
-      note: "No finite union of cells meeting in measure zero has the volume of p prolate and q >= 1 oblate rhombohedra."
+      note: "No finite union of pieces meeting in measure zero has the volume of p prolate and q >= 1 oblate rhombohedra."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

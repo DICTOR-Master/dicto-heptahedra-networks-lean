@@ -102,7 +102,14 @@
     "DictoHeptahedra.Networks.cone_incidence",
     "DictoHeptahedra.Networks.cells_meet",
     "DictoHeptahedra.Networks.piece_nonneg",
-    "DictoHeptahedra.Networks.placeR_proj"
+    "DictoHeptahedra.Networks.placeR_proj",
+    "DictoHeptahedra.Networks.sel_iff",
+    "DictoHeptahedra.Networks.vertex_proj",
+    "DictoHeptahedra.Networks.projR_inj",
+    "DictoHeptahedra.Networks.vertices_eq",
+    "DictoHeptahedra.Networks.cell_proj",
+    "DictoHeptahedra.Networks.latCell_corners",
+    "DictoHeptahedra.Networks.cells_meet_lattice"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -26,12 +26,16 @@ project:
     walls continuing, each face a lattice basis.
     The icosahedron is cut out exactly by the planes of its twenty listed
     faces; its six corner vectors are independent over the whole numbers
-    and each face lies on three different axes, so the icosahedral network
-    is the image of the cubic lattice in six dimensions: every point is the
-    projection of its lift; points of the cones over any two faces meet
-    exactly when their lifts do, so cells meet in the projection of the
-    meeting of their lifts; on points with rational frame coordinates the
-    projection is one to one. This formalises
+    and each face lies on three different axes, so the projection from six
+    dimensions is one to one on the whole integer lattice. The network is
+    the projection of an explicit part of the six-dimensional cubic
+    lattice: its vertices are exactly the projections of the selected
+    integer points (those whose nonzero coordinates lie on the axes of the
+    corners of one face, each with that corner's sign); each cell is the
+    projection of half of a unit cube of the lattice at a selected point,
+    spanned by the three signed axes of its face, with selected corners;
+    two cells meet exactly in the projection of the meeting of their
+    lattice half-cubes. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
@@ -623,6 +627,41 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Every real point of every cone is the projection of its lift."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.sel_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Which integer points of six-dimensional space are selected: nonzero coordinates on the axes of one face, with its corners' signs."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.projR_inj"
+      module: "Challenge"
+      status: "proved"
+      note: "The projection is one to one on the six-dimensional integer lattice."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.vertices_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "The vertices of the network are exactly the projections of the selected integer points."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.vertex_proj"
+      module: "Challenge"
+      status: "proved"
+      note: "Every grid vertex is the projection of its selected integer point."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cell_proj"
+      module: "Challenge"
+      status: "proved"
+      note: "Each cell is the projection of half of a unit cube of the lattice, at a selected point, spanned by the signed axes of its face."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.latCell_corners"
+      module: "Challenge"
+      status: "proved"
+      note: "The corners of that lattice cube are selected points."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cells_meet_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "Two cells meet exactly in the projection of the meeting of their lattice half-cubes."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

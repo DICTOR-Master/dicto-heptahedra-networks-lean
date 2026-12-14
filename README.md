@@ -20,7 +20,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 101 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 108 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -31,7 +31,7 @@ definitions block of `Challenge.lean`:
   union of the cubes of a set of whole-number points).
 - `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
 - `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (two sectors across a wall, far corners on opposite sides).
-- `place`, `lift`, `proj` (a point of the network by its rational frame coordinates, its lift to six dimensions, the projection back); `placeR`, `liftR` (the same for real frame coordinates).
+- `place`, `lift`, `proj` (a point of the network by its rational frame coordinates, its lift to six dimensions, the projection back); `placeR`, `liftR` (the same for real frame coordinates); `projR`, `axis`, `sel`, `Sel`, `latCell` (the real projection, the signed unit vectors, the selected integer points and the lattice half-cubes).
 - `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; a closed surface), `Tie`, `Break` (the
   lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
   with their triangles.
@@ -53,6 +53,8 @@ definitions block of `Challenge.lean`:
 | `cube_rd_classify`, `cube_rd_one_lattice_iff` | Theorem 2b | For 1 ≤ s ≤ 2: every wall continues exactly at s = 2, and all sectors span one lattice exactly at s = 2. |
 | `cubeS_convex` | Theorem 2b | For 1 ≤ s ≤ 2 every corner lies on the inner side of every face plane. |
 | `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
+| `sel_iff`, `projR_inj`, `vertices_eq`, `vertex_proj` | Theorem 5 | The selected integer points of six-dimensional space (nonzero coordinates on the axes of one face, with its corners' signs); the projection is one to one on the integer lattice; the vertices of the network are exactly the projections of the selected points. |
+| `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each cell is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, with selected corners; two cells meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two cells meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
@@ -121,7 +123,7 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lea
 official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
 dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
 far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
-one, and the cone incidence proof without the cones.
+one, the cone incidence proof without the cones, and the proof of which points are selected without the corners' signs.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

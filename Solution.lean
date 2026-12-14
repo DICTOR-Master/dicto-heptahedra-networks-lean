@@ -12,6 +12,7 @@ public import DictoHeptahedra.Tied
 public import DictoHeptahedra.Walls
 public import DictoHeptahedra.Shadow
 public import DictoHeptahedra.Cones
+public import DictoHeptahedra.Lattice
 
 @[expose] public section
 
@@ -363,5 +364,35 @@ theorem piece_nonneg (b : Bool) {n : Fin 3 → ℤ} (hn : ∀ k, 0 ≤ n k) : �
 theorem placeR_proj (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) :
     placeR f u = (2 / 3 : ℝ) • ∑ k, liftR f u k • v k :=
   @_root_.DictoHeptahedra.Shadow.placeR_proj f u
+
+theorem sel_iff (m : Fin 6 → ℤ) : m ∈ Sel ↔ ∃ f ∈ faces, ∀ k, m k ≠ 0 →
+    ∃ i : Fin 3, (f.getD i (true, 0)).2 = k ∧ 0 < (if (f.getD i (true, 0)).1 then m k else -m k) :=
+  by apply @_root_.DictoHeptahedra.Shadow.sel_iff <;> assumption
+
+theorem vertex_proj (f : List (Bool × Fin 6)) (n : Fin 3 → ℤ) :
+    placeR f (fun i => (n i : ℝ)) = projR (fun k => (sel f n k : ℝ)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.vertex_proj <;> assumption
+
+theorem projR_inj {m m' : Fin 6 → ℤ} (h : projR (fun k => (m k : ℝ)) = projR (fun k => (m' k : ℝ))) : m = m' :=
+  by apply @_root_.DictoHeptahedra.Shadow.projR_inj <;> assumption
+
+theorem vertices_eq :
+    {x | ∃ f ∈ faces, ∃ n : Fin 3 → ℤ, (∀ i, 0 ≤ n i) ∧ x = placeR f (fun i => (n i : ℝ))} =
+      (fun m : Fin 6 → ℤ => projR (fun k => (m k : ℝ))) '' Sel :=
+  by apply @_root_.DictoHeptahedra.Shadow.vertices_eq <;> assumption
+
+theorem cell_proj (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) :
+    placeR f '' Families.piece b n = projR '' latCell f b n :=
+  by apply @_root_.DictoHeptahedra.Shadow.cell_proj <;> assumption
+
+theorem latCell_corners {f : List (Bool × Fin 6)} (hf : f ∈ faces) {n : Fin 3 → ℤ} (hn : ∀ i, 0 ≤ n i)
+    (δ : Fin 3 → ℤ) (hδ : ∀ i, δ i = 0 ∨ δ i = 1) :
+    sel f (n + δ) ∈ Sel ∧ sel f (n + δ) = sel f n + ∑ i : Fin 3, δ i • axis (f.getD i (true, 0)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.latCell_corners <;> assumption
+
+theorem cells_meet_lattice {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) (b c : Bool)
+    {n m : Fin 3 → ℤ} (hn : ∀ i, 0 ≤ n i) (hm : ∀ i, 0 ≤ m i) :
+    placeR f '' Families.piece b n ∩ placeR g '' Families.piece c m = projR '' (latCell f b n ∩ latCell g c m) :=
+  by apply @_root_.DictoHeptahedra.Shadow.cells_meet_lattice <;> assumption
 
 end DictoHeptahedra.Networks

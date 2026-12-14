@@ -163,6 +163,23 @@ noncomputable def placeR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 3 
 noncomputable def liftR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 6 → ℝ := fun k =>
   ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
 
+/-- the projection of real six-dimensional space -/
+noncomputable def projR (m : Fin 6 → ℝ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, m k • v k
+
+/-- the signed unit vector of six-dimensional space on the axis of a corner -/
+def axis (c : Bool × Fin 6) : Fin 6 → ℤ := fun k => if c.2 = k then (if c.1 then 1 else -1) else 0
+
+/-- the integer point selected by the face `f` and the grid point `n` -/
+def sel (f : List (Bool × Fin 6)) (n : Fin 3 → ℤ) : Fin 6 → ℤ := ∑ i : Fin 3, n i • axis (f.getD i (true, 0))
+
+/-- the selected integer points: whole-number combinations, with coefficients `≥ 0`, of the three signed axes of a face -/
+def Sel : Set (Fin 6 → ℤ) := {m | ∃ f ∈ faces, ∃ n : Fin 3 → ℤ, (∀ i, 0 ≤ n i) ∧ m = sel f n}
+
+/-- half of the unit cube of the six-dimensional cubic lattice at `sel f n` spanned by the three signed axes of `f`,
+cut as the piece `b` -/
+def latCell (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) : Set (Fin 6 → ℝ) :=
+  {y | ∃ t ∈ Families.piece b 0, y = (fun k => (sel f n k : ℝ)) + ∑ i : Fin 3, t i • (fun k => (axis (f.getD i (true, 0)) k : ℝ))}
+
 end Shadow
 
 namespace Walls

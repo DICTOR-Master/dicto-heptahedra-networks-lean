@@ -96,6 +96,45 @@ theorem jitterbug_edge_seam {t : ℝ} (ht : 1 < t) : Seam ![0, 1, t] ![t, 0, 1] 
     have := mul_le_mul_of_nonneg_right hj' hpos.le
     linarith
 
+/-! ## The second twin pair: cube to rhombic dodecahedron (Fable review, 14 Dec; DICTO: "highly important finding")
+
+The cube's six face centres moved out to `(s, 0, 0)` and its permutations, the corners `(±1, ±1, ±1)` fixed. At `s = 1` the cube
+(its in-face walls continue, its edge walls are seams: `cube_inface_same`, `cube_edge_seam`); for `1 < s < 2` every wall is a seam;
+at `s = 2` the parent is the rhombic dodecahedron and every wall continues. -/
+
+/-- Rhombic dodecahedron (`s = 2`), wall inside a former face: `X` the moved face centre, `Y` a corner, `Z, Z'` its neighbours. -/
+theorem rd_inface_same : SameLattice ![2, 0, 0] ![1, 1, 1] ![1, -1, 1] ![1, 1, -1] :=
+  ⟨1, 0, by ext a; fin_cases a <;> norm_num⟩
+
+/-- Rhombic dodecahedron (`s = 2`), wall across a former cube edge: `X, Y` the edge ends, `Z, Z'` the two moved face centres. -/
+theorem rd_edge_same : SameLattice ![1, 1, 1] ![1, 1, -1] ![2, 0, 0] ![0, 2, 0] :=
+  ⟨1, 1, by ext a; fin_cases a <;> norm_num⟩
+
+/-- Between the cube and the rhombic dodecahedron (`1 < s < 2`): the wall inside a former face is a seam. -/
+theorem cube_rd_inface_seam {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : Seam ![s, 0, 0] ![1, 1, 1] ![1, -1, 1] ![1, 1, -1] := by
+  rintro ⟨i, j, k, h⟩
+  obtain ⟨h0, h1', h2'⟩ := comps h
+  simp at h0 h1' h2'
+  have hj : (j : ℝ) = 0 := by linarith
+  have hk : (k : ℝ) = -1 := by linarith
+  have his : (i : ℝ) * s = 2 := by rw [hj, hk] at h0; linarith
+  rcases le_or_gt i 1 with hi | hi
+  · have : (i : ℝ) ≤ 1 := by exact_mod_cast hi
+    nlinarith
+  · have : (2 : ℝ) ≤ i := by exact_mod_cast hi
+    nlinarith
+
+/-- Between the cube and the rhombic dodecahedron (`1 < s < 2`): the wall across a former cube edge is a seam. -/
+theorem cube_rd_edge_seam {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : Seam ![1, 1, 1] ![1, 1, -1] ![s, 0, 0] ![0, s, 0] := by
+  rintro ⟨i, j, k, h⟩
+  obtain ⟨h0, h1', h2'⟩ := comps h
+  simp at h0 h1' h2'
+  have hij : (i : ℝ) = j := by linarith
+  have hs : (2 : ℝ) * i = s := by rw [← hij] at h1'; linarith
+  have a1 : (1 : ℤ) < 2 * i := by exact_mod_cast (by linarith : (1 : ℝ) < 2 * (i : ℝ))
+  have a2 : 2 * i < (2 : ℤ) := by exact_mod_cast (by linarith : 2 * (i : ℝ) < 2)
+  omega
+
 /-- The golden ratio exceeds one. -/
 lemma one_lt_phi : (1 : ℝ) < (1 + √5) / 2 := by
   have : (1 : ℝ) < √5 := by

@@ -36,6 +36,18 @@ theorem jitterbug_square_seam {t : ℝ} (ht : 1 < t) : Seam ![0, 1, t] ![0, -1, 
 theorem jitterbug_edge_seam {t : ℝ} (ht : 1 < t) : Seam ![0, 1, t] ![t, 0, 1] ![1, t, 0] ![0, -1, t] :=
   @_root_.DictoHeptahedra.Seams.jitterbug_edge_seam t ht
 
+theorem rd_inface_same : SameLattice ![2, 0, 0] ![1, 1, 1] ![1, -1, 1] ![1, 1, -1] :=
+  @_root_.DictoHeptahedra.Seams.rd_inface_same
+
+theorem rd_edge_same : SameLattice ![1, 1, 1] ![1, 1, -1] ![2, 0, 0] ![0, 2, 0] :=
+  @_root_.DictoHeptahedra.Seams.rd_edge_same
+
+theorem cube_rd_inface_seam {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : Seam ![s, 0, 0] ![1, 1, 1] ![1, -1, 1] ![1, 1, -1] :=
+  @_root_.DictoHeptahedra.Seams.cube_rd_inface_seam s h1 h2
+
+theorem cube_rd_edge_seam {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : Seam ![1, 1, 1] ![1, 1, -1] ![s, 0, 0] ![0, s, 0] :=
+  @_root_.DictoHeptahedra.Seams.cube_rd_edge_seam s h1 h2
+
 theorem icosahedron_seam :
     Seam ![0, 1, (1 + √5) / 2] ![0, -1, (1 + √5) / 2] ![(1 + √5) / 2, 0, 1] ![-((1 + √5) / 2), 0, 1] :=
   @_root_.DictoHeptahedra.Seams.icosahedron_seam

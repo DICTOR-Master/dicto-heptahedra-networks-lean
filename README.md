@@ -1,6 +1,6 @@
 # The DICTO Heptahedra Networks in Lean
 
-A Lean 4 / Mathlib formalisation of Theorems 1, 2, 3 and 5, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
 (Cuboctahedral and Icosahedral: Seams, Shells and Families).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
@@ -18,7 +18,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 54 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 58 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -42,6 +42,10 @@ definitions block of `Challenge.lean`:
 | `jitterbug_square_seam` | Theorem 2 | Every t > 1 on the jitterbug path: the wall inside a square of the cuboctahedron is a seam. |
 | `jitterbug_edge_seam` | Theorem 2 | Every t > 1 on the jitterbug path: the edge wall is a seam. |
 | `icosahedron_seam` | Theorems 1, 2 | Icosahedron (the jitterbug at t = φ): a seam. |
+| `rd_inface_same` | Theorem 2b | Rhombic dodecahedron (the cube's face centres moved to (2, 0, 0)), wall inside a former face: the lattice continues. |
+| `rd_edge_same` | Theorem 2b | Rhombic dodecahedron, wall across a former cube edge: the lattice continues. |
+| `cube_rd_inface_seam` | Theorem 2b | Every s with 1 < s < 2 (face centres at (s, 0, 0)): the wall inside a former face is a seam. |
+| `cube_rd_edge_seam` | Theorem 2b | Every s with 1 < s < 2: the wall across a former cube edge is a seam. |
 | `dodecahedron_inface_seam` | Theorem 1 | Dodecahedron, wall inside a face: a seam. |
 | `dodecahedron_edge_seam` | Theorem 1 | Dodecahedron, edge wall: a seam. |
 | `H_imp_W` | Theorem 3 | A convex union of at least two pieces that holds the heptahedron of a cube holds its window. |
@@ -76,7 +80,7 @@ python3 scripts/compare_statements.py
 bash scripts/verify-comparator.sh
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems,
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 58 theorems,
 and the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
 run on the entry's Lean files, identical in this commit).
 

@@ -1,16 +1,18 @@
 # The DICTO Heptahedra Networks in Lean
 
-A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in Proposition 3, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3, 4 and 5, Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
 (Cuboctahedral and Icosahedral: Seams, Shells and Families).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
 (DICTO, #126, doi:10.5281/zenodo.24698637); inside the cone over each face the cells follow one lattice, the cut cube grid. New
-here, machine-checked: the whole-number test across every wall of the five Platonic parents and the cuboctahedron (where the
-lattice continues, where it breaks into a seam); Fuller's jitterbug path from the cuboctahedron, where every wall continues, to the
-icosahedron, where every wall is a seam, with every wall a seam for every t > 1 (one network, two lattices); the families inside
-a sector (a convex union of at least two pieces of the cut cube grid is a box of whole cells); a reshaped pentagonal bipyramid
-whose fifteen walls all continue; and the icosahedron as the shadow of the cubic lattice in six dimensions (its six corner vectors
-independent over the whole numbers, each face on three different axes). The cut-and-project picture of icosahedral quasicrystals
+here, machine-checked: every wall of the five Platonic parents and of the cuboctahedron and rhombic dodecahedron decided by
+the whole-number test (the lattice continues, or the wall is a seam both ways), with each parent a closed surface of triangles
+and one wall per edge; Fuller's jitterbug path from the cuboctahedron, where every wall continues and all sectors share one
+lattice, to the icosahedron, with every wall a seam for every t > 1 (one network, two lattices), and the second pair, cube to
+rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
+boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
+fifteen walls all continue; and the icosahedral network as the shadow of the cubic lattice in six dimensions (every point the
+projection of its lift, the projection one to one, points meeting exactly when their lifts do). The cut-and-project picture of icosahedral quasicrystals
 is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
@@ -18,7 +20,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 68 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 89 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -28,11 +30,30 @@ definitions block of `Challenge.lean`:
   plane `x + y + z = n0 + n1 + n2 + 3/2`: the heptahedron and its window), `K S` (the union of a finite set of pieces), `U T` (the
   union of the cubes of a set of whole-number points).
 - `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
+- `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (two sectors across a wall, far corners on opposite sides).
+- `place`, `lift`, `proj` (a point of the network by its frame coordinates, its lift to six dimensions, the projection back).
+- `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; a closed surface), `Tie`, `Break` (the
+  lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
+  with their triangles.
+
+`CLAIMS.md` maps every claim of the paper to the theorems that prove it, with what is not formalised.
 
 ## Correspondence with the paper
 
 | Lean theorem (`DictoHeptahedra.Networks.`) | Paper | Statement |
 |---|---|---|
+| `tetra_every_wall`, `octa_every_wall` | Theorem 1 | Every wall of the tetrahedron (6) and octahedron (12): the lattice continues. |
+| `cube_every_wall` | Theorem 1 | Every wall of the cube (36): the 12 edges are seams both ways, the 24 walls inside the faces continue. |
+| `icosahedron_every_wall`, `dodecahedron_every_wall` | Theorem 1 | Every wall of the icosahedron (30) and dodecahedron (90) is a seam both ways. |
+| `tetra_one_lattice`, `octa_one_lattice` | Theorem 1 | All sectors of the tetrahedron, of the octahedron, span one lattice. |
+| `walls_closed`, `walls_count` | Theorem 1 | Each parent is a closed surface of triangles; 6, 12, 36, 30 and 90 walls. |
+| `cuboct_every_wall`, `cuboct_one_lattice` | Theorem 2 | At t = 1 every one of the 30 walls continues; all twenty sectors span one lattice. |
+| `jitterbug_every_wall` | Theorem 2 | For every t > 1 every one of the 30 walls is a seam both ways. |
+| `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
+| `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |
+| `convex_iff` | Theorem 3 | The convex unions of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
+| `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice; a parent ties exactly when all its sectors do. |
+| `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point is the projection of its lift; the projection is one to one; points coincide exactly when their lifts do. |
 | `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |
 | `octahedron_same` | Theorem 1 | Octahedron, edge wall: the lattice continues ((i, j) = (0, 0)). |
 | `cube_inface_same` | Theorem 1 | Cube, wall inside a face: the lattice continues ((i, j) = (2, 0)). |
@@ -75,8 +96,9 @@ definitions block of `Challenge.lean`:
 
 ## Scope
 
-Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), and the
-classification of smooth Fano 3-polytopes used in Theorem 4 (Batyrev 1999; Watanabe and Watanabe 1982), which is cited.
+Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), the identification
+of the single lattices as face-centred cubic (t = 1) and body-centred cubic (s = 2), and the classification of smooth Fano
+3-polytopes used in Theorem 4 (Batyrev 1999; Watanabe and Watanabe 1982), which is cited.
 
 ## Checking
 
@@ -89,8 +111,8 @@ python3 scripts/compare_statements.py
 bash scripts/verify-comparator.sh
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 68 theorems,
-and the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) are run by the
+official Palomar workflow; the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
 run on the entry's Lean files, identical in this commit).
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper

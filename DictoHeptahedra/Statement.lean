@@ -115,6 +115,126 @@ noncomputable def faceSum (f : List (Bool × Fin 6)) : Fin 3 → ℝ := (f.map s
 
 end Props
 
+namespace Walls
+
+open Seams
+
+variable {n : ℕ}
+
+/-- The corner of an oriented triangle opposite its directed edge `a → b`, if it has that edge. -/
+def apex (a b : Fin n) : Fin n × Fin n × Fin n → Option (Fin n)
+  | ⟨x, y, z⟩ => if x = a ∧ y = b then some z else if y = a ∧ z = b then some x else if z = a ∧ x = b then some y else none
+
+/-- The walls of a surface of oriented triangles, one for each edge `a < b`: `(a, b, c, d)`, with `c` the third corner of
+the triangle on this side and `d` that of the triangle across. -/
+def walls (T : List (Fin n × Fin n × Fin n)) : List (Fin n × Fin n × Fin n × Fin n) :=
+  T.flatMap fun ⟨x, y, z⟩ => [(x, y, z), (y, z, x), (z, x, y)].filterMap fun ⟨a, b, c⟩ =>
+    if a < b then ((T.filterMap (apex b a)).head?).map fun d => (a, b, c, d) else none
+
+/-- A closed surface: every directed edge of every triangle is met exactly once the other way. -/
+def closed (T : List (Fin n × Fin n × Fin n)) : Bool :=
+  T.all fun ⟨x, y, z⟩ => [(x, y), (y, z), (z, x)].all fun ⟨a, b⟩ => (T.filterMap (apex b a)).length == 1
+
+/-- The lattice continues across the wall `w` of the parent with corners `p`. -/
+def Tie (p : Fin n → Fin 3 → ℝ) (w : Fin n × Fin n × Fin n × Fin n) : Prop :=
+  SameLattice (p w.1) (p w.2.1) (p w.2.2.1) (p w.2.2.2)
+
+/-- The wall `w` is a seam both ways: neither sector's lattice holds the other's far corner. -/
+def Break (p : Fin n → Fin 3 → ℝ) (w : Fin n × Fin n × Fin n × Fin n) : Prop :=
+  Seam (p w.1) (p w.2.1) (p w.2.2.1) (p w.2.2.2) ∧ Seam (p w.1) (p w.2.1) (p w.2.2.2) (p w.2.2.1)
+
+/-- The tetrahedron. -/
+def tetra : Fin 4 → Fin 3 → ℝ := ![![1, 1, 1],
+    ![1, -1, -1],
+    ![-1, 1, -1],
+    ![-1, -1, 1]]
+
+def tetraTris : List (Fin 4 × Fin 4 × Fin 4) := [(2, 0, 1), (1, 0, 3), (3, 0, 2), (2, 1, 3)]
+
+/-- The octahedron. -/
+def octa : Fin 6 → Fin 3 → ℝ := ![![1, 0, 0],
+    ![-1, 0, 0],
+    ![0, 1, 0],
+    ![0, -1, 0],
+    ![0, 0, 1],
+    ![0, 0, -1]]
+
+def octaTris : List (Fin 6 × Fin 6 × Fin 6) := [(4, 0, 2), (2, 0, 5), (3, 0, 4), (5, 0, 3), (2, 1, 4), (5, 1, 2), (4, 1, 3), (3, 1, 5)]
+
+/-- The cube's corners `0 … 7` and its face centres `8 … 13` moved out to distance `s`: `s = 1` the cube coned from its
+face centres, `s = 2` the rhombic dodecahedron. -/
+def cubeS (s : ℝ) : Fin 14 → Fin 3 → ℝ := ![![1, 1, 1],
+    ![1, 1, -1],
+    ![1, -1, 1],
+    ![1, -1, -1],
+    ![-1, 1, 1],
+    ![-1, 1, -1],
+    ![-1, -1, 1],
+    ![-1, -1, -1],
+    ![s, 0, 0],
+    ![-s, 0, 0],
+    ![0, s, 0],
+    ![0, -s, 0],
+    ![0, 0, s],
+    ![0, 0, -s]]
+
+def cubeTris : List (Fin 14 × Fin 14 × Fin 14) := [(8, 1, 0), (8, 0, 2), (8, 2, 3), (8, 3, 1), (9, 6, 4), (9, 4, 5), (9, 5, 7), (9, 7, 6), (10, 4, 0), (10, 0, 1), (10, 1, 5), (10, 5, 4), (11, 3, 2), (11, 2, 6), (11, 6, 7), (11, 7, 3), (12, 2, 0), (12, 0, 4), (12, 4, 6), (12, 6, 2), (13, 5, 1), (13, 1, 3), (13, 3, 7), (13, 7, 5)]
+
+/-- Fuller's movement: corners `(0, ±1, ±t)` and cyclic shifts, each square split along Fuller's diagonal; `t = 1` the
+cuboctahedron, `t = φ` the icosahedron. -/
+def jit (t : ℝ) : Fin 12 → Fin 3 → ℝ := ![![0, 1, t],
+    ![0, 1, -t],
+    ![0, -1, t],
+    ![0, -1, -t],
+    ![t, 0, 1],
+    ![t, 0, -1],
+    ![-t, 0, 1],
+    ![-t, 0, -1],
+    ![1, t, 0],
+    ![1, -t, 0],
+    ![-1, t, 0],
+    ![-1, -t, 0]]
+
+def jitTris : List (Fin 12 × Fin 12 × Fin 12) := [(4, 0, 2), (2, 0, 6), (8, 0, 4), (6, 0, 10), (10, 0, 8), (3, 1, 5), (7, 1, 3), (5, 1, 8), (10, 1, 7), (8, 1, 10), (4, 2, 9), (11, 2, 6), (9, 2, 11), (9, 3, 5), (7, 3, 11), (11, 3, 9), (8, 4, 5), (5, 4, 9), (7, 6, 10), (11, 6, 7)]
+
+/-- The dodecahedron: corners `0 … 19`, face centres `20 … 31`. -/
+noncomputable def dodeca : Fin 32 → Fin 3 → ℝ := ![![1, 1, 1],
+    ![1, 1, -1],
+    ![1, -1, 1],
+    ![1, -1, -1],
+    ![-1, 1, 1],
+    ![-1, 1, -1],
+    ![-1, -1, 1],
+    ![-1, -1, -1],
+    ![0, -1/2 + √5/2, 1/2 + √5/2],
+    ![0, -1/2 + √5/2, -√5/2 - 1/2],
+    ![0, 1/2 - √5/2, 1/2 + √5/2],
+    ![0, 1/2 - √5/2, -√5/2 - 1/2],
+    ![1/2 + √5/2, 0, -1/2 + √5/2],
+    ![-√5/2 - 1/2, 0, -1/2 + √5/2],
+    ![1/2 + √5/2, 0, 1/2 - √5/2],
+    ![-√5/2 - 1/2, 0, 1/2 - √5/2],
+    ![-1/2 + √5/2, 1/2 + √5/2, 0],
+    ![-1/2 + √5/2, -√5/2 - 1/2, 0],
+    ![1/2 - √5/2, 1/2 + √5/2, 0],
+    ![1/2 - √5/2, -√5/2 - 1/2, 0],
+    ![1/2 + 3*√5/10, √5/10 + 1/2, 0],
+    ![√5/10 + 1/2, 0, 1/2 + 3*√5/10],
+    ![0, 1/2 + 3*√5/10, √5/10 + 1/2],
+    ![√5/10 + 1/2, 0, -3*√5/10 - 1/2],
+    ![0, 1/2 + 3*√5/10, -1/2 - √5/10],
+    ![1/2 + 3*√5/10, -1/2 - √5/10, 0],
+    ![0, -3*√5/10 - 1/2, √5/10 + 1/2],
+    ![0, -3*√5/10 - 1/2, -1/2 - √5/10],
+    ![-3*√5/10 - 1/2, √5/10 + 1/2, 0],
+    ![-1/2 - √5/10, 0, 1/2 + 3*√5/10],
+    ![-1/2 - √5/10, 0, -3*√5/10 - 1/2],
+    ![-3*√5/10 - 1/2, -1/2 - √5/10, 0]]
+
+def dodecaTris : List (Fin 32 × Fin 32 × Fin 32) := [(20, 1, 16), (20, 16, 0), (20, 0, 12), (20, 12, 14), (20, 14, 1), (21, 2, 12), (21, 12, 0), (21, 0, 8), (21, 8, 10), (21, 10, 2), (22, 4, 8), (22, 8, 0), (22, 0, 16), (22, 16, 18), (22, 18, 4), (23, 11, 9), (23, 9, 1), (23, 1, 14), (23, 14, 3), (23, 3, 11), (24, 18, 16), (24, 16, 1), (24, 1, 9), (24, 9, 5), (24, 5, 18), (25, 14, 12), (25, 12, 2), (25, 2, 17), (25, 17, 3), (25, 3, 14), (26, 19, 17), (26, 17, 2), (26, 2, 10), (26, 10, 6), (26, 6, 19), (27, 7, 11), (27, 11, 3), (27, 3, 17), (27, 17, 19), (27, 19, 7), (28, 15, 13), (28, 13, 4), (28, 4, 18), (28, 18, 5), (28, 5, 15), (29, 10, 8), (29, 8, 4), (29, 4, 13), (29, 13, 6), (29, 6, 10), (30, 7, 15), (30, 15, 5), (30, 5, 9), (30, 9, 11), (30, 11, 7), (31, 7, 19), (31, 19, 6), (31, 6, 13), (31, 13, 15), (31, 15, 7)]
+
+end Walls
+
 end DictoHeptahedra
 
 -- END DEFINITIONS

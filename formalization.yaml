@@ -34,7 +34,7 @@ sources:
       - "DICTO"
     id: "doi:10.5281/zenodo.25179193"
     type: "paper"
-    location: "DICTO paper #136, Version 1, 14 December 2026, Zenodo, https://doi.org/10.5281/zenodo.25179193"
+    location: "https://doi.org/10.5281/zenodo.25179193"
     relationship: "formalizes"
     note: >-
       Theorems 1 (seams of the Platonic parents), 2 (the jitterbug twin

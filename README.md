@@ -12,7 +12,7 @@ lattice, to the icosahedron, with every wall a seam for every t > 1 (one network
 rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
 boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of the cubic lattice in six dimensions (every point the
-projection of its lift, the projection one to one, points meeting exactly when their lifts do). The cut-and-project picture of icosahedral quasicrystals
+projection of its lift, the projection one to one on rational points, points coinciding exactly when their lifts do); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
 is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
@@ -20,7 +20,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 89 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 97 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -49,11 +49,16 @@ definitions block of `Challenge.lean`:
 | `walls_closed`, `walls_count` | Theorem 1 | Each parent is a closed surface of triangles; 6, 12, 36, 30 and 90 walls. |
 | `cuboct_every_wall`, `cuboct_one_lattice` | Theorem 2 | At t = 1 every one of the 30 walls continues; all twenty sectors span one lattice. |
 | `jitterbug_every_wall` | Theorem 2 | For every t > 1 every one of the 30 walls is a seam both ways. |
+| `jitterbug_classify`, `jitterbug_one_lattice_iff` | Theorem 2 | For t ≥ 1: every wall continues exactly at t = 1, and all sectors span one lattice exactly at t = 1. |
+| `cube_rd_classify`, `cube_rd_one_lattice_iff` | Theorem 2b | For 1 ≤ s ≤ 2: every wall continues exactly at s = 2, and all sectors span one lattice exactly at s = 2. |
+| `cubeS_convex` | Theorem 2b | For 1 ≤ s ≤ 2 every corner lies on the inner side of every face plane. |
+| `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
+| `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
 | `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |
 | `convex_iff` | Theorem 3 | The convex unions of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
 | `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice; a parent ties exactly when all its sectors do. |
-| `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point is the projection of its lift; the projection is one to one; points coincide exactly when their lifts do. |
+| `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point with rational frame coordinates (every corner of every cell among them) is the projection of its lift; the projection is one to one; such points coincide exactly when their lifts do. |
 | `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |
 | `octahedron_same` | Theorem 1 | Octahedron, edge wall: the lattice continues ((i, j) = (0, 0)). |
 | `cube_inface_same` | Theorem 1 | Cube, wall inside a face: the lattice continues ((i, j) = (2, 0)). |
@@ -84,8 +89,8 @@ definitions block of `Challenge.lean`:
 | `faces_distinct` | Theorem 5 | Each face is ±v a, ±v b, ±v c with distinct a, b, c. |
 | `ico_edge_…` (30 theorems) | Theorem 5 | The thirty edges of the twenty faces have squared length 4. |
 | `no_flat_seam` | Proposition 4 | Every plane σ = c, c > 0, of a sector passes through the inside of a piece. |
-| `rd_family_convex` | Theorem 2b | For 1 ≤ s ≤ 2 the parent with face centres at (s, 0, 0) is convex. |
-| `cut_grid_fills` | Proposition 1 | Every point of a cone lies in a unit cube of the grid, in its heptahedron or its window. |
+| `rd_family_convex` | Theorem 2b | For 1 ≤ s ≤ 2, one face plane: the neighbouring apex lies on its inner side (all faces: `cubeS_convex`). |
+| `cut_grid_fills` | Proposition 1 | Every point of a cone lies in the heptahedron or the window of a cube of the grid. |
 | `same_fan` | Proposition 2 | A linear map sending a cone's corners to another's carries the grid placed by one frame onto the other's. |
 | `wall_agree` | Proposition 2 | Two cones sharing a wall place the same points on it. |
 | `shell_count` | Proposition 3 | Shell s has T(s + 1) = (s + 1)(s + 2)/2 hexagons per cone. |

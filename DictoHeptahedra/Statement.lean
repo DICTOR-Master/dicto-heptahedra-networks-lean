@@ -239,6 +239,11 @@ def jit (t : ℝ) : Fin 12 → Fin 3 → ℝ := ![![0, 1, t],
 
 def jitTris : List (Fin 12 × Fin 12 × Fin 12) := [(4, 0, 2), (2, 0, 6), (8, 0, 4), (6, 0, 10), (10, 0, 8), (3, 1, 5), (7, 1, 3), (5, 1, 8), (10, 1, 7), (8, 1, 10), (4, 2, 9), (11, 2, 6), (9, 2, 11), (9, 3, 5), (7, 3, 11), (11, 3, 9), (8, 4, 5), (5, 4, 9), (7, 6, 10), (11, 6, 7)]
 
+/-- The corners of `jit t` as signed axes `±v k` of the six-dimensional lift (`t = φ`). -/
+def jv : Fin 12 → Bool × Fin 6 :=
+  ![(true, 0), (false, 1), (true, 1), (false, 0), (true, 4), (true, 5), (false, 5), (false, 4), (true, 2), (false, 3),
+    (true, 3), (false, 2)]
+
 /-- The dodecahedron: corners `0 … 19`, face centres `20 … 31`. -/
 noncomputable def dodeca : Fin 32 → Fin 3 → ℝ := ![![1, 1, 1],
     ![1, 1, -1],

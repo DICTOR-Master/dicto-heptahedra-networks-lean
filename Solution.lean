@@ -216,9 +216,9 @@ theorem rd_family_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) :
       p 0 + (s - 1) * p 1 ≤ s :=
   _root_.DictoHeptahedra.Props.rd_family_convex h1 h2
 
-theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) : ∃ n : Fin 3 → ℕ, (∀ k, (n k : ℝ) ≤ x k ∧ x k ≤ n k + 1) ∧
-    (x 0 + x 1 + x 2 ≤ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ∨ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ≤ x 0 + x 1 + x 2) :=
-  _root_.DictoHeptahedra.Props.cut_grid_fills x hx
+theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) :
+    ∃ n : Fin 3 → ℤ, (∀ k, 0 ≤ n k) ∧ (x ∈ Families.piece true n ∨ x ∈ Families.piece false n) :=
+  @_root_.DictoHeptahedra.Props.cut_grid_fills x hx
 
 theorem same_fan (L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) {X Y Z X' Y' Z' : Fin 3 → ℝ} (hX : L X = X') (hY : L Y = Y') (hZ : L Z = Z')
     (S : Set (Fin 3 → ℝ)) : L '' (frame X Y Z '' S) = frame X' Y' Z' '' S :=
@@ -319,5 +319,32 @@ theorem cuboct_one_lattice : ∀ t ∈ jitTris, ∀ t' ∈ jitTris,
 theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
     lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
   @_root_.DictoHeptahedra.Walls.rd_one_lattice
+
+theorem jitterbug_classify {t : ℝ} (ht : 1 ≤ t) : (∀ w ∈ walls jitTris, Tie (jit t) w) ↔ t = 1 :=
+  by apply @_root_.DictoHeptahedra.Walls.jitterbug_classify <;> assumption
+
+theorem jitterbug_one_lattice_iff {t : ℝ} (ht : 1 ≤ t) : (∀ a ∈ jitTris, ∀ b ∈ jitTris,
+    lat (jit t a.1) (jit t a.2.1) (jit t a.2.2) = lat (jit t b.1) (jit t b.2.1) (jit t b.2.2)) ↔ t = 1 :=
+  by apply @_root_.DictoHeptahedra.Walls.jitterbug_one_lattice_iff <;> assumption
+
+theorem cube_rd_classify {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ w ∈ walls cubeTris, Tie (cubeS s) w) ↔ s = 2 :=
+  by apply @_root_.DictoHeptahedra.Walls.cube_rd_classify <;> assumption
+
+theorem cube_rd_one_lattice_iff {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ a ∈ cubeTris, ∀ b ∈ cubeTris,
+    lat (cubeS s a.1) (cubeS s a.2.1) (cubeS s a.2.2) = lat (cubeS s b.1) (cubeS s b.2.1) (cubeS s b.2.2)) ↔ s = 2 :=
+  by apply @_root_.DictoHeptahedra.Walls.cube_rd_one_lattice_iff <;> assumption
+
+theorem cube_edge_count : ((walls cubeTris).filter (fun w => decide (w.1 < 8 ∧ w.2.1 < 8))).length = 12 :=
+  @_root_.DictoHeptahedra.Walls.cube_edge_count
+
+theorem cubeS_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : ∀ t ∈ cubeTris, ∀ q : Fin 14,
+    det3 (cubeS s t.2.1 - cubeS s t.1) (cubeS s t.2.2 - cubeS s t.1) (cubeS s q - cubeS s t.1) ≤ 0 :=
+  by apply @_root_.DictoHeptahedra.Walls.cubeS_convex <;> assumption
+
+theorem ico_corners_lift : ∀ i, jit Lift.φ i = Props.sc (jv i) :=
+  @_root_.DictoHeptahedra.Walls.ico_corners_lift
+
+theorem ico_tris_faces : ∀ t ∈ jitTris, ∃ f ∈ Lift.faces, f.Perm [jv t.1, jv t.2.1, jv t.2.2] :=
+  @_root_.DictoHeptahedra.Walls.ico_tris_faces
 
 end DictoHeptahedra.Networks

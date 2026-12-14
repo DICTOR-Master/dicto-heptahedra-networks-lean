@@ -58,7 +58,9 @@ sources:
       of pieces classified, both directions), 4 (the lattice continues
       across every wall exactly when all sectors span one lattice; the
       reshaped pentagonal bipyramid) and 5 (the six-dimensional lattice: the
-      projection, one to one, and incidence) are formalised, with
+      projection, one to one, and incidence) are formalised, both
+      movements classified (tie and one shared lattice exactly at t = 1
+      and at s = 2), with
       Propositions 1, 2 and 4, the count in Proposition 3, the convexity of
       the parents and the faces of the icosahedron. Not formalised: the
       Euler characteristic of the shells in Proposition 3, the exact seam
@@ -547,7 +549,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.place_eq_proj"
       module: "Challenge"
       status: "proved"
-      note: "Every point of the network is the projection of its six-dimensional lift."
+      note: "Every point with rational frame coordinates is the projection of its six-dimensional lift."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.proj_inj"
       module: "Challenge"
@@ -557,7 +559,47 @@ alignment:
       lean: "DictoHeptahedra.Networks.incidence"
       module: "Challenge"
       status: "proved"
-      note: "Two points of the network coincide exactly when their lifts do."
+      note: "Two points with rational frame coordinates coincide exactly when their lifts do."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.jitterbug_classify"
+      module: "Challenge"
+      status: "proved"
+      note: "For t ≥ 1 the lattice continues across every wall exactly at t = 1."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.jitterbug_one_lattice_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "For t ≥ 1 all twenty sectors span one lattice exactly at t = 1."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cube_rd_classify"
+      module: "Challenge"
+      status: "proved"
+      note: "For 1 ≤ s ≤ 2 the lattice continues across every wall exactly at s = 2."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cube_rd_one_lattice_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "For 1 ≤ s ≤ 2 all twenty-four sectors span one lattice exactly at s = 2."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cubeS_convex"
+      module: "Challenge"
+      status: "proved"
+      note: "For 1 ≤ s ≤ 2 every corner lies on the inner side of every face plane."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.cube_edge_count"
+      module: "Challenge"
+      status: "proved"
+      note: "Twelve of the cube's 36 walls lie along its edges."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_corners_lift"
+      module: "Challenge"
+      status: "proved"
+      note: "Each corner of the icosahedron jit φ is ±v k as jv says."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_tris_faces"
+      module: "Challenge"
+      status: "proved"
+      note: "Each of its twenty triangles is one of the listed faces of the lift."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

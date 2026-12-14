@@ -90,7 +90,15 @@
     "DictoHeptahedra.Networks.tetra_one_lattice",
     "DictoHeptahedra.Networks.octa_one_lattice",
     "DictoHeptahedra.Networks.cuboct_one_lattice",
-    "DictoHeptahedra.Networks.rd_one_lattice"
+    "DictoHeptahedra.Networks.rd_one_lattice",
+    "DictoHeptahedra.Networks.jitterbug_classify",
+    "DictoHeptahedra.Networks.jitterbug_one_lattice_iff",
+    "DictoHeptahedra.Networks.cube_rd_classify",
+    "DictoHeptahedra.Networks.cube_rd_one_lattice_iff",
+    "DictoHeptahedra.Networks.cube_edge_count",
+    "DictoHeptahedra.Networks.cubeS_convex",
+    "DictoHeptahedra.Networks.ico_corners_lift",
+    "DictoHeptahedra.Networks.ico_tris_faces"
   ],
   "definition_names": [],
   "permitted_axioms": [

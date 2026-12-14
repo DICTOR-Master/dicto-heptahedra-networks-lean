@@ -263,6 +263,11 @@ def jit (t : ℝ) : Fin 12 → Fin 3 → ℝ := ![![0, 1, t],
 
 def jitTris : List (Fin 12 × Fin 12 × Fin 12) := [(4, 0, 2), (2, 0, 6), (8, 0, 4), (6, 0, 10), (10, 0, 8), (3, 1, 5), (7, 1, 3), (5, 1, 8), (10, 1, 7), (8, 1, 10), (4, 2, 9), (11, 2, 6), (9, 2, 11), (9, 3, 5), (7, 3, 11), (11, 3, 9), (8, 4, 5), (5, 4, 9), (7, 6, 10), (11, 6, 7)]
 
+/-- The corners of `jit t` as signed axes `±v k` of the six-dimensional lift (`t = φ`). -/
+def jv : Fin 12 → Bool × Fin 6 :=
+  ![(true, 0), (false, 1), (true, 1), (false, 0), (true, 4), (true, 5), (false, 5), (false, 4), (true, 2), (false, 3),
+    (true, 3), (false, 2)]
+
 /-- The dodecahedron: corners `0 … 19`, face centres `20 … 31`. -/
 noncomputable def dodeca : Fin 32 → Fin 3 → ℝ := ![![1, 1, 1],
     ![1, 1, -1],
@@ -507,8 +512,8 @@ theorem rd_family_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) :
       p 0 + (s - 1) * p 1 ≤ s :=
   sorry
 
-theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) : ∃ n : Fin 3 → ℕ, (∀ k, (n k : ℝ) ≤ x k ∧ x k ≤ n k + 1) ∧
-    (x 0 + x 1 + x 2 ≤ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ∨ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ≤ x 0 + x 1 + x 2) :=
+theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) :
+    ∃ n : Fin 3 → ℤ, (∀ k, 0 ≤ n k) ∧ (x ∈ Families.piece true n ∨ x ∈ Families.piece false n) :=
   sorry
 
 theorem same_fan (L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) {X Y Z X' Y' Z' : Fin 3 → ℝ} (hX : L X = X') (hY : L Y = Y') (hZ : L Z = Z')
@@ -609,6 +614,33 @@ theorem cuboct_one_lattice : ∀ t ∈ jitTris, ∀ t' ∈ jitTris,
 
 theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
     lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
+  sorry
+
+theorem jitterbug_classify {t : ℝ} (ht : 1 ≤ t) : (∀ w ∈ walls jitTris, Tie (jit t) w) ↔ t = 1 :=
+  sorry
+
+theorem jitterbug_one_lattice_iff {t : ℝ} (ht : 1 ≤ t) : (∀ a ∈ jitTris, ∀ b ∈ jitTris,
+    lat (jit t a.1) (jit t a.2.1) (jit t a.2.2) = lat (jit t b.1) (jit t b.2.1) (jit t b.2.2)) ↔ t = 1 :=
+  sorry
+
+theorem cube_rd_classify {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ w ∈ walls cubeTris, Tie (cubeS s) w) ↔ s = 2 :=
+  sorry
+
+theorem cube_rd_one_lattice_iff {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ a ∈ cubeTris, ∀ b ∈ cubeTris,
+    lat (cubeS s a.1) (cubeS s a.2.1) (cubeS s a.2.2) = lat (cubeS s b.1) (cubeS s b.2.1) (cubeS s b.2.2)) ↔ s = 2 :=
+  sorry
+
+theorem cube_edge_count : ((walls cubeTris).filter (fun w => decide (w.1 < 8 ∧ w.2.1 < 8))).length = 12 :=
+  sorry
+
+theorem cubeS_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : ∀ t ∈ cubeTris, ∀ q : Fin 14,
+    det3 (cubeS s t.2.1 - cubeS s t.1) (cubeS s t.2.2 - cubeS s t.1) (cubeS s q - cubeS s t.1) ≤ 0 :=
+  sorry
+
+theorem ico_corners_lift : ∀ i, jit Lift.φ i = Props.sc (jv i) :=
+  sorry
+
+theorem ico_tris_faces : ∀ t ∈ jitTris, ∃ f ∈ Lift.faces, f.Perm [jv t.1, jv t.2.1, jv t.2.2] :=
   sorry
 
 end DictoHeptahedra.Networks

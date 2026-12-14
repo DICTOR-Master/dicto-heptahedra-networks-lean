@@ -531,6 +531,92 @@ theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
     lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
   one_lattice_of cubeTris (cubeS 2) rd_every_wall 24 (cubeTris.headD (0, 0, 0)) (by decide +kernel)
 
+/-! ## The two movements classified -/
+
+lemma seam_not_same {X Y Z Z' : Fin 3 → ℝ} (h : Seam X Y Z Z') : ¬ SameLattice X Y Z Z' := by
+  rintro ⟨i, j, e⟩; exact h ⟨i, j, -1, by rw [e]; push_cast; module⟩
+
+lemma seam_lat_ne {X Y Z Z' : Fin 3 → ℝ} (h : Seam X Y Z Z') : lat X Y Z ≠ lat X Y Z' := by
+  intro e
+  have : Z' ∈ lat X Y Z := e ▸ (Submodule.subset_span (by simp) : Z' ∈ lat X Y Z')
+  obtain ⟨a, b, c, hc⟩ := mem_lat.mp this
+  exact h ⟨a, b, c, hc⟩
+
+lemma lat_set {X Y Z X' Y' Z' : Fin 3 → ℝ} (h : ({X, Y, Z} : Set (Fin 3 → ℝ)) = {X', Y', Z'}) :
+    lat X Y Z = lat X' Y' Z' := by
+  unfold lat; rw [h]
+
+/-- **Fuller's movement classified**: for `t ≥ 1` the lattice continues across every wall exactly at `t = 1`. -/
+theorem jitterbug_classify {t : ℝ} (ht : 1 ≤ t) : (∀ w ∈ walls jitTris, Tie (jit t) w) ↔ t = 1 := by
+  constructor
+  · intro h
+    by_contra h1
+    have ht' : 1 < t := lt_of_le_of_ne ht (Ne.symm h1)
+    have hw : ((0, 2, 4, 6) : Fin 12 × Fin 12 × Fin 12 × Fin 12) ∈ walls jitTris := by decide +kernel
+    exact seam_not_same (jitterbug_every_wall ht' _ hw).1 (h _ hw)
+  · rintro rfl; exact cuboct_every_wall
+
+/-- and all twenty sectors span one lattice exactly at `t = 1`: tie and one lattice go together along the movement -/
+theorem jitterbug_one_lattice_iff {t : ℝ} (ht : 1 ≤ t) : (∀ a ∈ jitTris, ∀ b ∈ jitTris,
+    lat (jit t a.1) (jit t a.2.1) (jit t a.2.2) = lat (jit t b.1) (jit t b.2.1) (jit t b.2.2)) ↔ t = 1 := by
+  constructor
+  · intro h
+    by_contra h1
+    have ht' : 1 < t := lt_of_le_of_ne ht (Ne.symm h1)
+    have hw : ((0, 2, 4, 6) : Fin 12 × Fin 12 × Fin 12 × Fin 12) ∈ walls jitTris := by decide +kernel
+    have e := h (4, 0, 2) (by decide) (2, 0, 6) (by decide)
+    apply seam_lat_ne (jitterbug_every_wall ht' _ hw).1
+    exact (lat_set (Set.ext fun _ => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)).trans (e.trans (lat_set (Set.ext fun _ => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)))
+  · rintro rfl; exact cuboct_one_lattice
+
+/-- **The cube's movement classified**: for `1 ≤ s ≤ 2` the lattice continues across every wall exactly at `s = 2`. -/
+theorem cube_rd_classify {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ w ∈ walls cubeTris, Tie (cubeS s) w) ↔ s = 2 := by
+  constructor
+  · intro h
+    by_contra hs
+    have hw : ((0, 2, 8, 12) : Fin 14 × Fin 14 × Fin 14 × Fin 14) ∈ walls cubeTris := by decide +kernel
+    rcases eq_or_lt_of_le h1 with rfl | h1'
+    · exact seam_not_same ((cube_every_wall _ hw).1 (by decide)).1 (h _ hw)
+    · exact seam_not_same (cube_rd_every_wall h1' (lt_of_le_of_ne h2 hs) _ hw).1 (h _ hw)
+  · rintro rfl; exact rd_every_wall
+
+/-- and all twenty-four sectors span one lattice exactly at `s = 2` -/
+theorem cube_rd_one_lattice_iff {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : (∀ a ∈ cubeTris, ∀ b ∈ cubeTris,
+    lat (cubeS s a.1) (cubeS s a.2.1) (cubeS s a.2.2) = lat (cubeS s b.1) (cubeS s b.2.1) (cubeS s b.2.2)) ↔ s = 2 := by
+  constructor
+  · intro h
+    by_contra hs
+    have hw : ((0, 2, 8, 12) : Fin 14 × Fin 14 × Fin 14 × Fin 14) ∈ walls cubeTris := by decide +kernel
+    have e := h (8, 0, 2) (by decide) (12, 2, 0) (by decide)
+    have hb : Break (cubeS s) (0, 2, 8, 12) := by
+      rcases eq_or_lt_of_le h1 with rfl | h1'
+      · exact (cube_every_wall _ hw).1 (by decide)
+      · exact cube_rd_every_wall h1' (lt_of_le_of_ne h2 hs) _ hw
+    apply seam_lat_ne hb.1
+    exact (lat_set (Set.ext fun _ => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)).trans (e.trans (lat_set (Set.ext fun _ => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto)))
+  · rintro rfl; exact rd_one_lattice
+
+/-- The cube's 36 walls: 12 along its edges, 24 inside its faces. -/
+theorem cube_edge_count : ((walls cubeTris).filter (fun w => decide (w.1 < 8 ∧ w.2.1 < 8))).length = 12 := by
+  decide +kernel
+
+set_option maxHeartbeats 4000000 in
+/-- The parents stay convex for `1 ≤ s ≤ 2`: every corner lies on the inner side of the plane of every face. -/
+theorem cubeS_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) : ∀ t ∈ cubeTris, ∀ q : Fin 14,
+    det3 (cubeS s t.2.1 - cubeS s t.1) (cubeS s t.2.2 - cubeS s t.1) (cubeS s q - cubeS s t.1) ≤ 0 := by
+  intro t ht q
+  simp only [cubeTris, List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    fin_cases q <;> simp [cubeS, det3] <;> nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)]
+
+/-- The icosahedron `jit φ` in the six-dimensional lift: each corner is `±v k` as `jv` says. -/
+theorem ico_corners_lift : ∀ i, jit Lift.φ i = Props.sc (jv i) := by
+  intro i; fin_cases i <;> funext k <;> fin_cases k <;> simp [jit, Props.sc, Lift.v, jv]
+
+/-- and each of its twenty triangles is one of the twenty faces of `Lift.faces`. -/
+theorem ico_tris_faces : ∀ t ∈ jitTris, ∃ f ∈ Lift.faces, f.Perm [jv t.1, jv t.2.1, jv t.2.2] := by
+  decide +kernel
+
 theorem walls_closed : closed tetraTris = true ∧ closed octaTris = true ∧ closed cubeTris = true ∧
     closed jitTris = true ∧ closed dodecaTris = true := by decide +kernel
 

@@ -49,9 +49,13 @@ theorem rd_family_not_convex_at_3 : ¬ ((0 : ℝ) + (3 - 1) * 3 ≤ 3) := by nor
 
 /-- Proposition 1 (filling): every point of a cone, in its frame `u, v, w ≥ 0`, lies in a unit cube `n + [0,1]³` of the grid, below
 or above its cutting plane `σ = |n| + 3/2`: in its heptahedron or its window. -/
-theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) : ∃ n : Fin 3 → ℕ, (∀ k, (n k : ℝ) ≤ x k ∧ x k ≤ n k + 1) ∧
-    (x 0 + x 1 + x 2 ≤ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ∨ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ≤ x 0 + x 1 + x 2) :=
-  ⟨fun k => ⌊x k⌋₊, fun k => ⟨Nat.floor_le (hx k), (Nat.lt_floor_add_one (x k)).le⟩, le_total _ _⟩
+theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) :
+    ∃ n : Fin 3 → ℤ, (∀ k, 0 ≤ n k) ∧ (x ∈ Families.piece true n ∨ x ∈ Families.piece false n) := by
+  refine ⟨fun k => ⌊x k⌋, fun k => Int.floor_nonneg.mpr (hx k), ?_⟩
+  have hc : x ∈ Families.cube (fun k => ⌊x k⌋) := fun k => ⟨Int.floor_le _, (Int.lt_floor_add_one _).le⟩
+  rcases le_total (Families.sig x) (Families.nsum (fun k => ⌊x k⌋) + 3 / 2) with h | h
+  · exact Or.inl ⟨hc, h⟩
+  · exact Or.inr ⟨hc, h⟩
 
 
 /-- Proposition 2 (same fan, same network): a linear map sending a cone's corners to another's carries every set of the cut cube

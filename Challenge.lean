@@ -15,15 +15,25 @@ triangle `X, Y, Z` (corners measured from the centre) the cells follow the latti
 sectors share one lattice. `Seam X Y Z Z'`: `Z'` is not a whole combination of `X, Y, Z`. The parents: tetrahedron,
 octahedron, cube, cuboctahedron, the jitterbug path `(0, ±1, ±t)` (cyclic; `t = 1` cuboctahedron, `t = φ` icosahedron),
 dodecahedron.
+Every wall: each parent is a closed surface of oriented triangles (`closed`), and `walls` lists one wall per edge.
+`Tie p w`: the lattice continues across `w`; `Break p w`: `w` is a seam both ways. Every wall of the tetrahedron,
+octahedron, cube (`cubeS 1`), rhombic dodecahedron (`cubeS 2`), cuboctahedron (`jit 1`), icosahedron and dodecahedron is
+decided, and every wall for every `t > 1` and every `1 < s < 2`; the sectors of each tied parent share one lattice.
 
 **Families** (Theorem 3). The cut cube grid: each unit cube `cube n` is cut by the plane `x+y+z = n0+n1+n2+3/2` into two
 pieces, `piece true n` (the DICTO heptahedron side) and `piece false n`; `K S` is the union of a finite set `S` of pieces.
-A convex union of at least two pieces contains, with each piece, the other piece of its cube, and its cubes form a box.
+A convex union of at least two pieces contains, with each piece, the other piece of its cube, and its cubes form a box;
+the convex unions are exactly the single pieces and the boxes of whole cells (`convex_iff`).
 
-**Distortion and lift** (Theorems 4, 5). A reshaped pentagonal bipyramid (`E`, `N`, `S`) whose walls all continue and
-whose faces are lattice bases; the icosahedron's corners `±v k` with `v 0 … v 5` independent over the whole numbers, each
-face `±v a, ±v b, ±v c` with distinct indices, edges of squared length 4 (`d2`): the icosahedral network is the image of
-one lattice in six dimensions.
+**Tied parents** (Theorem 4). Across a wall with its far corners on opposite sides, the lattice continues exactly when
+the two sectors span the same lattice (`wall_iff`, `lat`); for a parent whose sectors are joined through walls, every
+wall continues exactly when all sectors span one lattice (`tied_iff`). A reshaped pentagonal bipyramid (`E`, `N`, `S`)
+whose walls all continue and whose faces are lattice bases.
+
+**Six dimensions** (Theorem 5). The icosahedron's corners `±v k` with `v 0 … v 5` independent over the whole numbers, each
+face `±v a, ±v b, ±v c` with distinct indices, edges of squared length 4 (`d2`). Every point of the network is the
+projection of its lift (`place`, `lift`, `proj`); the projection is one to one on rational points, so two points of the
+network coincide exactly when their lifts do (`incidence`).
 
 With Claude (Anthropic).
 -/
@@ -128,6 +138,48 @@ noncomputable def icoCorner : Fin 12 → Fin 3 → ℝ := ![sc (true, 0), sc (fa
 noncomputable def faceSum (f : List (Bool × Fin 6)) : Fin 3 → ℝ := (f.map sc).sum
 
 end Props
+
+namespace Tied
+
+open Seams
+
+/-- the determinant of three vectors (rows) -/
+def det3 (X Y Z : Fin 3 → ℝ) : ℝ :=
+  X 0 * (Y 1 * Z 2 - Y 2 * Z 1) - X 1 * (Y 0 * Z 2 - Y 2 * Z 0) + X 2 * (Y 0 * Z 1 - Y 1 * Z 0)
+
+/-- the lattice of a sector: the whole-number combinations of its corners -/
+def lat (X Y Z : Fin 3 → ℝ) : Submodule ℤ (Fin 3 → ℝ) := Submodule.span ℤ {X, Y, Z}
+
+/-- a wall of a parent: sectors `a` and `b` are `X, Y, Z` and `X, Y, Z'`, with `Z, Z'` on opposite sides -/
+structure Wall (ι : Type) (sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) where
+  a : ι
+  b : ι
+  X : Fin 3 → ℝ
+  Y : Fin 3 → ℝ
+  Z : Fin 3 → ℝ
+  Z' : Fin 3 → ℝ
+  ha : lat (sec a).1 (sec a).2.1 (sec a).2.2 = lat X Y Z
+  hb : lat (sec b).1 (sec b).2.1 (sec b).2.2 = lat X Y Z'
+  opp : det3 X Y Z * det3 X Y Z' < 0
+
+end Tied
+
+namespace Shadow
+
+open Lift Props
+
+/-- the point with frame coordinates `u` in the cone over the face `f` -/
+noncomputable def place (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 3 → ℝ :=
+  frame (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0))) (fun i => (u i : ℝ))
+
+/-- the lift: `±u i` on the axis of the `i`-th corner of `f` -/
+def lift (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 6 → ℚ := fun k =>
+  ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
+
+/-- the projection of six-dimensional space -/
+noncomputable def proj (m : Fin 6 → ℚ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, (m k : ℝ) • v k
+
+end Shadow
 
 namespace Walls
 
@@ -253,7 +305,7 @@ end DictoHeptahedra
 
 -- END DEFINITIONS
 
-open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props
+open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props DictoHeptahedra.Walls DictoHeptahedra.Tied DictoHeptahedra.Shadow
 
 namespace DictoHeptahedra.Networks
 
@@ -480,6 +532,83 @@ theorem ico_hull : convexHull ℝ (Set.range icoCorner) = {x | ∀ f ∈ Lift.fa
   sorry
 
 theorem ico_faces_on : ∀ f ∈ Lift.faces, ∀ c ∈ f, faceSum f ⬝ᵥ sc c = 2 + 3 * Lift.φ :=
+  sorry
+
+theorem tetra_every_wall : ∀ w ∈ walls tetraTris, Tie tetra w :=
+  sorry
+
+theorem octa_every_wall : ∀ w ∈ walls octaTris, Tie octa w :=
+  sorry
+
+theorem cube_every_wall : ∀ w ∈ walls cubeTris,
+    (w.1 < 8 ∧ w.2.1 < 8 → Break (cubeS 1) w) ∧ (¬ (w.1 < 8 ∧ w.2.1 < 8) → Tie (cubeS 1) w) :=
+  sorry
+
+theorem rd_every_wall : ∀ w ∈ walls cubeTris, Tie (cubeS 2) w :=
+  sorry
+
+theorem cuboct_every_wall : ∀ w ∈ walls jitTris, Tie (jit 1) w :=
+  sorry
+
+theorem icosahedron_every_wall : ∀ w ∈ walls jitTris, Break (jit ((1 + √5) / 2)) w :=
+  sorry
+
+theorem dodecahedron_every_wall : ∀ w ∈ walls dodecaTris, Break dodeca w :=
+  sorry
+
+theorem cube_rd_every_wall {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : ∀ w ∈ walls cubeTris, Break (cubeS s) w :=
+  sorry
+
+theorem jitterbug_every_wall {t : ℝ} (ht : 1 < t) : ∀ w ∈ walls jitTris, Break (jit t) w :=
+  sorry
+
+theorem walls_closed : closed tetraTris = true ∧ closed octaTris = true ∧ closed cubeTris = true ∧
+    closed jitTris = true ∧ closed dodecaTris = true :=
+  sorry
+
+theorem walls_count : (walls tetraTris).length = 6 ∧ (walls octaTris).length = 12 ∧ (walls cubeTris).length = 36 ∧
+    (walls jitTris).length = 30 ∧ (walls dodecaTris).length = 90 :=
+  sorry
+
+theorem wall_iff {X Y Z Z' : Fin 3 → ℝ} (hopp : det3 X Y Z * det3 X Y Z' < 0) :
+    SameLattice X Y Z Z' ↔ lat X Y Z' = lat X Y Z :=
+  sorry
+
+theorem tied_iff {ι : Type} {sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)} (walls : List (Wall ι sec))
+    (hconn : ∀ p q : ι, Relation.ReflTransGen (fun p q => ∃ w ∈ walls, (w.a = p ∧ w.b = q) ∨ (w.a = q ∧ w.b = p)) p q) :
+    (∀ w ∈ walls, SameLattice w.X w.Y w.Z w.Z') ↔
+      ∀ p q, lat (sec p).1 (sec p).2.1 (sec p).2.2 = lat (sec q).1 (sec q).2.1 (sec q).2.2 :=
+  sorry
+
+theorem convex_iff {S : Finset (Bool × (Fin 3 → ℤ))} (hS : S.Nonempty) :
+    Convex ℝ (K S) ↔ S.card = 1 ∨
+      ∃ lo hi : Fin 3 → ℤ, (∀ i, lo i ≤ hi i) ∧ ∀ p : Bool × (Fin 3 → ℤ), p ∈ S ↔ ∀ i, lo i ≤ p.2 i ∧ p.2 i ≤ hi i :=
+  sorry
+
+theorem place_eq_proj (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : place f u = proj (lift f u) :=
+  sorry
+
+theorem proj_inj {m m' : Fin 6 → ℚ} (h : proj m = proj m') : m = m' :=
+  sorry
+
+theorem incidence (f g : List (Bool × Fin 6)) (u w : Fin 3 → ℚ) :
+    place f u = place g w ↔ lift f u = lift g w :=
+  sorry
+
+theorem tetra_one_lattice : ∀ t ∈ tetraTris, ∀ t' ∈ tetraTris,
+    lat (tetra t.1) (tetra t.2.1) (tetra t.2.2) = lat (tetra t'.1) (tetra t'.2.1) (tetra t'.2.2) :=
+  sorry
+
+theorem octa_one_lattice : ∀ t ∈ octaTris, ∀ t' ∈ octaTris,
+    lat (octa t.1) (octa t.2.1) (octa t.2.2) = lat (octa t'.1) (octa t'.2.1) (octa t'.2.2) :=
+  sorry
+
+theorem cuboct_one_lattice : ∀ t ∈ jitTris, ∀ t' ∈ jitTris,
+    lat (jit 1 t.1) (jit 1 t.2.1) (jit 1 t.2.2) = lat (jit 1 t'.1) (jit 1 t'.2.1) (jit 1 t'.2.2) :=
+  sorry
+
+theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
+    lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
   sorry
 
 end DictoHeptahedra.Networks

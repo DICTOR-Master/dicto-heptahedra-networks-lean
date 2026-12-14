@@ -115,6 +115,48 @@ noncomputable def faceSum (f : List (Bool × Fin 6)) : Fin 3 → ℝ := (f.map s
 
 end Props
 
+namespace Tied
+
+open Seams
+
+/-- the determinant of three vectors (rows) -/
+def det3 (X Y Z : Fin 3 → ℝ) : ℝ :=
+  X 0 * (Y 1 * Z 2 - Y 2 * Z 1) - X 1 * (Y 0 * Z 2 - Y 2 * Z 0) + X 2 * (Y 0 * Z 1 - Y 1 * Z 0)
+
+/-- the lattice of a sector: the whole-number combinations of its corners -/
+def lat (X Y Z : Fin 3 → ℝ) : Submodule ℤ (Fin 3 → ℝ) := Submodule.span ℤ {X, Y, Z}
+
+/-- a wall of a parent: sectors `a` and `b` are `X, Y, Z` and `X, Y, Z'`, with `Z, Z'` on opposite sides -/
+structure Wall (ι : Type) (sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) where
+  a : ι
+  b : ι
+  X : Fin 3 → ℝ
+  Y : Fin 3 → ℝ
+  Z : Fin 3 → ℝ
+  Z' : Fin 3 → ℝ
+  ha : lat (sec a).1 (sec a).2.1 (sec a).2.2 = lat X Y Z
+  hb : lat (sec b).1 (sec b).2.1 (sec b).2.2 = lat X Y Z'
+  opp : det3 X Y Z * det3 X Y Z' < 0
+
+end Tied
+
+namespace Shadow
+
+open Lift Props
+
+/-- the point with frame coordinates `u` in the cone over the face `f` -/
+noncomputable def place (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 3 → ℝ :=
+  frame (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0))) (fun i => (u i : ℝ))
+
+/-- the lift: `±u i` on the axis of the `i`-th corner of `f` -/
+def lift (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 6 → ℚ := fun k =>
+  ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
+
+/-- the projection of six-dimensional space -/
+noncomputable def proj (m : Fin 6 → ℚ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, (m k : ℝ) • v k
+
+end Shadow
+
 namespace Walls
 
 open Seams

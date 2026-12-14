@@ -9,23 +9,29 @@ project:
     faces; in the frame of each cone the network is the cut cube grid (the
     #126 piece is the half-cube; every point of a cone lies in a piece),
     and a linear map sending a cone's corners to another's carries the grid
-    across. Across every wall of the five Platonic parents and the
-    cuboctahedron, the lattice is shown to continue or to break (a seam) by
-    a whole-number test; along Fuller's jitterbug path from the
+    across. Each parent is a closed surface of oriented triangles with one wall
+    per edge, and every wall of the tetrahedron, octahedron, cube, rhombic
+    dodecahedron, cuboctahedron, icosahedron and dodecahedron is decided:
+    the lattice continues, or the wall is a seam both ways (an exact
+    checker over a + b√5, proved sound, run by the kernel); along Fuller's jitterbug path from the
     cuboctahedron (every wall continues) every wall is a seam for every
     t > 1, the icosahedron included; moving the cube's face centres to
     (s, 0, 0), every wall is a seam for 1 < s < 2 and every wall continues
     at the rhombic dodecahedron (s = 2), the parents staying convex. Inside
-    a sector a convex union of at least two pieces is a box of whole
-    cells; no plane of a sector is made of faces of whole pieces; shell s
-    has (s + 1)(s + 2)/2 hexagons per cone. A reshaped pentagonal bipyramid
-    is convex with all fifteen walls continuing, each face a lattice basis.
+    a sector the convex unions of pieces are exactly the single pieces
+    and the boxes of whole cells; no plane of a sector is made of faces of whole pieces; shell s
+    has (s + 1)(s + 2)/2 hexagons per cone. Across a wall the lattice continues exactly when the two
+    sectors span one lattice, so a parent ties exactly when all its
+    sectors do; a reshaped pentagonal bipyramid is convex with all fifteen
+    walls continuing, each face a lattice basis.
     The icosahedron is cut out exactly by the planes of its twenty listed
     faces; its six corner vectors are independent over the whole numbers
     and each face lies on three different axes, so the icosahedral network
-    is the image of the cubic lattice in six dimensions. This formalises
+    is the image of the cubic lattice in six dimensions: every point is the
+    projection of its lift, one to one, and points meet exactly when their
+    lifts do. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
-    Proposition 3, and the construction and convexity in Theorem 4 of
+    Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
   authors:
     - "DICTO"
@@ -38,7 +44,7 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 2b, 3, 5, Propositions 1, 2, 4, the count in Proposition 3, and the construction and convexity in Theorem 4"
+  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 2b, 3, 5, Propositions 1, 2, 4, the count in Proposition 3, Theorem 4 (the equivalence and the reshaped bipyramid)"
     authors:
       - "DICTO"
     id: "doi:10.5281/zenodo.25179193"
@@ -46,15 +52,19 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25179193"
     relationship: "formalizes"
     note: >-
-      Theorems 1 (seams of the Platonic parents), 2 (the jitterbug twin
-      pair), 3 (families inside a sector are boxes) and 5 (the
-      six-dimensional lattice), and the reshaped pentagonal bipyramid of
-      Theorem 4, are formalised, with Theorem 2b (the cube to rhombic
-      dodecahedron twin pair), Propositions 1, 2 and 4, the count in
-      Proposition 3, the convexity of the parents and the faces of the
-      icosahedron. Not formalised: the Euler characteristic of the shells
-      in Proposition 3, the exact seam counts of the other deltahedra, and
-      the cited classification of smooth Fano 3-polytopes used in Theorem 4.
+      Theorems 1 (every wall of the five Platonic parents), 2 (the
+      jitterbug twin pair, every wall for every t), 2b (the cube to rhombic
+      dodecahedron twin pair, every wall for every s), 3 (the convex unions
+      of pieces classified, both directions), 4 (the lattice continues
+      across every wall exactly when all sectors span one lattice; the
+      reshaped pentagonal bipyramid) and 5 (the six-dimensional lattice: the
+      projection, one to one, and incidence) are formalised, with
+      Propositions 1, 2 and 4, the count in Proposition 3, the convexity of
+      the parents and the faces of the icosahedron. Not formalised: the
+      Euler characteristic of the shells in Proposition 3, the exact seam
+      counts of the other deltahedra, the identification of the single
+      lattices as face-centred and body-centred cubic, and the cited
+      classification of smooth Fano 3-polytopes used in Theorem 4.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The DICTO Heptahedra: Every Tetrahedron Cut at Three Corners by a Third Fills Space (paper #126)"
@@ -144,15 +154,19 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) The seam test is stated for the corner vectors of each wall as
-    explicit coordinates (corners measured from the centre); the parents
-    are given by these coordinates, not as polytopes. (2) The families are
-    stated in the frame of one cone (the cut cube grid of whole-number
-    cubes); same_fan and wall_agree carry it to any cone by the linear map of its corners. (3) Theorem 4
-    is formalised for the reshaped pentagonal bipyramid only; the bound on
-    the number of corners and the classification are cited. (4) Theorem 5
-    is stated as independence over the whole numbers, the twenty faces as
-    signed index triples, and the thirty edges as squared lengths.
+    (1) Each parent is given by explicit corner coordinates (measured from
+    the centre) and a list of oriented triangles, checked to be a closed
+    surface; its walls are listed from the triangles, one per edge, not
+    derived from a convex hull. (2) The families are stated in the frame of
+    one cone (the cut cube grid of whole-number cubes); same_fan and
+    wall_agree carry it to any cone by the linear map of its corners. (3)
+    Theorem 4 is formalised as the equivalence for any parent whose sectors
+    are joined through walls, and for the reshaped pentagonal bipyramid;
+    the bound on the number of corners and the classification of smooth
+    Fano 3-polytopes are cited. (4) Theorem 5 is stated as independence
+    over the whole numbers, the twenty faces as signed index triples, the
+    thirty edges as squared lengths, and incidence for rational frame
+    coordinates.
 
 review:
   status: "self-assessed"
@@ -439,6 +453,111 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Edge −v 4, −v 5 has squared length 4."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.tetra_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one of the tetrahedron's 6 walls: the lattice continues."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.octa_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one of the octahedron's 12 walls: the lattice continues."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.cube_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one of the cube's 36 walls: the 12 edges are seams both ways, the 24 walls inside the faces continue."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.icosahedron_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one of the icosahedron's 30 walls is a seam both ways."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.dodecahedron_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Every one of the dodecahedron's 90 walls is a seam both ways."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.tetra_one_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "All sectors of the tetrahedron span one lattice."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.octa_one_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "All sectors of the octahedron span one lattice."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.walls_closed"
+      module: "Challenge"
+      status: "proved"
+      note: "Each parent's triangles form a closed surface: every directed edge is met once the other way."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.walls_count"
+      module: "Challenge"
+      status: "proved"
+      note: "The parents have 6, 12, 36, 30 and 90 walls."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.cuboct_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "At t = 1 the lattice continues across every one of the 30 walls."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.cuboct_one_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "At t = 1 all twenty sectors span one lattice."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.jitterbug_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "For every t > 1 every one of the 30 walls is a seam both ways."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "At s = 2 the lattice continues across every one of the 36 walls."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_one_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "At s = 2 all twenty-four sectors span one lattice."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cube_rd_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "For every 1 < s < 2 every one of the 36 walls is a seam both ways."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.convex_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "A finite nonempty set of pieces has a convex union exactly when it is one piece or both pieces of every cube of a box of whole cubes."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.wall_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Across a wall with its far corners on opposite sides, the lattice continues exactly when both sectors span the same lattice."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.tied_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "For a parent whose sectors are joined through walls, every wall continues exactly when all sectors span one lattice."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.place_eq_proj"
+      module: "Challenge"
+      status: "proved"
+      note: "Every point of the network is the projection of its six-dimensional lift."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.proj_inj"
+      module: "Challenge"
+      status: "proved"
+      note: "The projection is one to one on rational points of six-dimensional space."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.incidence"
+      module: "Challenge"
+      status: "proved"
+      note: "Two points of the network coincide exactly when their lifts do."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

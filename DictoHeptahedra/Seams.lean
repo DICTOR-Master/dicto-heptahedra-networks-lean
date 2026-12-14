@@ -12,7 +12,7 @@ In the network of a convex parent coned from its centre, each cone `(O, X, Y, Z)
 `(2/3)(n₁ X + n₂ Y + n₃ Z)`. Across the wall shared with the cone `(O, X, Y, Z')`:
 * `SameLattice X Y Z Z'`: `Z' = i X + j Y - Z` with whole `i, j`; then the two cones' lattices of points are equal;
 * `Seam X Y Z Z'`: no whole `i, j, k` give `Z' = i X + j Y + k Z`; then the neighbour's lattice is not even inside this one.
-One wall of each kind is checked; every wall of a kind is carried to every other by the parent's symmetry group (paper).
+These are the representative walls; every wall of every parent is decided in `DictoHeptahedra.Walls`.
 Fuller's jitterbug (corners `(0, ±1, ±t)` and cyclic shifts): `SameLattice` at `t = 1` (cuboctahedron), `Seam` at every wall
 kind for every `t > 1`, so in particular at `t = φ` (icosahedron).
 

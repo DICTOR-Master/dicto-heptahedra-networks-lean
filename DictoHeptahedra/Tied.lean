@@ -26,13 +26,6 @@ namespace DictoHeptahedra.Tied
 
 open Seams
 
-/-- the determinant of three vectors (rows) -/
-def det3 (X Y Z : Fin 3 → ℝ) : ℝ :=
-  X 0 * (Y 1 * Z 2 - Y 2 * Z 1) - X 1 * (Y 0 * Z 2 - Y 2 * Z 0) + X 2 * (Y 0 * Z 1 - Y 1 * Z 0)
-
-/-- the lattice of a sector: the whole-number combinations of its corners -/
-def lat (X Y Z : Fin 3 → ℝ) : Submodule ℤ (Fin 3 → ℝ) := Submodule.span ℤ {X, Y, Z}
-
 lemma mem_lat {X Y Z W : Fin 3 → ℝ} : W ∈ lat X Y Z ↔ ∃ a b c : ℤ, W = (a : ℝ) • X + (b : ℝ) • Y + (c : ℝ) • Z := by
   simp only [lat, Submodule.mem_span_insert, Submodule.mem_span_singleton]
   constructor
@@ -86,21 +79,9 @@ theorem wall_iff {X Y Z Z' : Fin 3 → ℝ} (hopp : det3 X Y Z * det3 X Y Z' < 0
       · exact h1
     exact ⟨a, b, by rw [hc, hc1]; push_cast; module⟩
 
-/-- a wall of a parent: sectors `a` and `b` are `X, Y, Z` and `X, Y, Z'`, with `Z, Z'` on opposite sides -/
-structure Wall (ι : Type*) (sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) where
-  a : ι
-  b : ι
-  X : Fin 3 → ℝ
-  Y : Fin 3 → ℝ
-  Z : Fin 3 → ℝ
-  Z' : Fin 3 → ℝ
-  ha : lat (sec a).1 (sec a).2.1 (sec a).2.2 = lat X Y Z
-  hb : lat (sec b).1 (sec b).2.1 (sec b).2.2 = lat X Y Z'
-  opp : det3 X Y Z * det3 X Y Z' < 0
-
 /-- **tied parents**: for a parent whose sectors are all joined through its walls, the lattice continues across every
 wall exactly when all its sectors span one lattice -/
-theorem tied_iff {ι : Type*} {sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)} (walls : List (Wall ι sec))
+theorem tied_iff {ι : Type} {sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)} (walls : List (Wall ι sec))
     (hconn : ∀ p q : ι, Relation.ReflTransGen (fun p q => ∃ w ∈ walls, (w.a = p ∧ w.b = q) ∨ (w.a = q ∧ w.b = p)) p q) :
     (∀ w ∈ walls, SameLattice w.X w.Y w.Z w.Z') ↔
       ∀ p q, lat (sec p).1 (sec p).2.1 (sec p).2.2 = lat (sec q).1 (sec q).2.1 (sec q).2.2 := by

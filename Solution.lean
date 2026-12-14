@@ -7,10 +7,14 @@ public import DictoHeptahedra.Box
 public import DictoHeptahedra.Lift
 public import DictoHeptahedra.Pieces
 public import DictoHeptahedra.Props
+public import DictoHeptahedra.Classify
+public import DictoHeptahedra.Tied
+public import DictoHeptahedra.Walls
+public import DictoHeptahedra.Shadow
 
 @[expose] public section
 
-open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props
+open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props DictoHeptahedra.Walls DictoHeptahedra.Tied DictoHeptahedra.Shadow
 
 namespace DictoHeptahedra.Networks
 
@@ -238,5 +242,82 @@ theorem ico_hull : convexHull ℝ (Set.range icoCorner) = {x | ∀ f ∈ Lift.fa
 
 theorem ico_faces_on : ∀ f ∈ Lift.faces, ∀ c ∈ f, faceSum f ⬝ᵥ sc c = 2 + 3 * Lift.φ :=
   _root_.DictoHeptahedra.Props.ico_faces_on
+
+theorem tetra_every_wall : ∀ w ∈ walls tetraTris, Tie tetra w :=
+  @_root_.DictoHeptahedra.Walls.tetra_every_wall
+
+theorem octa_every_wall : ∀ w ∈ walls octaTris, Tie octa w :=
+  @_root_.DictoHeptahedra.Walls.octa_every_wall
+
+theorem cube_every_wall : ∀ w ∈ walls cubeTris,
+    (w.1 < 8 ∧ w.2.1 < 8 → Break (cubeS 1) w) ∧ (¬ (w.1 < 8 ∧ w.2.1 < 8) → Tie (cubeS 1) w) :=
+  @_root_.DictoHeptahedra.Walls.cube_every_wall
+
+theorem rd_every_wall : ∀ w ∈ walls cubeTris, Tie (cubeS 2) w :=
+  @_root_.DictoHeptahedra.Walls.rd_every_wall
+
+theorem cuboct_every_wall : ∀ w ∈ walls jitTris, Tie (jit 1) w :=
+  @_root_.DictoHeptahedra.Walls.cuboct_every_wall
+
+theorem icosahedron_every_wall : ∀ w ∈ walls jitTris, Break (jit ((1 + √5) / 2)) w :=
+  @_root_.DictoHeptahedra.Walls.icosahedron_every_wall
+
+theorem dodecahedron_every_wall : ∀ w ∈ walls dodecaTris, Break dodeca w :=
+  @_root_.DictoHeptahedra.Walls.dodecahedron_every_wall
+
+theorem cube_rd_every_wall {s : ℝ} (h1 : 1 < s) (h2 : s < 2) : ∀ w ∈ walls cubeTris, Break (cubeS s) w :=
+  by apply @_root_.DictoHeptahedra.Walls.cube_rd_every_wall <;> assumption
+
+theorem jitterbug_every_wall {t : ℝ} (ht : 1 < t) : ∀ w ∈ walls jitTris, Break (jit t) w :=
+  by apply @_root_.DictoHeptahedra.Walls.jitterbug_every_wall <;> assumption
+
+theorem walls_closed : closed tetraTris = true ∧ closed octaTris = true ∧ closed cubeTris = true ∧
+    closed jitTris = true ∧ closed dodecaTris = true :=
+  @_root_.DictoHeptahedra.Walls.walls_closed
+
+theorem walls_count : (walls tetraTris).length = 6 ∧ (walls octaTris).length = 12 ∧ (walls cubeTris).length = 36 ∧
+    (walls jitTris).length = 30 ∧ (walls dodecaTris).length = 90 :=
+  @_root_.DictoHeptahedra.Walls.walls_count
+
+theorem wall_iff {X Y Z Z' : Fin 3 → ℝ} (hopp : det3 X Y Z * det3 X Y Z' < 0) :
+    SameLattice X Y Z Z' ↔ lat X Y Z' = lat X Y Z :=
+  by apply @_root_.DictoHeptahedra.Tied.wall_iff <;> assumption
+
+theorem tied_iff {ι : Type} {sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)} (walls : List (Wall ι sec))
+    (hconn : ∀ p q : ι, Relation.ReflTransGen (fun p q => ∃ w ∈ walls, (w.a = p ∧ w.b = q) ∨ (w.a = q ∧ w.b = p)) p q) :
+    (∀ w ∈ walls, SameLattice w.X w.Y w.Z w.Z') ↔
+      ∀ p q, lat (sec p).1 (sec p).2.1 (sec p).2.2 = lat (sec q).1 (sec q).2.1 (sec q).2.2 :=
+  by apply @_root_.DictoHeptahedra.Tied.tied_iff <;> assumption
+
+theorem convex_iff {S : Finset (Bool × (Fin 3 → ℤ))} (hS : S.Nonempty) :
+    Convex ℝ (K S) ↔ S.card = 1 ∨
+      ∃ lo hi : Fin 3 → ℤ, (∀ i, lo i ≤ hi i) ∧ ∀ p : Bool × (Fin 3 → ℤ), p ∈ S ↔ ∀ i, lo i ≤ p.2 i ∧ p.2 i ≤ hi i :=
+  by apply @_root_.DictoHeptahedra.Families.convex_iff <;> assumption
+
+theorem place_eq_proj (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : place f u = proj (lift f u) :=
+  by apply @_root_.DictoHeptahedra.Shadow.place_eq_proj <;> assumption
+
+theorem proj_inj {m m' : Fin 6 → ℚ} (h : proj m = proj m') : m = m' :=
+  by apply @_root_.DictoHeptahedra.Shadow.proj_inj <;> assumption
+
+theorem incidence (f g : List (Bool × Fin 6)) (u w : Fin 3 → ℚ) :
+    place f u = place g w ↔ lift f u = lift g w :=
+  by apply @_root_.DictoHeptahedra.Shadow.incidence <;> assumption
+
+theorem tetra_one_lattice : ∀ t ∈ tetraTris, ∀ t' ∈ tetraTris,
+    lat (tetra t.1) (tetra t.2.1) (tetra t.2.2) = lat (tetra t'.1) (tetra t'.2.1) (tetra t'.2.2) :=
+  @_root_.DictoHeptahedra.Walls.tetra_one_lattice
+
+theorem octa_one_lattice : ∀ t ∈ octaTris, ∀ t' ∈ octaTris,
+    lat (octa t.1) (octa t.2.1) (octa t.2.2) = lat (octa t'.1) (octa t'.2.1) (octa t'.2.2) :=
+  @_root_.DictoHeptahedra.Walls.octa_one_lattice
+
+theorem cuboct_one_lattice : ∀ t ∈ jitTris, ∀ t' ∈ jitTris,
+    lat (jit 1 t.1) (jit 1 t.2.1) (jit 1 t.2.2) = lat (jit 1 t'.1) (jit 1 t'.2.1) (jit 1 t'.2.2) :=
+  @_root_.DictoHeptahedra.Walls.cuboct_one_lattice
+
+theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
+    lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
+  @_root_.DictoHeptahedra.Walls.rd_one_lattice
 
 end DictoHeptahedra.Networks

@@ -29,17 +29,6 @@ namespace DictoHeptahedra.Shadow
 
 open Real Lift Props
 
-/-- the point with frame coordinates `u` in the cone over the face `f` -/
-noncomputable def place (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 3 → ℝ :=
-  frame (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0))) (fun i => (u i : ℝ))
-
-/-- the lift: `±u i` on the axis of the `i`-th corner of `f` -/
-def lift (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 6 → ℚ := fun k =>
-  ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
-
-/-- the projection of six-dimensional space -/
-noncomputable def proj (m : Fin 6 → ℚ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, (m k : ℝ) • v k
-
 /-- the signed weight of the corner `c` on the axis `k` -/
 def wq (c : Bool × Fin 6) (k : Fin 6) : ℚ := if c.2 = k then (if c.1 then 1 else -1) else 0
 

@@ -456,6 +456,81 @@ theorem jitterbug_every_wall {t : ℝ} (ht : 1 < t) : ∀ w ∈ walls jitTris, B
   · exact brk_zz (brk_of (σ := ![2, 0, 1]) (ε := ![true, false, false]) (by decide) r0 (by V) (by V) (by V) (by V))
   · exact brk_zz (brk_of (σ := ![2, 0, 1]) (ε := ![true, true, true]) (by decide) r1 (by V) (by V) (by V) (by V))
 
+/-! ## One lattice: all sectors of a tied parent -/
+
+/-- one step of a search through the sectors: add every sector across a wall from one already reached -/
+def step {n : ℕ} (E : List (Finset (Fin n) × Finset (Fin n))) (S : List (Finset (Fin n))) : List (Finset (Fin n)) :=
+  (S ++ E.filterMap (fun e => if e.1 ∈ S then some e.2 else if e.2 ∈ S then some e.1 else none)).dedup
+
+/-- the pairs of sectors meeting at each wall -/
+def wallE {n : ℕ} (T : List (Fin n × Fin n × Fin n)) : List (Finset (Fin n) × Finset (Fin n)) :=
+  (walls T).map fun w => ({w.1, w.2.1, w.2.2.1}, {w.1, w.2.1, w.2.2.2})
+
+lemma reach_eq {n : ℕ} {M : Type} (E : List (Finset (Fin n) × Finset (Fin n))) (f : Finset (Fin n) → M)
+    (hE : ∀ e ∈ E, f e.1 = f e.2) (x0 : Finset (Fin n)) : ∀ k, ∀ y ∈ (step E)^[k] [x0], f y = f x0 := by
+  intro k
+  induction k with
+  | zero => intro y hy; simp at hy; rw [hy]
+  | succ k ih =>
+    intro y hy
+    rw [Function.iterate_succ_apply', step, List.mem_dedup, List.mem_append] at hy
+    rcases hy with hy | hy
+    · exact ih y hy
+    · obtain ⟨e, he, hy⟩ := List.mem_filterMap.mp hy
+      split_ifs at hy with h1 h2
+      · simp only [Option.some.injEq] at hy; subst hy; rw [← hE e he]; exact ih _ h1
+      · simp only [Option.some.injEq] at hy; subst hy; rw [hE e he]; exact ih _ h2
+
+lemma same_lat {X Y Z Z' : Fin 3 → ℝ} (h : SameLattice X Y Z Z') : lat X Y Z = lat X Y Z' := by
+  obtain ⟨i, j, e⟩ := h
+  have hX : ∀ {P Q R : Fin 3 → ℝ}, P ∈ lat P Q R := fun {P Q R} => Submodule.subset_span (by simp)
+  have hY : ∀ {P Q R : Fin 3 → ℝ}, Q ∈ lat P Q R := fun {P Q R} => Submodule.subset_span (by simp)
+  apply le_antisymm
+  · rw [lat, Submodule.span_le]
+    rintro W (rfl | rfl | rfl)
+    · exact hX
+    · exact hY
+    · exact mem_lat.mpr ⟨i, j, -1, by rw [e]; push_cast; module⟩
+  · rw [lat, Submodule.span_le]
+    rintro W (rfl | rfl | rfl)
+    · exact hX
+    · exact hY
+    · exact mem_lat.mpr ⟨i, j, -1, by rw [e]; push_cast; module⟩
+
+theorem one_lattice_of {n : ℕ} (T : List (Fin n × Fin n × Fin n)) (p : Fin n → Fin 3 → ℝ)
+    (hT : ∀ w ∈ walls T, Tie p w) (k : ℕ) (t0 : Fin n × Fin n × Fin n)
+    (hreach : T.all (fun t => decide (({t.1, t.2.1, t.2.2} : Finset (Fin n)) ∈ (step (wallE T))^[k] [{t0.1, t0.2.1, t0.2.2}])) = true) :
+    ∀ t ∈ T, ∀ t' ∈ T, lat (p t.1) (p t.2.1) (p t.2.2) = lat (p t'.1) (p t'.2.1) (p t'.2.2) := by
+  let f : Finset (Fin n) → Submodule ℤ (Fin 3 → ℝ) := fun s => Submodule.span ℤ (p '' (s : Set (Fin n)))
+  have hf : ∀ a b c : Fin n, f {a, b, c} = lat (p a) (p b) (p c) := by
+    intro a b c; simp only [f, lat, Finset.coe_insert, Finset.coe_singleton, Set.image_insert_eq, Set.image_singleton]
+  have hE : ∀ e ∈ wallE T, f e.1 = f e.2 := by
+    intro e he
+    obtain ⟨w, hw, rfl⟩ := List.mem_map.mp he
+    simp only [hf]; exact same_lat (hT w hw)
+  have key : ∀ t ∈ T, lat (p t.1) (p t.2.1) (p t.2.2) = f {t0.1, t0.2.1, t0.2.2} := by
+    intro t ht
+    have := List.all_eq_true.mp hreach t ht
+    rw [← hf]; exact reach_eq _ f hE _ k _ (of_decide_eq_true this)
+  intro t ht t' ht'
+  rw [key t ht, key t' ht']
+
+theorem tetra_one_lattice : ∀ t ∈ tetraTris, ∀ t' ∈ tetraTris,
+    lat (tetra t.1) (tetra t.2.1) (tetra t.2.2) = lat (tetra t'.1) (tetra t'.2.1) (tetra t'.2.2) :=
+  one_lattice_of tetraTris tetra tetra_every_wall 4 (0, 1, 2) (by decide +kernel)
+
+theorem octa_one_lattice : ∀ t ∈ octaTris, ∀ t' ∈ octaTris,
+    lat (octa t.1) (octa t.2.1) (octa t.2.2) = lat (octa t'.1) (octa t'.2.1) (octa t'.2.2) :=
+  one_lattice_of octaTris octa octa_every_wall 8 (octaTris.headD (0, 0, 0)) (by decide +kernel)
+
+theorem cuboct_one_lattice : ∀ t ∈ jitTris, ∀ t' ∈ jitTris,
+    lat (jit 1 t.1) (jit 1 t.2.1) (jit 1 t.2.2) = lat (jit 1 t'.1) (jit 1 t'.2.1) (jit 1 t'.2.2) :=
+  one_lattice_of jitTris (jit 1) cuboct_every_wall 20 (jitTris.headD (0, 0, 0)) (by decide +kernel)
+
+theorem rd_one_lattice : ∀ t ∈ cubeTris, ∀ t' ∈ cubeTris,
+    lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) = lat (cubeS 2 t'.1) (cubeS 2 t'.2.1) (cubeS 2 t'.2.2) :=
+  one_lattice_of cubeTris (cubeS 2) rd_every_wall 24 (cubeTris.headD (0, 0, 0)) (by decide +kernel)
+
 theorem walls_closed : closed tetraTris = true ∧ closed octaTris = true ∧ closed cubeTris = true ∧
     closed jitTris = true ∧ closed dodecaTris = true := by decide +kernel
 

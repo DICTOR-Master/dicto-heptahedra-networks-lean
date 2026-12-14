@@ -13,6 +13,7 @@ public import DictoHeptahedra.Walls
 public import DictoHeptahedra.Shadow
 public import DictoHeptahedra.Cones
 public import DictoHeptahedra.Lattice
+public import DictoHeptahedra.Ammann
 
 @[expose] public section
 
@@ -415,5 +416,41 @@ theorem cell_rhombohedron (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → �
     placeR f '' Families.piece b n = {x | ∃ t ∈ Families.piece b 0,
       x = placeR f (fun i => (n i : ℝ)) + ∑ i : Fin 3, t i • ((2 / 3 : ℝ) • sc (f.getD i (true, 0)))} :=
   by apply @_root_.DictoHeptahedra.Shadow.cell_rhombohedron <;> assumption
+
+theorem wall_rhombohedron : ∀ f ∈ faces, ∀ g ∈ faces, ∀ a ∈ f, ∀ b ∈ f, ∀ c ∈ f, ∀ d ∈ g,
+    a ≠ b → a ∈ g → b ∈ g → c ∉ g → d ∉ f →
+    (a.2 ≠ c.2 ∧ a.2 ≠ d.2 ∧ c.2 ≠ d.2) ∧
+    (sc a ⬝ᵥ sc a = 2 + φ ∧ sc c ⬝ᵥ sc c = 2 + φ ∧ sc d ⬝ᵥ sc d = 2 + φ) ∧
+    (√5 * (sc a ⬝ᵥ sc c) = 2 + φ ∧ √5 * (sc a ⬝ᵥ sc d) = 2 + φ ∧ √5 * (sc c ⬝ᵥ sc d) = -(2 + φ)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.wall_rhombohedron <;> assumption
+
+theorem wall_count : ∀ f ∈ faces, (faces.filter fun g => (f.filter (· ∈ g)).length = 2).length = 3 :=
+  by apply @_root_.DictoHeptahedra.Shadow.wall_count <;> assumption
+
+theorem wall_total : (faces.flatMap fun f => faces.filter fun g => (f.filter (· ∈ g)).length = 2).length = 60 :=
+  by apply @_root_.DictoHeptahedra.Shadow.wall_total <;> assumption
+
+theorem first_cubes_meet {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) :
+    placeR f '' Families.cube 0 ∩ placeR g '' Families.cube 0 =
+      placeR f '' {u | u ∈ Families.cube 0 ∧ ∀ i : Fin 3, f.getD i (true, 0) ∉ g → u i = 0} :=
+  by apply @_root_.DictoHeptahedra.Shadow.first_cubes_meet <;> assumption
+
+theorem first_cubes_wall {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) (i : Fin 3)
+    (hi : f.getD i (true, 0) ∉ g) (hj : ∀ j : Fin 3, j ≠ i → f.getD j (true, 0) ∈ g) :
+    placeR f '' Families.cube 0 ∩ placeR g '' Families.cube 0 =
+      placeR f '' {u | u ∈ Families.cube 0 ∧ u i = 0} :=
+  by apply @_root_.DictoHeptahedra.Shadow.first_cubes_wall <;> assumption
+
+theorem central_face_nbr : ∀ f ∈ faces, ∀ i : Fin 3,
+    (faces.filter fun g => f.getD i (true, 0) ∉ g ∧ ∀ j : Fin 3, j ≠ i → f.getD j (true, 0) ∈ g).length = 1 :=
+  by apply @_root_.DictoHeptahedra.Shadow.central_face_nbr <;> assumption
+
+theorem first_cube_private {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) (hfg : f ≠ g)
+    {u : Fin 3 → ℝ} (hu : ∀ i, 0 < u i) : placeR f u ∉ placeR g '' Families.cube 0 :=
+  by apply @_root_.DictoHeptahedra.Shadow.first_cube_private <;> assumption
+
+theorem first_cubes_union_in_cone {f : List (Bool × Fin 6)} (hf : f ∈ faces) :
+    placeR f '' {u | ∀ i, 0 ≤ u i} ∩ ⋃ g ∈ faces, placeR g '' Families.cube 0 = placeR f '' Families.cube 0 :=
+  by apply @_root_.DictoHeptahedra.Shadow.first_cubes_union_in_cone <;> assumption
 
 end DictoHeptahedra.Networks

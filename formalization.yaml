@@ -40,7 +40,13 @@ project:
     space that cube is the prolate golden rhombohedron (Kowalewski 1938;
     equal edges at cos = 1/sqrt 5), so each cell is half of one, cut
     through its centre; two cells meet exactly in the projection of the
-    meeting of their lattice half-cubes. This formalises
+    meeting of their lattice half-cubes. Across each of the thirty walls the
+    projected cube is the oblate golden rhombohedron, so the network carries
+    both rhombohedra of Ammann's three-dimensional Penrose tiling, prolate in
+    the cones and oblate across the walls; the twenty first cubes meet
+    pairwise exactly in what their shared corners span, each central rhombus
+    shared with exactly one neighbour, the arrangement of the rhombic
+    hexecontahedron. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
@@ -692,9 +698,49 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Each cell is half of a prolate golden rhombohedron, cut through its centre."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.wall_rhombohedron"
+      module: "Challenge"
+      status: "proved"
+      note: "Across each wall the projected cube on a shared corner and the two far corners is the oblate golden rhombohedron."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.wall_count"
+      module: "Challenge"
+      status: "proved"
+      note: "Each face has exactly three walls."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.wall_total"
+      module: "Challenge"
+      status: "proved"
+      note: "Thirty walls in all (sixty ordered pairs)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.first_cubes_meet"
+      module: "Challenge"
+      status: "proved"
+      note: "Two first cubes meet exactly in what the corners their faces share span."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.first_cubes_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Across a wall two first cubes meet in a central rhombus."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.central_face_nbr"
+      module: "Challenge"
+      status: "proved"
+      note: "Each central rhombus of a first cube is shared with exactly one neighbour."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.first_cube_private"
+      module: "Challenge"
+      status: "proved"
+      note: "Interior points of a first cube lie in no other first cube."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.first_cubes_union_in_cone"
+      module: "Challenge"
+      status: "proved"
+      note: "In each cone the union of the first cubes is that cone's cube."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
   credits as listed under sources and as cited in the paper: Fuller (the
   jitterbug); Mackay; Kramer and Neri; Duneau and Katz; Elser; Batyrev;
-  Watanabe and Watanabe; Casagrande; Kowalewski (the golden rhombohedra).
+  Watanabe and Watanabe; Casagrande; Kowalewski and Ammann (the golden rhombohedra).

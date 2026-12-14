@@ -114,7 +114,15 @@
     "DictoHeptahedra.Networks.vertices_finite",
     "DictoHeptahedra.Networks.not_all_selected",
     "DictoHeptahedra.Networks.golden_rhombohedron",
-    "DictoHeptahedra.Networks.cell_rhombohedron"
+    "DictoHeptahedra.Networks.cell_rhombohedron",
+    "DictoHeptahedra.Networks.wall_rhombohedron",
+    "DictoHeptahedra.Networks.wall_count",
+    "DictoHeptahedra.Networks.wall_total",
+    "DictoHeptahedra.Networks.first_cubes_meet",
+    "DictoHeptahedra.Networks.first_cubes_wall",
+    "DictoHeptahedra.Networks.central_face_nbr",
+    "DictoHeptahedra.Networks.first_cube_private",
+    "DictoHeptahedra.Networks.first_cubes_union_in_cone"
   ],
   "definition_names": [],
   "permitted_axioms": [

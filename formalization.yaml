@@ -28,8 +28,10 @@ project:
     faces; its six corner vectors are independent over the whole numbers
     and each face lies on three different axes, so the icosahedral network
     is the image of the cubic lattice in six dimensions: every point is the
-    projection of its lift, one to one, and points meet exactly when their
-    lifts do. This formalises
+    projection of its lift; points of the cones over any two faces meet
+    exactly when their lifts do, so cells meet in the projection of the
+    meeting of their lifts; on points with rational frame coordinates the
+    projection is one to one. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.

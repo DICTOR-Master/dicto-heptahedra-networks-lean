@@ -14,6 +14,7 @@ public import DictoHeptahedra.Shadow
 public import DictoHeptahedra.Cones
 public import DictoHeptahedra.Lattice
 public import DictoHeptahedra.Ammann
+public import DictoHeptahedra.Volume
 
 @[expose] public section
 
@@ -452,5 +453,58 @@ theorem first_cube_private {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg :
 theorem first_cubes_union_in_cone {f : List (Bool × Fin 6)} (hf : f ∈ faces) :
     placeR f '' {u | ∀ i, 0 ≤ u i} ∩ ⋃ g ∈ faces, placeR g '' Families.cube 0 = placeR f '' Families.cube 0 :=
   by apply @_root_.DictoHeptahedra.Shadow.first_cubes_union_in_cone <;> assumption
+
+open MeasureTheory in
+theorem prolate_det : ∀ f ∈ faces,
+    |det3 (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0)))| = 3 + √5 :=
+  by apply @_root_.DictoHeptahedra.Shadow.prolate_det <;> assumption
+
+open MeasureTheory in
+theorem oblate_det : ∀ f ∈ faces, ∀ g ∈ faces, ∀ a ∈ f, ∀ b ∈ f, ∀ c ∈ f, ∀ d ∈ g,
+    a ≠ b → a ∈ g → b ∈ g → c ∉ g → d ∉ f → |det3 (sc a) (sc c) (sc d)| = 1 + √5 :=
+  by apply @_root_.DictoHeptahedra.Shadow.oblate_det <;> assumption
+
+open MeasureTheory in
+theorem prolate_oblate_ratio : (3 + √5 : ℝ) = φ * (1 + √5) :=
+  by apply @_root_.DictoHeptahedra.Shadow.prolate_oblate_ratio <;> assumption
+
+open MeasureTheory in
+theorem half_cells_ne (k p q : ℕ) (hq : q ≠ 0) :
+    (k : ℝ) * ((8 / 27) * (3 + √5) / 2) ≠ p * ((8 / 27) * (3 + √5)) + q * ((8 / 27) * (1 + √5)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.half_cells_ne <;> assumption
+
+open MeasureTheory in
+theorem volume_piece (b : Bool) (n : Fin 3 → ℤ) : volume (Families.piece b n) = ENNReal.ofReal (1 / 2) :=
+  by apply @_root_.DictoHeptahedra.Shadow.volume_piece <;> assumption
+
+open MeasureTheory in
+theorem volume_prolate {f : List (Bool × Fin 6)} (hf : f ∈ faces) (n : Fin 3 → ℤ) :
+    volume (placeR f '' Families.cube n) = ENNReal.ofReal ((8 / 27) * (3 + √5)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.volume_prolate <;> assumption
+
+open MeasureTheory in
+theorem volume_oblate : ∀ f ∈ faces, ∀ g ∈ faces, ∀ a ∈ f, ∀ b ∈ f, ∀ c ∈ f, ∀ d ∈ g,
+    a ≠ b → a ∈ g → b ∈ g → c ∉ g → d ∉ f →
+    volume (frame (sc a) (sc c) (sc d) '' Families.cube 0) = ENNReal.ofReal ((8 / 27) * (1 + √5)) :=
+  by apply @_root_.DictoHeptahedra.Shadow.volume_oblate <;> assumption
+
+open MeasureTheory in
+theorem volume_cell {f : List (Bool × Fin 6)} (hf : f ∈ faces) (b : Bool) (n : Fin 3 → ℤ) :
+    volume (placeR f '' Families.piece b n) = ENNReal.ofReal ((8 / 27) * (3 + √5) / 2) :=
+  by apply @_root_.DictoHeptahedra.Shadow.volume_cell <;> assumption
+
+open MeasureTheory in
+theorem cells_volume_ne (S : Finset (List (Bool × Fin 6) × Bool × (Fin 3 → ℤ)))
+    (hS : ∀ c ∈ S, c.1 ∈ faces)
+    (hdisj : ∀ c ∈ S, ∀ c' ∈ S, c ≠ c' →
+      volume (placeR c.1 '' Families.piece c.2.1 c.2.2 ∩ placeR c'.1 '' Families.piece c'.2.1 c'.2.2) = 0)
+    {f₀ : List (Bool × Fin 6)} (hf₀ : f₀ ∈ faces)
+    {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) {a b c d : Bool × Fin 6}
+    (ha : a ∈ f) (hb : b ∈ f) (hc : c ∈ f) (hd : d ∈ g)
+    (hab : a ≠ b) (hag : a ∈ g) (hbg : b ∈ g) (hcg : c ∉ g) (hdf : d ∉ f)
+    (p q : ℕ) (hq : q ≠ 0) :
+    volume (⋃ c ∈ S, placeR c.1 '' Families.piece c.2.1 c.2.2) ≠
+      p * volume (placeR f₀ '' Families.cube 0) + q * volume (frame (sc a) (sc c) (sc d) '' Families.cube 0) :=
+  DictoHeptahedra.Shadow.cells_volume_ne S hS hdisj hf₀ hf hg ha hb hc hd hab hag hbg hcg hdf p q hq
 
 end DictoHeptahedra.Networks

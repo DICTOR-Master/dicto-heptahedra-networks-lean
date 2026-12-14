@@ -21,7 +21,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 121 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 130 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -59,6 +59,7 @@ definitions block of `Challenge.lean`:
 | `golden_rhombohedron`, `cell_rhombohedron` | Theorem 5 | Projected, the unit cube of every cone is the prolate golden rhombohedron (Kowalewski 1938): equal edges at cos = 1/√5; each cell is half of one, cut through its centre. |
 | `wall_rhombohedron`, `wall_count`, `wall_total` | Theorem 5 | Across each of the thirty walls the projected cube is the oblate golden rhombohedron: with the prolate one, the two rhombohedra of Ammann's three-dimensional Penrose tiling. |
 | `first_cubes_meet`, `first_cubes_wall`, `central_face_nbr`, `first_cube_private`, `first_cubes_union_in_cone` | Theorem 5 | The twenty first cubes meet pairwise exactly in what their shared corners span, each central rhombus shared with one neighbour: the arrangement of the rhombic hexecontahedron. |
+| `prolate_det`, `oblate_det`, `prolate_oblate_ratio`, `half_cells_ne`, `volume_piece`, `volume_prolate`, `volume_oblate`, `volume_cell`, `cells_volume_ne` | Theorem 5 | Volumes (8/27)(3+√5) and (8/27)(1+√5), ratio φ; each cell half a prolate; no union of cells has the volume of p prolate and q ≥ 1 oblate rhombohedra. |
 | `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each cell is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, the eight corners of that cube being selected points; two cells meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two cells meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
@@ -128,7 +129,7 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lea
 official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
 dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
 far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
-one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, the proof that the cones cover space without the strict inequality at the faces, the rhombohedron's edges claimed at 60°, and the wall rhombohedron claimed prolate.
+one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, the proof that the cones cover space without the strict inequality at the faces, the rhombohedron's edges claimed at 60°, the wall rhombohedron claimed prolate, and the volume inequality without at least one oblate piece.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

@@ -46,7 +46,11 @@ project:
     the cones and oblate across the walls; the twenty first cubes meet
     pairwise exactly in what their shared corners span, each central rhombus
     shared with exactly one neighbour, the arrangement of the rhombic
-    hexecontahedron. This formalises
+    hexecontahedron. At the network's edge length the two rhombohedra have
+    volumes (8/27)(3 + sqrt 5) and (8/27)(1 + sqrt 5), in ratio phi, and each
+    cell has half the prolate volume, so no finite union of cells meeting
+    pairwise in measure zero has the volume of p prolate and q >= 1 oblate
+    rhombohedra. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
@@ -738,6 +742,51 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "In each cone the union of the first cubes is that cone's cube."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.prolate_det"
+      module: "Challenge"
+      status: "proved"
+      note: "The prolate golden rhombohedron of every face: |det| = 3 + sqrt 5."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.oblate_det"
+      module: "Challenge"
+      status: "proved"
+      note: "The oblate golden rhombohedron across every wall: |det| = 1 + sqrt 5."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.prolate_oblate_ratio"
+      module: "Challenge"
+      status: "proved"
+      note: "Volume ratio phi."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.half_cells_ne"
+      module: "Challenge"
+      status: "proved"
+      note: "Half-cell volumes never equal p prolate + q oblate with q >= 1 (sqrt 5 irrational)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.volume_piece"
+      module: "Challenge"
+      status: "proved"
+      note: "Each piece of the cut grid has volume 1/2 in its frame."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.volume_prolate"
+      module: "Challenge"
+      status: "proved"
+      note: "Volume of a cube of a cone: (8/27)(3 + sqrt 5)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.volume_oblate"
+      module: "Challenge"
+      status: "proved"
+      note: "Volume of the wall rhombohedron: (8/27)(1 + sqrt 5)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.volume_cell"
+      module: "Challenge"
+      status: "proved"
+      note: "Each cell has half the prolate volume."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cells_volume_ne"
+      module: "Challenge"
+      status: "proved"
+      note: "No finite union of cells meeting in measure zero has the volume of p prolate and q >= 1 oblate rhombohedra."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

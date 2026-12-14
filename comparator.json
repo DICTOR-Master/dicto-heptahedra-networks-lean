@@ -122,7 +122,16 @@
     "DictoHeptahedra.Networks.first_cubes_wall",
     "DictoHeptahedra.Networks.central_face_nbr",
     "DictoHeptahedra.Networks.first_cube_private",
-    "DictoHeptahedra.Networks.first_cubes_union_in_cone"
+    "DictoHeptahedra.Networks.first_cubes_union_in_cone",
+    "DictoHeptahedra.Networks.prolate_det",
+    "DictoHeptahedra.Networks.oblate_det",
+    "DictoHeptahedra.Networks.prolate_oblate_ratio",
+    "DictoHeptahedra.Networks.half_cells_ne",
+    "DictoHeptahedra.Networks.volume_piece",
+    "DictoHeptahedra.Networks.volume_prolate",
+    "DictoHeptahedra.Networks.volume_oblate",
+    "DictoHeptahedra.Networks.volume_cell",
+    "DictoHeptahedra.Networks.cells_volume_ne"
   ],
   "definition_names": [],
   "permitted_axioms": [

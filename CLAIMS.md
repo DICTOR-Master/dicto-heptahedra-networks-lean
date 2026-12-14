@@ -26,4 +26,5 @@ quantified over `walls` covers every wall.
 
 Not formalised, stated as such in the paper: the identification of the single lattices as the face-centred cubic
 (t = 1) and body-centred cubic (s = 2) lattices (by hand, checked exactly by study scripts); the Euler characteristic of
-the shells; the classification of smooth Fano 3-polytopes (cited); the wall counts of the non-Platonic deltahedra.
+the shells; the classification of smooth Fano 3-polytopes (cited); the wall counts of the non-Platonic deltahedra; that every wall of
+a Platonic parent is a mirror plane (the reason given in the paper for k = −1; the theorems decide each wall directly).

@@ -6,18 +6,27 @@ project:
   name: "The DICTO Heptahedra networks: seams of the Platonic parents, the jitterbug twin lattice, families as boxes, the six-dimensional lift"
   description: >-
     Around a convex parent the DICTO Heptahedra fill the cones over its
-    faces, each cone following one lattice. Across every wall of the five
-    Platonic parents and the cuboctahedron, the lattice is shown to
-    continue or to break (a seam) by a whole-number test; along Fuller's
-    jitterbug path from the cuboctahedron (every wall continues) every wall
-    is a seam for every t > 1, the icosahedron included. Inside a sector, a
-    convex union of at least two pieces of the cut cube grid is a box of
-    whole cells. A reshaped pentagonal bipyramid has all fifteen walls
-    continuing, each face a lattice basis. The icosahedron's six corner
-    vectors are independent over the whole numbers and each face lies on
-    three different axes, so the icosahedral network is the image of the
-    cubic lattice in six dimensions. This formalises Theorems 1, 2, 3 and
-    5, and the construction in Theorem 4, of DICTO's paper "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions".
+    faces; in the frame of each cone the network is the cut cube grid (the
+    #126 piece is the half-cube; every point of a cone lies in a piece),
+    and a linear map sending a cone's corners to another's carries the grid
+    across. Across every wall of the five Platonic parents and the
+    cuboctahedron, the lattice is shown to continue or to break (a seam) by
+    a whole-number test; along Fuller's jitterbug path from the
+    cuboctahedron (every wall continues) every wall is a seam for every
+    t > 1, the icosahedron included; moving the cube's face centres to
+    (s, 0, 0), every wall is a seam for 1 < s < 2 and every wall continues
+    at the rhombic dodecahedron (s = 2), the parents staying convex. Inside
+    a sector a convex union of at least two pieces is a box of whole
+    cells; no plane of a sector is made of faces of whole pieces; shell s
+    has (s + 1)(s + 2)/2 hexagons per cone. A reshaped pentagonal bipyramid
+    is convex with all fifteen walls continuing, each face a lattice basis.
+    The icosahedron is cut out exactly by the planes of its twenty listed
+    faces; its six corner vectors are independent over the whole numbers
+    and each face lies on three different axes, so the icosahedral network
+    is the image of the cubic lattice in six dimensions. This formalises
+    Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
+    Proposition 3, and the construction and convexity in Theorem 4 of
+    DICTO's paper #136.
   authors:
     - "DICTO"
   license: "Apache-2.0"

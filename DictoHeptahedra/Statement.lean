@@ -155,6 +155,14 @@ def lift (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 6 → ℚ := fun k
 /-- the projection of six-dimensional space -/
 noncomputable def proj (m : Fin 6 → ℚ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, (m k : ℝ) • v k
 
+/-- the point with real frame coordinates `u` in the cone over the face `f` -/
+noncomputable def placeR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  frame (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0))) u
+
+/-- its lift: `±u i` on the axis of the `i`-th corner of `f` -/
+noncomputable def liftR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 6 → ℝ := fun k =>
+  ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
+
 end Shadow
 
 namespace Walls

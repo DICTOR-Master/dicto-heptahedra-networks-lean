@@ -179,6 +179,14 @@ def lift (f : List (Bool × Fin 6)) (u : Fin 3 → ℚ) : Fin 6 → ℚ := fun k
 /-- the projection of six-dimensional space -/
 noncomputable def proj (m : Fin 6 → ℚ) : Fin 3 → ℝ := (2 / 3 : ℝ) • ∑ k, (m k : ℝ) • v k
 
+/-- the point with real frame coordinates `u` in the cone over the face `f` -/
+noncomputable def placeR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  frame (sc (f.getD 0 (true, 0))) (sc (f.getD 1 (true, 0))) (sc (f.getD 2 (true, 0))) u
+
+/-- its lift: `±u i` on the axis of the `i`-th corner of `f` -/
+noncomputable def liftR (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) : Fin 6 → ℝ := fun k =>
+  ∑ i : Fin 3, if (f.getD i (true, 0)).2 = k then (if (f.getD i (true, 0)).1 then u i else -u i) else 0
+
 end Shadow
 
 namespace Walls
@@ -641,6 +649,22 @@ theorem ico_corners_lift : ∀ i, jit Lift.φ i = Props.sc (jv i) :=
   sorry
 
 theorem ico_tris_faces : ∀ t ∈ jitTris, ∃ f ∈ Lift.faces, f.Perm [jv t.1, jv t.2.1, jv t.2.2] :=
+  sorry
+
+theorem cone_incidence {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) {u w : Fin 3 → ℝ}
+    (hu : ∀ i, 0 ≤ u i) (hw : ∀ i, 0 ≤ w i) : placeR f u = placeR g w ↔ liftR f u = liftR g w :=
+  sorry
+
+theorem cells_meet {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) {A B : Set (Fin 3 → ℝ)}
+    (hA : ∀ u ∈ A, ∀ i, 0 ≤ u i) (hB : ∀ w ∈ B, ∀ i, 0 ≤ w i) :
+    placeR f '' A ∩ placeR g '' B = placeR f '' {u | u ∈ A ∧ ∃ w ∈ B, liftR f u = liftR g w} :=
+  sorry
+
+theorem piece_nonneg (b : Bool) {n : Fin 3 → ℤ} (hn : ∀ k, 0 ≤ n k) : ∀ u ∈ Families.piece b n, ∀ i, 0 ≤ u i :=
+  sorry
+
+theorem placeR_proj (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) :
+    placeR f u = (2 / 3 : ℝ) • ∑ k, liftR f u k • v k :=
   sorry
 
 end DictoHeptahedra.Networks

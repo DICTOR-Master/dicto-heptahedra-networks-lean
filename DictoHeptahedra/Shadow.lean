@@ -19,7 +19,7 @@ and the projection sends `m` to `(2/3) Σ m k • v k`.
   projections of the points of `ℤ⁶` on the coordinate faces chosen by the faces of the icosahedron.
 * `proj_inj`: the projection is one to one on `ℚ⁶` (the six vectors are independent over the rationals).
 * `incidence`: points with rational frame coordinates (every corner of every piece among them) coincide in space exactly
-  when their lifts coincide in six dimensions.
+  when their lifts coincide in six dimensions. For all real points of the cones, and for cells, see `Cones`.
 
 With Claude (Anthropic).
 -/

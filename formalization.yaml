@@ -58,7 +58,8 @@ sources:
       of pieces classified, both directions), 4 (the lattice continues
       across every wall exactly when all sectors span one lattice; the
       reshaped pentagonal bipyramid) and 5 (the six-dimensional lattice: the
-      projection, one to one, and incidence) are formalised, both
+      projection, and the incidence of points and cells in the cones) are
+      formalised, both
       movements classified (tie and one shared lattice exactly at t = 1
       and at s = 2), with
       Propositions 1, 2 and 4, the count in Proposition 3, the convexity of
@@ -167,8 +168,8 @@ fidelity:
     the bound on the number of corners and the classification of smooth
     Fano 3-polytopes are cited. (4) Theorem 5 is stated as independence
     over the whole numbers, the twenty faces as signed index triples, the
-    thirty edges as squared lengths, and incidence for rational frame
-    coordinates.
+    thirty edges as squared lengths; incidence is stated for real points
+    of the cones (and for rational points of any cone).
 
 review:
   status: "self-assessed"
@@ -600,6 +601,26 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Each of its twenty triangles is one of the listed faces of the lift."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cone_incidence"
+      module: "Challenge"
+      status: "proved"
+      note: "Real points of the cones over any two faces coincide exactly when their lifts do."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cells_meet"
+      module: "Challenge"
+      status: "proved"
+      note: "Two sets of frame coordinates in two cones (cells among them) meet exactly in the projection of the meeting of their lifts."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.piece_nonneg"
+      module: "Challenge"
+      status: "proved"
+      note: "The pieces of the grid with n ≥ 0 lie in the cone."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.placeR_proj"
+      module: "Challenge"
+      status: "proved"
+      note: "Every real point of every cone is the projection of its lift."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

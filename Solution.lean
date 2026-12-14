@@ -11,6 +11,7 @@ public import DictoHeptahedra.Classify
 public import DictoHeptahedra.Tied
 public import DictoHeptahedra.Walls
 public import DictoHeptahedra.Shadow
+public import DictoHeptahedra.Cones
 
 @[expose] public section
 
@@ -346,5 +347,21 @@ theorem ico_corners_lift : ∀ i, jit Lift.φ i = Props.sc (jv i) :=
 
 theorem ico_tris_faces : ∀ t ∈ jitTris, ∃ f ∈ Lift.faces, f.Perm [jv t.1, jv t.2.1, jv t.2.2] :=
   @_root_.DictoHeptahedra.Walls.ico_tris_faces
+
+theorem cone_incidence {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) {u w : Fin 3 → ℝ}
+    (hu : ∀ i, 0 ≤ u i) (hw : ∀ i, 0 ≤ w i) : placeR f u = placeR g w ↔ liftR f u = liftR g w :=
+  by apply @_root_.DictoHeptahedra.Shadow.cone_incidence <;> assumption
+
+theorem cells_meet {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg : g ∈ faces) {A B : Set (Fin 3 → ℝ)}
+    (hA : ∀ u ∈ A, ∀ i, 0 ≤ u i) (hB : ∀ w ∈ B, ∀ i, 0 ≤ w i) :
+    placeR f '' A ∩ placeR g '' B = placeR f '' {u | u ∈ A ∧ ∃ w ∈ B, liftR f u = liftR g w} :=
+  by apply @_root_.DictoHeptahedra.Shadow.cells_meet <;> assumption
+
+theorem piece_nonneg (b : Bool) {n : Fin 3 → ℤ} (hn : ∀ k, 0 ≤ n k) : ∀ u ∈ Families.piece b n, ∀ i, 0 ≤ u i :=
+  by apply @_root_.DictoHeptahedra.Shadow.piece_nonneg <;> assumption
+
+theorem placeR_proj (f : List (Bool × Fin 6)) (u : Fin 3 → ℝ) :
+    placeR f u = (2 / 3 : ℝ) • ∑ k, liftR f u k • v k :=
+  @_root_.DictoHeptahedra.Shadow.placeR_proj f u
 
 end DictoHeptahedra.Networks

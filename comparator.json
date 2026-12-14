@@ -98,7 +98,11 @@
     "DictoHeptahedra.Networks.cube_edge_count",
     "DictoHeptahedra.Networks.cubeS_convex",
     "DictoHeptahedra.Networks.ico_corners_lift",
-    "DictoHeptahedra.Networks.ico_tris_faces"
+    "DictoHeptahedra.Networks.ico_tris_faces",
+    "DictoHeptahedra.Networks.cone_incidence",
+    "DictoHeptahedra.Networks.cells_meet",
+    "DictoHeptahedra.Networks.piece_nonneg",
+    "DictoHeptahedra.Networks.placeR_proj"
   ],
   "definition_names": [],
   "permitted_axioms": [

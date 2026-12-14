@@ -12,7 +12,7 @@ lattice, to the icosahedron, with every wall a seam for every t > 1 (one network
 rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
 boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of the cubic lattice in six dimensions (every point the
-projection of its lift, the projection one to one on rational points, points coinciding exactly when their lifts do); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
+projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so cells meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
 is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
@@ -20,7 +20,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 97 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 101 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -31,7 +31,7 @@ definitions block of `Challenge.lean`:
   union of the cubes of a set of whole-number points).
 - `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
 - `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (two sectors across a wall, far corners on opposite sides).
-- `place`, `lift`, `proj` (a point of the network by its frame coordinates, its lift to six dimensions, the projection back).
+- `place`, `lift`, `proj` (a point of the network by its rational frame coordinates, its lift to six dimensions, the projection back); `placeR`, `liftR` (the same for real frame coordinates).
 - `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; a closed surface), `Tie`, `Break` (the
   lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
   with their triangles.
@@ -53,6 +53,7 @@ definitions block of `Challenge.lean`:
 | `cube_rd_classify`, `cube_rd_one_lattice_iff` | Theorem 2b | For 1 ≤ s ≤ 2: every wall continues exactly at s = 2, and all sectors span one lattice exactly at s = 2. |
 | `cubeS_convex` | Theorem 2b | For 1 ≤ s ≤ 2 every corner lies on the inner side of every face plane. |
 | `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
+| `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two cells meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
 | `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |

@@ -1,0 +1,24 @@
+/-!
+# The DICTO Heptahedra networks: seams, the jitterbug, families and the six-dimensional lift (statements)
+
+Statements of DICTO's paper "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions".
+
+**Seams** (Theorems 1, 2). Around a convex parent the DICTO Heptahedra sit in cones over its faces; in the sector of a
+triangle `X, Y, Z` (corners measured from the centre) the cells follow the lattice spanned by `X, Y, Z`. Across the wall
+`X, Y` the neighbouring triangle is `X, Y, Z'`. `SameLattice X Y Z Z'`: `Z' = i X + j Y - Z` with whole `i, j`, so both
+sectors share one lattice. `Seam X Y Z Z'`: `Z'` is not a whole combination of `X, Y, Z`. The parents: tetrahedron,
+octahedron, cube, cuboctahedron, the jitterbug path `(0, ±1, ±t)` (cyclic; `t = 1` cuboctahedron, `t = φ` icosahedron),
+dodecahedron.
+
+**Families** (Theorem 3). The cut cube grid: each unit cube `cube n` is cut by the plane `x+y+z = n0+n1+n2+3/2` into two
+pieces, `piece true n` (the DICTO heptahedron side) and `piece false n`; `K S` is the union of a finite set `S` of pieces.
+A convex union of at least two pieces contains, with each piece, the other piece of its cube, and its cubes form a box.
+
+**Distortion and lift** (Theorems 4, 5). A reshaped pentagonal bipyramid (`E`, `N`, `S`) whose walls all continue and
+whose faces are lattice bases; the icosahedron's corners `±v k` with `v 0 … v 5` independent over the whole numbers, each
+face `±v a, ±v b, ±v c` with distinct indices, edges of squared length 4 (`d2`): the icosahedral network is the image of
+one lattice in six dimensions.
+
+With Claude (Anthropic).
+-/
+

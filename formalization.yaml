@@ -1,0 +1,435 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The DICTO Heptahedra networks: seams of the Platonic parents, the jitterbug twin lattice, families as boxes, the six-dimensional lift"
+  description: >-
+    Around a convex parent the DICTO Heptahedra fill the cones over its
+    faces, each cone following one lattice. Across every wall of the five
+    Platonic parents and the cuboctahedron, the lattice is shown to
+    continue or to break (a seam) by a whole-number test; along Fuller's
+    jitterbug path from the cuboctahedron (every wall continues) every wall
+    is a seam for every t > 1, the icosahedron included. Inside a sector, a
+    convex union of at least two pieces of the cut cube grid is a box of
+    whole cells. A reshaped pentagonal bipyramid has all fifteen walls
+    continuing, each face a lattice basis. The icosahedron's six corner
+    vectors are independent over the whole numbers and each face lies on
+    three different axes, so the icosahedral network is the image of the
+    cubic lattice in six dimensions. This formalises Theorems 1, 2, 3 and
+    5, and the construction in Theorem 4, of DICTO's paper "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions".
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C22", "52B10"]
+
+sources:
+  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 3, 5 and the construction in Theorem 4"
+    authors:
+      - "DICTO"
+    id: "PENDING-DOI"
+    type: "paper"
+    location: "PENDING-DOI"
+    relationship: "formalizes"
+    note: >-
+      Theorems 1 (seams of the Platonic parents), 2 (the jitterbug twin
+      pair), 3 (families inside a sector are boxes) and 5 (the
+      six-dimensional lattice), and the reshaped pentagonal bipyramid of
+      Theorem 4, are formalised. Not formalised: Propositions 1 to 4, the
+      exact seam counts of the other deltahedra, and the cited
+      classification of smooth Fano 3-polytopes used in Theorem 4.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "The DICTO Heptahedra: Every Tetrahedron Cut at Three Corners by a Third Fills Space (paper #126)"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24698637"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24698637"
+    relationship: "background"
+    note: "The DICTO Heptahedra, their shells round a convex parent and the cut cube grid of a cone (Theorem 7 there)."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "On periodic and non-periodic space fillings of Em obtained by projection"
+    authors:
+      - "P. Kramer"
+      - "R. Neri"
+    id: "doi:10.1107/S0108767384001203"
+    type: "paper"
+    location: "Acta Cryst. A 40 (1984) 580-587"
+    relationship: "background"
+    note: "Projection from higher-dimensional lattices to icosahedral structures (the six-dimensional picture of Theorem 5)."
+    author_endorsement: "n/a"
+  - title: "Quasiperiodic patterns"
+    authors:
+      - "M. Duneau"
+      - "A. Katz"
+    id: "doi:10.1103/PhysRevLett.54.2688"
+    type: "paper"
+    location: "Phys. Rev. Lett. 54 (1985) 2688-2691"
+    relationship: "background"
+    note: "Cut-and-project construction of icosahedral quasiperiodic patterns from the six-dimensional cubic lattice."
+    author_endorsement: "n/a"
+  - title: "Indexing problems in quasicrystal diffraction"
+    authors:
+      - "V. Elser"
+    id: "doi:10.1103/PhysRevB.32.4892"
+    type: "paper"
+    location: "Phys. Rev. B 32 (1985) 4892-4898"
+    relationship: "background"
+    note: "Indexing icosahedral diffraction by six whole numbers."
+    author_endorsement: "n/a"
+  - title: "On the classification of toric Fano 4-folds"
+    authors:
+      - "V. V. Batyrev"
+    id: "doi:10.1007/BF02367245"
+    type: "paper"
+    location: "J. Math. Sci. 94 (1999) 1021-1050"
+    relationship: "background"
+    note: "The eighteen smooth Fano 3-polytopes (Theorem 2.5.2 there), cited in Theorem 4; not formalised."
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Formalised (54 theorems, namespace DictoHeptahedra.Networks):
+    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m. Not formalised: Propositions 1 to 4 of the paper, the exact
+    seam counts of the other deltahedra, the classification of smooth Fano
+    3-polytopes (cited).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
+        workstation; plain Mathlib tactics; the entry files (statement module,
+        Challenge, Solution) generated from the library by scripts/gen_entry.py.
+      cost:
+        wall_time: "one day (14 December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO set the investigation and its proposals (the networks as
+        lattices, the twin lattice of the cuboctahedral and icosahedral
+        networks, the jitterbug, a higher dimension); the agent proved the
+        statements with milestone builds and negative controls.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO directed the work; the Lean statements and proofs were written by
+    the agent. Every milestone was checked by a Lake build and by #print
+    axioms (only propext, Classical.choice and Quot.sound). No independent
+    human line-by-line audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The seam test is stated for the corner vectors of each wall as
+    explicit coordinates (corners measured from the centre); the parents
+    are given by these coordinates, not as polytopes. (2) The families are
+    stated in the frame of one cone (the cut cube grid of whole-number
+    cubes); the affine map to each sector is not formalised. (3) Theorem 4
+    is formalised for the reshaped pentagonal bipyramid only; the bound on
+    the number of corners and the classification are cited. (4) Theorem 5
+    is stated as independence over the whole numbers, the twenty faces as
+    signed index triples, and the thirty edges as squared lengths.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with the paper (correspondence table
+    in README.md). Outside the repository, on the entry's Lean files
+    (identical in the release commit): a copy of the entry with the
+    hypothesis 1 < t of jitterbug_square_seam changed to 0 < t is rejected
+    by the comparator ("theorem statement do not match"). The paper has not
+    had human peer review.
+
+alignment:
+  namespace: "DictoHeptahedra.Networks"
+  statements:
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.tetrahedron_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1))."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.octahedron_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Octahedron, edge wall: the lattice continues ((i, j) = (0, 0))."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.cube_inface_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Cube, wall inside a face: the lattice continues ((i, j) = (2, 0))."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.cuboct_square_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Cuboctahedron (the jitterbug at t = 1), wall inside a square: the lattice continues."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.cuboct_edge_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Cuboctahedron, edge wall: the lattice continues."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.cube_edge_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Cube, edge wall: a seam."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.jitterbug_square_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Every t > 1 on the jitterbug path: the wall inside a square of the cuboctahedron is a seam."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.jitterbug_edge_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Every t > 1 on the jitterbug path: the edge wall is a seam."
+    - source: "Theorems 1, 2"
+      lean: "DictoHeptahedra.Networks.icosahedron_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Icosahedron (the jitterbug at t = φ): a seam."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.dodecahedron_inface_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Dodecahedron, wall inside a face: a seam."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.dodecahedron_edge_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "Dodecahedron, edge wall: a seam."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.H_imp_W"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex union of at least two pieces that holds the heptahedron of a cube holds its window."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.W_imp_H"
+      module: "Challenge"
+      status: "proved"
+      note: "And conversely (by the point reflection of the grid)."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.pair"
+      module: "Challenge"
+      status: "proved"
+      note: "Heptahedron iff window, cube by cube."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.union_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "The union is the union of whole cubes."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.box"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex union of unit cubes is a box: every cube between two of its cubes belongs to it."
+    - source: "Theorem 3"
+      lean: "DictoHeptahedra.Networks.pieces_box"
+      module: "Challenge"
+      status: "proved"
+      note: "Theorem 3 in full: the cubes of a convex union of at least two pieces form a box."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.equator_same"
+      module: "Challenge"
+      status: "proved"
+      note: "The reshaped pentagonal bipyramid: its five equator walls continue the lattice."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.meridian_same_N"
+      module: "Challenge"
+      status: "proved"
+      note: "Its five northern meridian walls continue the lattice."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.meridian_same_S"
+      module: "Challenge"
+      status: "proved"
+      note: "Its five southern meridian walls continue the lattice."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.faces_unimodular"
+      module: "Challenge"
+      status: "proved"
+      note: "Each of its ten faces, with the centre, is a lattice basis (determinant ±1)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_indep"
+      module: "Challenge"
+      status: "proved"
+      note: "The six corner vectors v 0 … v 5 of the icosahedron are independent over the whole numbers."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.faces_card"
+      module: "Challenge"
+      status: "proved"
+      note: "The twenty faces, as signed index triples."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.faces_distinct"
+      module: "Challenge"
+      status: "proved"
+      note: "Each face is ±v a, ±v b, ±v c with distinct a, b, c."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0p_1p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 0, v 1 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0p_4p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 0, v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1p_4p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 1, v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0p_5m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 0, −v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1p_5m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 1, −v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0p_2p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 0, v 2 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0p_3p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 0, v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2p_3p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 2, v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2p_4p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 2, v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_3p_5m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 3, −v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0m_1m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 0, −v 1 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0m_4m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 0, −v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1m_4m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 1, −v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0m_5p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 0, v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1m_5p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 1, v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0m_2m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 0, −v 2 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_0m_3m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 0, −v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2m_3m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 2, −v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2m_4m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 2, −v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_3m_5p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 3, v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1p_2m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 1, −v 2 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1p_3m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 1, −v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2m_5m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 2, −v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_3m_4p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 3, v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1m_2p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 1, v 2 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_1m_3p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 1, v 3 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_2p_5p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 2, v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_3p_4m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 3, −v 4 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_4p_5p"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge v 4, v 5 has squared length 4."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_edge_4m_5m"
+      module: "Challenge"
+      status: "proved"
+      note: "Edge −v 4, −v 5 has squared length 4."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
+  credits as listed under sources and as cited in the paper: Fuller (the
+  jitterbug); Mackay; Kramer and Neri; Duneau and Katz; Elser; Batyrev;
+  Watanabe and Watanabe; Casagrande.

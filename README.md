@@ -1,0 +1,90 @@
+# The DICTO Heptahedra Networks in Lean
+
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 3 and 5, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+(Cuboctahedral and Icosahedral: Seams, Shells and Families).
+
+**Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
+(DICTO, #126, doi:10.5281/zenodo.24698637); inside the cone over each face the cells follow one lattice, the cut cube grid. New
+here, machine-checked: the whole-number test across every wall of the five Platonic parents and the cuboctahedron (where the
+lattice continues, where it breaks into a seam); Fuller's jitterbug path from the cuboctahedron, where every wall continues, to the
+icosahedron, where every wall is a seam, with every wall a seam for every t > 1 (one network, two lattices); the families inside
+a sector (a convex union of at least two pieces of the cut cube grid is a box of whole cells); a reshaped pentagonal bipyramid
+whose fifteen walls all continue; and the icosahedron as the shadow of the cubic lattice in six dimensions (its six corner vectors
+independent over the whole numbers, each face on three different axes). The cut-and-project picture of icosahedral quasicrystals
+is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
+
+Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
+`automation`.
+
+## The result
+
+`Challenge.lean` states 54 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
+definitions block of `Challenge.lean`:
+
+- `SameLattice X Y Z Z'`: `Z' = i X + j Y − Z` for whole `i, j` (across the wall `X, Y`, the neighbouring sector `X, Y, Z'` has
+  the same lattice as `X, Y, Z`); `Seam X Y Z Z'`: `Z'` is no whole combination of `X, Y, Z`.
+- `cube n` (the unit cube at the whole-number point `n`), `piece true n` and `piece false n` (its two parts on either side of the
+  plane `x + y + z = n0 + n1 + n2 + 3/2`: the heptahedron and its window), `K S` (the union of a finite set of pieces), `U T` (the
+  union of the cubes of a set of whole-number points).
+- `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
+
+## Correspondence with the paper
+
+| Lean theorem (`DictoHeptahedra.Networks.`) | Paper | Statement |
+|---|---|---|
+| `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |
+| `octahedron_same` | Theorem 1 | Octahedron, edge wall: the lattice continues ((i, j) = (0, 0)). |
+| `cube_inface_same` | Theorem 1 | Cube, wall inside a face: the lattice continues ((i, j) = (2, 0)). |
+| `cuboct_square_same` | Theorem 2 | Cuboctahedron (the jitterbug at t = 1), wall inside a square: the lattice continues. |
+| `cuboct_edge_same` | Theorem 2 | Cuboctahedron, edge wall: the lattice continues. |
+| `cube_edge_seam` | Theorem 1 | Cube, edge wall: a seam. |
+| `jitterbug_square_seam` | Theorem 2 | Every t > 1 on the jitterbug path: the wall inside a square of the cuboctahedron is a seam. |
+| `jitterbug_edge_seam` | Theorem 2 | Every t > 1 on the jitterbug path: the edge wall is a seam. |
+| `icosahedron_seam` | Theorems 1, 2 | Icosahedron (the jitterbug at t = φ): a seam. |
+| `dodecahedron_inface_seam` | Theorem 1 | Dodecahedron, wall inside a face: a seam. |
+| `dodecahedron_edge_seam` | Theorem 1 | Dodecahedron, edge wall: a seam. |
+| `H_imp_W` | Theorem 3 | A convex union of at least two pieces that holds the heptahedron of a cube holds its window. |
+| `W_imp_H` | Theorem 3 | And conversely (by the point reflection of the grid). |
+| `pair` | Theorem 3 | Heptahedron iff window, cube by cube. |
+| `union_eq` | Theorem 3 | The union is the union of whole cubes. |
+| `box` | Theorem 3 | A convex union of unit cubes is a box: every cube between two of its cubes belongs to it. |
+| `pieces_box` | Theorem 3 | Theorem 3 in full: the cubes of a convex union of at least two pieces form a box. |
+| `equator_same` | Theorem 4 | The reshaped pentagonal bipyramid: its five equator walls continue the lattice. |
+| `meridian_same_N` | Theorem 4 | Its five northern meridian walls continue the lattice. |
+| `meridian_same_S` | Theorem 4 | Its five southern meridian walls continue the lattice. |
+| `faces_unimodular` | Theorem 4 | Each of its ten faces, with the centre, is a lattice basis (determinant ±1). |
+| `ico_indep` | Theorem 5 | The six corner vectors v 0 … v 5 of the icosahedron are independent over the whole numbers. |
+| `faces_card` | Theorem 5 | The twenty faces, as signed index triples. |
+| `faces_distinct` | Theorem 5 | Each face is ±v a, ±v b, ±v c with distinct a, b, c. |
+| `ico_edge_…` (30 theorems) | Theorem 5 | The thirty edges of the twenty faces have squared length 4. |
+
+## Scope
+
+Not formalised: Proposition 1 (the cut cube grid inside each cone, from #126), Propositions 2–4 (by hand in the paper, with
+exact computed checks), the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), and the
+classification of smooth Fano 3-polytopes used in Theorem 4 (Batyrev 1999; Watanabe and Watanabe 1982), which is cited.
+
+## Checking
+
+Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
+
+```
+lake exe cache get
+lake build
+python3 scripts/compare_statements.py
+bash scripts/verify-comparator.sh
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 54 theorems,
+and the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
+run on the entry's Lean files, identical in this commit).
+
+The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
+has not had human peer review.
+
+Submission, when the author decides: <https://submit.palomar-registry.org/>.
+
+## Licence
+
+Apache-2.0 (code). The paper is CC BY-SA 4.0.

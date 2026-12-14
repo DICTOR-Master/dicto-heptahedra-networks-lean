@@ -150,7 +150,7 @@ def det3 (X Y Z : Fin 3 → ℝ) : ℝ :=
 /-- the lattice of a sector: the whole-number combinations of its corners -/
 def lat (X Y Z : Fin 3 → ℝ) : Submodule ℤ (Fin 3 → ℝ) := Submodule.span ℤ {X, Y, Z}
 
-/-- a wall of a parent: sectors `a` and `b` are `X, Y, Z` and `X, Y, Z'`, with `Z, Z'` on opposite sides -/
+/-- lattice data for a wall: sector indices `a`, `b` whose lattices equal `lat X Y Z` and `lat X Y Z'`, with `Z`, `Z'` on opposite sides of the plane of `X`, `Y` (adjacency of the actual sectors is not checked; two sectors across a geometric wall give such data) -/
 structure Wall (ι : Type) (sec : ι → (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ)) where
   a : ι
   b : ι

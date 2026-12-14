@@ -8,7 +8,7 @@ A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3, 4 and 5, Propositions 
 here, machine-checked: every wall of the five Platonic parents and of the cuboctahedron and rhombic dodecahedron decided by
 the whole-number test (the lattice continues, or the wall is a seam both ways), with each parent a closed surface of triangles
 and one wall per edge; Fuller's jitterbug path from the cuboctahedron, where every wall continues and all sectors share one
-lattice, to the icosahedron, with every wall a seam for every t > 1 (one network, two lattices), and the second pair, cube to
+lattice, to the icosahedron, with every wall a seam for every t > 1 (the sectors on the two sides of every wall span different lattices), and the second pair, cube to
 rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
 boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of an explicit part of the cubic lattice in six dimensions (the selected integer
@@ -31,7 +31,7 @@ definitions block of `Challenge.lean`:
   plane `x + y + z = n0 + n1 + n2 + 3/2`: the heptahedron and its window), `K S` (the union of a finite set of pieces), `U T` (the
   union of the cubes of a set of whole-number points).
 - `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
-- `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (two sectors across a wall, far corners on opposite sides).
+- `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (lattice data for a wall: two sector indices `a`, `b` whose lattices equal `lat X Y Z` and `lat X Y Z'`, with `Z`, `Z'` on opposite sides of the plane of `X`, `Y`; the structure does not check that the two sectors are geometric neighbours or that their own corner triples are `X, Y, Z` and `X, Y, Z'`. Two sectors adjacent across a geometric wall, with `X`, `Y` their shared corners and `Z`, `Z'` their far corners, give such data: that is the application in Theorem 4).
 - `place`, `lift`, `proj` (a point of the network by its rational frame coordinates, its lift to six dimensions, the projection back); `placeR`, `liftR` (the same for real frame coordinates); `projR`, `axis`, `sel`, `Sel`, `latCell` (the real projection, the signed unit vectors, the selected integer points and the lattice half-cubes).
 - `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; a closed surface), `Tie`, `Break` (the
   lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
@@ -66,7 +66,7 @@ definitions block of `Challenge.lean`:
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
 | `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |
 | `convex_iff` | Theorem 3 | The convex unions of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
-| `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice; a parent ties exactly when all its sectors do. |
+| `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice. For a list of `Wall` data whose walls join every two sector indices (`hconn`: the graph on the indices with an edge for each wall is connected), every wall continues exactly when all sectors span one lattice; applied to the walls of a parent, a parent ties exactly when all its sectors do. |
 | `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point with rational frame coordinates (every corner of every cell among them) is the projection of its lift; the projection is one to one; such points coincide exactly when their lifts do. |
 | `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |
 | `octahedron_same` | Theorem 1 | Octahedron, edge wall: the lattice continues ((i, j) = (0, 0)). |
@@ -109,6 +109,8 @@ definitions block of `Challenge.lean`:
 | `ico_faces_on` | Theorem 5 | Each listed face's three corners lie on its plane. |
 
 ## Scope
+
+Reading the six-dimensional statements. `place`, `placeR`, `lift`, `liftR`, `sel` and `latCell` take any list `f` of signed axes and any coordinates, and `f.getD i (true, 0)` reads a missing entry as `+v 0`. So `place_eq_proj`, `placeR_proj`, `vertex_proj` and `cell_proj` are algebraic identities that hold for every list and every coordinates, including lists that are not a face (the empty list collapses the frame to a line) and points outside the network (for a listed face, `sel f n` with a negative entry of `n` need not lie in `Sel`). Their geometric reading, a grid vertex or a piece of the network as the projection of a selected lattice point or lattice half-cube, holds when `f ∈ faces` and, for a network cube based at a selected point, `n ≥ 0`; these are the hypotheses of `vertices_eq`, `latCell_corners`, `piece_nonneg` and `cells_meet_lattice`, which state it.
 
 Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), the identification
 of the single lattices as face-centred cubic (t = 1) and body-centred cubic (s = 2), and the classification of smooth Fano

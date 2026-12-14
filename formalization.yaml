@@ -19,7 +19,7 @@ project:
     (s, 0, 0), every wall is a seam for 1 < s < 2 and every wall continues
     at the rhombic dodecahedron (s = 2), the parents staying convex. Inside
     a sector the convex unions of pieces are exactly the single pieces
-    and the boxes of whole cells; no plane of a sector is made of faces of whole pieces; shell s
+    and the boxes of whole cells; in a sector's frame every plane x0 + x1 + x2 = c with c > 0 meets the interior of a piece; shell s
     has (s + 1)(s + 2)/2 hexagons per cone. Across a wall the lattice continues exactly when the two
     sectors span one lattice, so a parent ties exactly when all its
     sectors do; a reshaped pentagonal bipyramid is convex with all fifteen
@@ -142,8 +142,8 @@ sources:
 
 status:
   scope: >-
-    Formalised (68 theorems, namespace DictoHeptahedra.Networks):
-    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m, no_flat_seam, rd_family_convex, cut_grid_fills, same_fan, wall_agree, shell_count, piece_is_halfcube, bip_hull, ico_hull, ico_faces_on. Not formalised: the Euler characteristic of the shells (Proposition 3), the exact
+    Formalised (130 theorems, all compared by Comparator, namespace DictoHeptahedra.Networks, in the order of Challenge.lean):
+    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m, no_flat_seam, rd_family_convex, cut_grid_fills, same_fan, wall_agree, shell_count, piece_is_halfcube, bip_hull, ico_hull, ico_faces_on, tetra_every_wall, octa_every_wall, cube_every_wall, rd_every_wall, cuboct_every_wall, icosahedron_every_wall, dodecahedron_every_wall, cube_rd_every_wall, jitterbug_every_wall, walls_closed, walls_count, wall_iff, tied_iff, convex_iff, place_eq_proj, proj_inj, incidence, tetra_one_lattice, octa_one_lattice, cuboct_one_lattice, rd_one_lattice, jitterbug_classify, jitterbug_one_lattice_iff, cube_rd_classify, cube_rd_one_lattice_iff, cube_edge_count, cubeS_convex, ico_corners_lift, ico_tris_faces, cone_incidence, cells_meet, piece_nonneg, placeR_proj, sel_iff, vertex_proj, projR_inj, vertices_eq, cell_proj, latCell_corners, cells_meet_lattice, cones_cover, vertices_finite, not_all_selected, golden_rhombohedron, cell_rhombohedron, wall_rhombohedron, wall_count, wall_total, first_cubes_meet, first_cubes_wall, central_face_nbr, first_cube_private, first_cubes_union_in_cone, prolate_det, oblate_det, prolate_oblate_ratio, half_cells_ne, volume_piece, volume_prolate, volume_oblate, volume_cell, cells_volume_ne. Not formalised: the Euler characteristic of the shells (Proposition 3), the exact
     seam counts of the other deltahedra, the classification of smooth Fano
     3-polytopes (cited).
   sorry_count: 0
@@ -566,7 +566,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.tied_iff"
       module: "Challenge"
       status: "proved"
-      note: "For a parent whose sectors are joined through walls, every wall continues exactly when all sectors span one lattice."
+      note: "Stated for lattice data: given a list of walls, each recording two sector indices whose lattices equal those of X, Y, Z and X, Y, Z' with Z, Z' on opposite sides of the plane of X, Y, and assuming these walls join every two sectors (a connected graph on the sector indices), every wall continues exactly when all sectors span one lattice. The walls of a parent, with their shared and far corners, are one application."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.place_eq_proj"
       module: "Challenge"

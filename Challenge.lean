@@ -91,11 +91,49 @@ noncomputable def d2 (x y : Fin 3 → ℝ) : ℝ := (x 0 - y 0) ^ 2 + (x 1 - y 1
 
 end Lift
 
+namespace Props
+
+/-- The frame of the cone `(O, X, Y, Z)` (`O` the origin): `u ↦ (2/3)(u₀ X + u₁ Y + u₂ Z)`. -/
+noncomputable def frame (X Y Z : Fin 3 → ℝ) (u : Fin 3 → ℝ) : Fin 3 → ℝ := (2 / 3 : ℝ) • (u 0 • X + u 1 • Y + u 2 • Z)
+
+/-- The cubes of corner sum s in one sector. -/
+def shellCubes (s : ℕ) : Finset (ℕ × ℕ × ℕ) :=
+  ((Finset.range (s + 1)) ×ˢ (Finset.range (s + 1)) ×ˢ (Finset.range (s + 1))).filter (fun n => n.1 + n.2.1 + n.2.2 = s)
+
+/-- The cone's corners in its frame, doubled: `O = 0`, `X₁, X₂, X₃ = 3e₁, 3e₂, 3e₃`. -/
+def Xc : Fin 4 → Fin 3 → ℝ := ![![0, 0, 0], ![3, 0, 0], ![0, 3, 0], ![0, 0, 3]]
+
+/-- The #126 cut: corner `O` kept; each other corner `Xₖ` cut at a third towards each other corner `Xⱼ`: `(2/3)Xₖ + (1/3)Xⱼ`. -/
+def cutPair : Fin 10 → Fin 4 × Fin 4 := ![(0, 0), (1, 0), (2, 0), (3, 0), (1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]
+
+noncomputable def cutCorner (i : Fin 10) : Fin 3 → ℝ := (2 / 3 : ℝ) • Xc (cutPair i).1 + (1 / 3 : ℝ) • Xc (cutPair i).2
+
+/-- The half-cube's face planes `halfN i · x ≤ halfO i`: `x ≥ 0`, `x ≤ 2`, `x + y + z ≤ 3`. -/
+def halfN : Fin 7 → Fin 3 → ℝ := ![![-1, 0, 0], ![0, -1, 0], ![0, 0, -1], ![1, 0, 0], ![0, 1, 0], ![0, 0, 1], ![1, 1, 1]]
+
+def halfO : Fin 7 → ℝ := ![0, 0, 0, 2, 2, 2, 3]
+
+/-- The reshaped pentagonal bipyramid's face planes `bipN i · x ≤ 1`. -/
+def bipN : Fin 10 → Fin 3 → ℝ := ![![1, 0, 1], ![0, 1, 1], ![-1, 1, 1], ![-1, -1, 1], ![1, -1, 1],
+  ![1, 0, -1], ![0, 1, -1], ![-1, 1, -1], ![-1, -1, -1], ![1, -1, -1]]
+
+/-- A signed corner `±vₖ` of the icosahedron. -/
+noncomputable def sc (c : Bool × Fin 6) : Fin 3 → ℝ := if c.1 then Lift.v c.2 else -Lift.v c.2
+
+/-- The twelve corners in the order `+v₁, −v₁, …, +v₆, −v₆`. -/
+noncomputable def icoCorner : Fin 12 → Fin 3 → ℝ := ![sc (true, 0), sc (false, 0), sc (true, 1), sc (false, 1), sc (true, 2),
+  sc (false, 2), sc (true, 3), sc (false, 3), sc (true, 4), sc (false, 4), sc (true, 5), sc (false, 5)]
+
+/-- The sum of a face's corners (its outward normal). -/
+noncomputable def faceSum (f : List (Bool × Fin 6)) : Fin 3 → ℝ := (f.map sc).sum
+
+end Props
+
 end DictoHeptahedra
 
 -- END DEFINITIONS
 
-open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift
+open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props
 
 namespace DictoHeptahedra.Networks
 
@@ -284,6 +322,44 @@ theorem ico_edge_4p_5p : d2 (v 4) (v 5) = 4 :=
   sorry
 
 theorem ico_edge_4m_5m : d2 (-v 4) (-v 5) = 4 :=
+  sorry
+
+theorem no_flat_seam (c : ℝ) (hc : 0 < c) : ∃ n : Fin 3 → ℕ, ∃ x : Fin 3 → ℝ,
+    (∀ k, (n k : ℝ) < x k ∧ x k < n k + 1) ∧ x 0 + x 1 + x 2 = c ∧
+    x 0 + x 1 + x 2 ≠ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 :=
+  sorry
+
+theorem rd_family_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) :
+    ∀ p ∈ ([![1,1,1], ![1,1,-1], ![1,-1,1], ![1,-1,-1], ![-1,1,1], ![-1,1,-1], ![-1,-1,1], ![-1,-1,-1],
+      ![s,0,0], ![-s,0,0], ![0,s,0], ![0,-s,0], ![0,0,s], ![0,0,-s]] : List (Fin 3 → ℝ)),
+      p 0 + (s - 1) * p 1 ≤ s :=
+  sorry
+
+theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) : ∃ n : Fin 3 → ℕ, (∀ k, (n k : ℝ) ≤ x k ∧ x k ≤ n k + 1) ∧
+    (x 0 + x 1 + x 2 ≤ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ∨ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ≤ x 0 + x 1 + x 2) :=
+  sorry
+
+theorem same_fan (L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) {X Y Z X' Y' Z' : Fin 3 → ℝ} (hX : L X = X') (hY : L Y = Y') (hZ : L Z = Z')
+    (S : Set (Fin 3 → ℝ)) : L '' (frame X Y Z '' S) = frame X' Y' Z' '' S :=
+  sorry
+
+theorem wall_agree (X Y Z Z' : Fin 3 → ℝ) (u : Fin 3 → ℝ) (hu : u 2 = 0) : frame X Y Z u = frame X Y Z' u :=
+  sorry
+
+theorem shell_count (s : ℕ) : 2 * (shellCubes s).card = (s + 1) * (s + 2) :=
+  sorry
+
+theorem piece_is_halfcube : convexHull ℝ (Set.range cutCorner) = {x | ∀ i, halfN i ⬝ᵥ x ≤ halfO i} :=
+  sorry
+
+theorem bip_hull : convexHull ℝ (Set.range ![Lift.E 0, Lift.E 1, Lift.E 2, Lift.E 3, Lift.E 4, Lift.N, Lift.S]) =
+    {x | ∀ i, bipN i ⬝ᵥ x ≤ 1} :=
+  sorry
+
+theorem ico_hull : convexHull ℝ (Set.range icoCorner) = {x | ∀ f ∈ Lift.faces, faceSum f ⬝ᵥ x ≤ 2 + 3 * Lift.φ} :=
+  sorry
+
+theorem ico_faces_on : ∀ f ∈ Lift.faces, ∀ c ∈ f, faceSum f ⬝ᵥ sc c = 2 + 3 * Lift.φ :=
   sorry
 
 end DictoHeptahedra.Networks

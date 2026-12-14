@@ -40,9 +40,12 @@ sources:
       Theorems 1 (seams of the Platonic parents), 2 (the jitterbug twin
       pair), 3 (families inside a sector are boxes) and 5 (the
       six-dimensional lattice), and the reshaped pentagonal bipyramid of
-      Theorem 4, are formalised. Not formalised: Propositions 1 to 4, the
-      exact seam counts of the other deltahedra, and the cited
-      classification of smooth Fano 3-polytopes used in Theorem 4.
+      Theorem 4, are formalised, with Theorem 2b (the cube to rhombic
+      dodecahedron twin pair), Propositions 1, 2 and 4, the count in
+      Proposition 3, the convexity of the parents and the faces of the
+      icosahedron. Not formalised: the Euler characteristic of the shells
+      in Proposition 3, the exact seam counts of the other deltahedra, and
+      the cited classification of smooth Fano 3-polytopes used in Theorem 4.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The DICTO Heptahedra: Every Tetrahedron Cut at Three Corners by a Third Fills Space (paper #126)"
@@ -96,8 +99,8 @@ sources:
 
 status:
   scope: >-
-    Formalised (58 theorems, namespace DictoHeptahedra.Networks):
-    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m. Not formalised: Propositions 1 to 4 of the paper, the exact
+    Formalised (68 theorems, namespace DictoHeptahedra.Networks):
+    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m, no_flat_seam, rd_family_convex, cut_grid_fills, same_fan, wall_agree, shell_count, piece_is_halfcube, bip_hull, ico_hull, ico_faces_on. Not formalised: the Euler characteristic of the shells (Proposition 3), the exact
     seam counts of the other deltahedra, the classification of smooth Fano
     3-polytopes (cited).
   sorry_count: 0
@@ -136,7 +139,7 @@ fidelity:
     explicit coordinates (corners measured from the centre); the parents
     are given by these coordinates, not as polytopes. (2) The families are
     stated in the frame of one cone (the cut cube grid of whole-number
-    cubes); the affine map to each sector is not formalised. (3) Theorem 4
+    cubes); same_fan and wall_agree carry it to any cone by the linear map of its corners. (3) Theorem 4
     is formalised for the reshaped pentagonal bipyramid only; the bound on
     the number of corners and the classification are cited. (4) Theorem 5
     is stated as independence over the whole numbers, the twenty faces as

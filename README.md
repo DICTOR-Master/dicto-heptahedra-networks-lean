@@ -1,6 +1,6 @@
 # The DICTO Heptahedra Networks in Lean
 
-A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in Proposition 3, and the construction in Theorem 4, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
 (Cuboctahedral and Icosahedral: Seams, Shells and Families).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
@@ -18,7 +18,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 58 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 68 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -62,11 +62,20 @@ definitions block of `Challenge.lean`:
 | `faces_card` | Theorem 5 | The twenty faces, as signed index triples. |
 | `faces_distinct` | Theorem 5 | Each face is ±v a, ±v b, ±v c with distinct a, b, c. |
 | `ico_edge_…` (30 theorems) | Theorem 5 | The thirty edges of the twenty faces have squared length 4. |
+| `no_flat_seam` | Proposition 4 | Every plane σ = c, c > 0, of a sector passes through the inside of a piece. |
+| `rd_family_convex` | Theorem 2b | For 1 ≤ s ≤ 2 the parent with face centres at (s, 0, 0) is convex. |
+| `cut_grid_fills` | Proposition 1 | Every point of a cone lies in a unit cube of the grid, in its heptahedron or its window. |
+| `same_fan` | Proposition 2 | A linear map sending a cone's corners to another's carries the grid placed by one frame onto the other's. |
+| `wall_agree` | Proposition 2 | Two cones sharing a wall place the same points on it. |
+| `shell_count` | Proposition 3 | Shell s has T(s + 1) = (s + 1)(s + 2)/2 hexagons per cone. |
+| `piece_is_halfcube` | Proposition 1 | The #126 piece, in the cone's frame doubled, is the half-cube [0,2]³ ∩ {x + y + z ≤ 3}. |
+| `bip_hull` | Theorem 4 | The reshaped pentagonal bipyramid is convex with its ten listed face planes. |
+| `ico_hull` | Theorem 5 | The icosahedron (hull of its twelve corners) is cut out by the planes of the twenty listed faces. |
+| `ico_faces_on` | Theorem 5 | Each listed face's three corners lie on its plane. |
 
 ## Scope
 
-Not formalised: Proposition 1 (the cut cube grid inside each cone, from #126), Propositions 2–4 (by hand in the paper, with
-exact computed checks), the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), and the
+Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), and the
 classification of smooth Fano 3-polytopes used in Theorem 4 (Batyrev 1999; Watanabe and Watanabe 1982), which is cited.
 
 ## Checking
@@ -80,7 +89,7 @@ python3 scripts/compare_statements.py
 bash scripts/verify-comparator.sh
 ```
 
-Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 58 theorems,
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) accept the 68 theorems,
 and the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
 run on the entry's Lean files, identical in this commit).
 

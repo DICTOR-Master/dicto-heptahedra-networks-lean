@@ -5,10 +5,12 @@ public import DictoHeptahedra.Seams
 public import DictoHeptahedra.Families
 public import DictoHeptahedra.Box
 public import DictoHeptahedra.Lift
+public import DictoHeptahedra.Pieces
+public import DictoHeptahedra.Props
 
 @[expose] public section
 
-open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift
+open Real DictoHeptahedra.Seams DictoHeptahedra.Families DictoHeptahedra.Lift DictoHeptahedra.Props
 
 namespace DictoHeptahedra.Networks
 
@@ -198,5 +200,43 @@ theorem ico_edge_4p_5p : d2 (v 4) (v 5) = 4 :=
 
 theorem ico_edge_4m_5m : d2 (-v 4) (-v 5) = 4 :=
   @_root_.DictoHeptahedra.Lift.ico_edge_4m_5m
+
+theorem no_flat_seam (c : ℝ) (hc : 0 < c) : ∃ n : Fin 3 → ℕ, ∃ x : Fin 3 → ℝ,
+    (∀ k, (n k : ℝ) < x k ∧ x k < n k + 1) ∧ x 0 + x 1 + x 2 = c ∧
+    x 0 + x 1 + x 2 ≠ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 :=
+  _root_.DictoHeptahedra.Props.no_flat_seam c hc
+
+theorem rd_family_convex {s : ℝ} (h1 : 1 ≤ s) (h2 : s ≤ 2) :
+    ∀ p ∈ ([![1,1,1], ![1,1,-1], ![1,-1,1], ![1,-1,-1], ![-1,1,1], ![-1,1,-1], ![-1,-1,1], ![-1,-1,-1],
+      ![s,0,0], ![-s,0,0], ![0,s,0], ![0,-s,0], ![0,0,s], ![0,0,-s]] : List (Fin 3 → ℝ)),
+      p 0 + (s - 1) * p 1 ≤ s :=
+  _root_.DictoHeptahedra.Props.rd_family_convex h1 h2
+
+theorem cut_grid_fills (x : Fin 3 → ℝ) (hx : ∀ k, 0 ≤ x k) : ∃ n : Fin 3 → ℕ, (∀ k, (n k : ℝ) ≤ x k ∧ x k ≤ n k + 1) ∧
+    (x 0 + x 1 + x 2 ≤ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ∨ (n 0 : ℝ) + n 1 + n 2 + 3 / 2 ≤ x 0 + x 1 + x 2) :=
+  _root_.DictoHeptahedra.Props.cut_grid_fills x hx
+
+theorem same_fan (L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) {X Y Z X' Y' Z' : Fin 3 → ℝ} (hX : L X = X') (hY : L Y = Y') (hZ : L Z = Z')
+    (S : Set (Fin 3 → ℝ)) : L '' (frame X Y Z '' S) = frame X' Y' Z' '' S :=
+  _root_.DictoHeptahedra.Props.same_fan L hX hY hZ S
+
+theorem wall_agree (X Y Z Z' : Fin 3 → ℝ) (u : Fin 3 → ℝ) (hu : u 2 = 0) : frame X Y Z u = frame X Y Z' u :=
+  _root_.DictoHeptahedra.Props.wall_agree X Y Z Z' u hu
+
+theorem shell_count (s : ℕ) : 2 * (shellCubes s).card = (s + 1) * (s + 2) :=
+  _root_.DictoHeptahedra.Props.shell_count s
+
+theorem piece_is_halfcube : convexHull ℝ (Set.range cutCorner) = {x | ∀ i, halfN i ⬝ᵥ x ≤ halfO i} :=
+  _root_.DictoHeptahedra.Props.piece_is_halfcube
+
+theorem bip_hull : convexHull ℝ (Set.range ![Lift.E 0, Lift.E 1, Lift.E 2, Lift.E 3, Lift.E 4, Lift.N, Lift.S]) =
+    {x | ∀ i, bipN i ⬝ᵥ x ≤ 1} :=
+  _root_.DictoHeptahedra.Props.bip_hull
+
+theorem ico_hull : convexHull ℝ (Set.range icoCorner) = {x | ∀ f ∈ Lift.faces, faceSum f ⬝ᵥ x ≤ 2 + 3 * Lift.φ} :=
+  _root_.DictoHeptahedra.Props.ico_hull
+
+theorem ico_faces_on : ∀ f ∈ Lift.faces, ∀ c ∈ f, faceSum f ⬝ᵥ sc c = 2 + 3 * Lift.φ :=
+  _root_.DictoHeptahedra.Props.ico_faces_on
 
 end DictoHeptahedra.Networks

@@ -59,7 +59,17 @@
     "DictoHeptahedra.Networks.ico_edge_2p_5p",
     "DictoHeptahedra.Networks.ico_edge_3p_4m",
     "DictoHeptahedra.Networks.ico_edge_4p_5p",
-    "DictoHeptahedra.Networks.ico_edge_4m_5m"
+    "DictoHeptahedra.Networks.ico_edge_4m_5m",
+    "DictoHeptahedra.Networks.no_flat_seam",
+    "DictoHeptahedra.Networks.rd_family_convex",
+    "DictoHeptahedra.Networks.cut_grid_fills",
+    "DictoHeptahedra.Networks.same_fan",
+    "DictoHeptahedra.Networks.wall_agree",
+    "DictoHeptahedra.Networks.shell_count",
+    "DictoHeptahedra.Networks.piece_is_halfcube",
+    "DictoHeptahedra.Networks.bip_hull",
+    "DictoHeptahedra.Networks.ico_hull",
+    "DictoHeptahedra.Networks.ico_faces_on"
   ],
   "definition_names": [],
   "permitted_axioms": [

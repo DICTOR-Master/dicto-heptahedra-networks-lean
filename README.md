@@ -118,8 +118,10 @@ bash scripts/verify-comparator.sh
 ```
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lean, NanoDa, con-ron) are run by the
-official Palomar workflow; the comparator rejects a copy of the entry with the hypothesis `1 < t` of `jitterbug_square_seam` changed to `0 < t` (both
-run on the entry's Lean files, identical in this commit).
+official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
+dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
+far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
+one, and the cone incidence proof without the cones.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

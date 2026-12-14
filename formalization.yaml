@@ -27,15 +27,18 @@ project:
     The icosahedron is cut out exactly by the planes of its twenty listed
     faces; its six corner vectors are independent over the whole numbers
     and each face lies on three different axes, so the projection from six
-    dimensions is one to one on the whole integer lattice. The network is
-    the projection of an explicit part of the six-dimensional cubic
-    lattice: its vertices are exactly the projections of the selected
-    integer points (those whose nonzero coordinates lie on the axes of the
-    corners of one face, each with that corner's sign); each cell is the
-    projection of half of a unit cube of the lattice at a selected point,
-    spanned by the three signed axes of its face, with selected corners;
-    two cells meet exactly in the projection of the meeting of their
-    lattice half-cubes. This formalises
+    dimensions is one to one on the whole integer lattice. The twenty cones
+    cover space, and the icosahedral network is the projection of an
+    explicit part of the six-dimensional cubic lattice: its grid vertices
+    (the corners of the cubes of the cut grid) are exactly the projections
+    of the selected integer points (those whose nonzero coordinates lie on
+    the axes of the corners of one face, each with that corner's sign; not
+    every integer point is selected), and every bounded box holds finitely
+    many of them; each cell is the projection of half of a unit cube of
+    the lattice at a selected point, spanned by the three signed axes of
+    its face, the eight corners of that cube being selected points; two
+    cells meet exactly in the projection of the meeting of their lattice
+    half-cubes. This formalises
     Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
@@ -641,7 +644,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.vertices_eq"
       module: "Challenge"
       status: "proved"
-      note: "The vertices of the network are exactly the projections of the selected integer points."
+      note: "The grid vertices of the network (the corners of the cubes of the cut grid) are exactly the projections of the selected integer points."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.vertex_proj"
       module: "Challenge"
@@ -662,6 +665,21 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Two cells meet exactly in the projection of the meeting of their lattice half-cubes."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.cones_cover"
+      module: "Challenge"
+      status: "proved"
+      note: "The cones over the twenty faces cover space."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.vertices_finite"
+      module: "Challenge"
+      status: "proved"
+      note: "Every bounded box holds finitely many grid vertices (the vertex set is discrete)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.not_all_selected"
+      module: "Challenge"
+      status: "proved"
+      note: "Not every integer point is selected: a point with four nonzero coordinates is not."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

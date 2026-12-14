@@ -109,7 +109,10 @@
     "DictoHeptahedra.Networks.vertices_eq",
     "DictoHeptahedra.Networks.cell_proj",
     "DictoHeptahedra.Networks.latCell_corners",
-    "DictoHeptahedra.Networks.cells_meet_lattice"
+    "DictoHeptahedra.Networks.cells_meet_lattice",
+    "DictoHeptahedra.Networks.cones_cover",
+    "DictoHeptahedra.Networks.vertices_finite",
+    "DictoHeptahedra.Networks.not_all_selected"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -167,4 +167,114 @@ theorem cells_meet_lattice {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg :
     refine ⟨⟨u, hu, projR_liftR f u⟩, ⟨w, hw, ?_⟩⟩
     rw [projR_liftR, e]
 
+/-! ## The cones cover space, the vertices are discrete, and not every integer point is selected -/
+
+lemma cramer3 (X Y Z x : Fin 3 → ℝ) :
+    det3 X Y Z • x = det3 x Y Z • X + det3 X x Z • Y + det3 X Y x • Z := by
+  funext j; fin_cases j <;> simp [det3] <;> ring
+
+lemma face_nbr : ∀ f ∈ faces, ∀ i : Fin 3, ∃ g ∈ faces,
+    f.getD i (true, 0) ∉ g ∧ ∀ j : Fin 3, j ≠ i → f.getD j (true, 0) ∈ g := by decide
+
+/-- **the cones over the twenty faces cover space** -/
+theorem cones_cover (x : Fin 3 → ℝ) : ∃ f ∈ faces, ∃ u : Fin 3 → ℝ, (∀ i, 0 ≤ u i) ∧ x = placeR f u := by
+  obtain ⟨f, hf, hmax⟩ := faces.toFinset.exists_max_image (fun g => faceSum g ⬝ᵥ x) ⟨_, List.mem_toFinset.2 (List.mem_cons_self ..)⟩
+  rw [List.mem_toFinset] at hf
+  set h := 2 + 3 * φ
+  have hD := face_det f hf
+  set D := det3 (sc (cr f 0)) (sc (cr f 1)) (sc (cr f 2))
+  have hD' : D ≠ 0 := hD
+  set w : Fin 3 → ℝ := ![D⁻¹ * det3 x (sc (cr f 1)) (sc (cr f 2)), D⁻¹ * det3 (sc (cr f 0)) x (sc (cr f 2)),
+    D⁻¹ * det3 (sc (cr f 0)) (sc (cr f 1)) x]
+  have hx : x = ∑ i, w i • sc (cr f i) := by
+    have e := cramer3 (sc (cr f 0)) (sc (cr f 1)) (sc (cr f 2)) x
+    have h1 : x = D⁻¹ • (D • x) := by rw [smul_smul, inv_mul_cancel₀ hD', one_smul]
+    rw [h1, e, smul_add, smul_add, smul_smul, smul_smul, smul_smul, Fin.sum_univ_three]
+    rfl
+  have hw : ∀ i, 0 ≤ w i := by
+    intro i
+    obtain ⟨g, hg, hni, hj⟩ := face_nbr f hf i
+    have hle : faceSum g ⬝ᵥ x ≤ faceSum f ⬝ᵥ x := hmax g (List.mem_toFinset.2 hg)
+    have hfi : ∀ j, faceSum f ⬝ᵥ sc (cr f j) = h := fun j => ico_faces_on f hf _ (face_mem f hf j)
+    have hgj : ∀ j, j ≠ i → faceSum g ⬝ᵥ sc (cr f j) = h := fun j hji => ico_faces_on g hg _ (hj j hji)
+    have hgi : faceSum g ⬝ᵥ sc (cr f i) < h := face_strict g hg _ hni
+    have key : (faceSum f - faceSum g) ⬝ᵥ x = w i * (h - faceSum g ⬝ᵥ sc (cr f i)) := by
+      rw [hx, dotProduct_sum, Finset.sum_eq_single i]
+      · rw [dotProduct_smul, sub_dotProduct, hfi, smul_eq_mul]
+      · intro j _ hji; rw [dotProduct_smul, sub_dotProduct, hfi, hgj j hji, sub_self, smul_zero]
+      · intro hh; exact absurd (Finset.mem_univ _) hh
+    rw [sub_dotProduct] at key
+    have : 0 ≤ w i * (h - faceSum g ⬝ᵥ sc (cr f i)) := by rw [← key]; linarith
+    by_contra hneg
+    push_neg at hneg
+    nlinarith
+  refine ⟨f, hf, fun i => (3 / 2 : ℝ) * w i, fun i => by linarith [hw i], ?_⟩
+  rw [placeR_eq, hx, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [smul_smul]; congr 1; ring
+
+lemma sc_abs (c : Bool × Fin 6) (j : Fin 3) : |sc c j| ≤ 2 := by
+  have h5 := s5
+  have h3 : √5 < 3 := by
+    rw [show (3 : ℝ) = √9 by rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  rcases c with ⟨b, a⟩
+  fin_cases a <;> fin_cases j <;> cases b <;> simp [sc, Lift.v, φ] <;> rw [abs_le] <;> constructor <;> linarith
+
+lemma face_three : ∀ f ∈ faces, f = [f.getD 0 (true, 0), f.getD 1 (true, 0), f.getD 2 (true, 0)] := by decide
+
+lemma faceSum_abs {f : List (Bool × Fin 6)} (hf : f ∈ faces) (j : Fin 3) : |faceSum f j| ≤ 6 := by
+  have e : faceSum f = sc (cr f 0) + sc (cr f 1) + sc (cr f 2) := by
+    conv_lhs => rw [face_three f hf]
+    simp [faceSum, cr, add_assoc]
+  rw [e]
+  simp only [Pi.add_apply]
+  have := sc_abs (cr f 0) j; have := sc_abs (cr f 1) j; have := sc_abs (cr f 2) j
+  calc |sc (cr f 0) j + sc (cr f 1) j + sc (cr f 2) j| ≤ |sc (cr f 0) j + sc (cr f 1) j| + |sc (cr f 2) j| := abs_add_le _ _
+    _ ≤ |sc (cr f 0) j| + |sc (cr f 1) j| + |sc (cr f 2) j| := by gcongr; exact abs_add_le _ _
+    _ ≤ 6 := by linarith
+
+/-- **the vertices of the network are discrete**: every bounded box holds finitely many of them -/
+theorem vertices_finite (R : ℝ) :
+    {x : Fin 3 → ℝ | (∃ f ∈ faces, ∃ n : Fin 3 → ℤ, (∀ i, 0 ≤ n i) ∧ x = placeR f (fun i => (n i : ℝ))) ∧
+      ∀ j, |x j| ≤ R}.Finite := by
+  set B : ℤ := ⌈14 * |R|⌉
+  have hbox : (Set.Icc (0 : Fin 3 → ℤ) (fun _ => B)).Finite := Set.finite_Icc _ _
+  refine ((faces.toFinset.finite_toSet).biUnion fun f _ => hbox.image (fun n : Fin 3 → ℤ => placeR f (fun i => (n i : ℝ)))).subset ?_
+  rintro x ⟨⟨f, hf, n, hn, rfl⟩, hR⟩
+  refine Set.mem_biUnion (x := f) (List.mem_toFinset.2 hf) ⟨n, ⟨fun i => hn i, fun i => ?_⟩, rfl⟩
+  have hφ : 0 < φ := by unfold φ; positivity
+  have hfi : ∀ j, faceSum f ⬝ᵥ sc (cr f j) = 2 + 3 * φ := fun j => ico_faces_on f hf _ (face_mem f hf j)
+  have hdot : faceSum f ⬝ᵥ placeR f (fun i => (n i : ℝ)) = (2 / 3) * (2 + 3 * φ) * ((n 0 : ℝ) + n 1 + n 2) := by
+    rw [placeR_eq, dotProduct_smul, dotProduct_sum]
+    simp only [dotProduct_smul, smul_eq_mul, Fin.sum_univ_three, hfi]
+    ring
+  have hb : faceSum f ⬝ᵥ placeR f (fun i => (n i : ℝ)) ≤ 18 * |R| := by
+    simp only [dotProduct, Fin.sum_univ_three]
+    have hx : ∀ j, |placeR f (fun i => (n i : ℝ)) j| ≤ |R| := fun j => (hR j).trans (le_abs_self R)
+    have t : ∀ j, faceSum f j * placeR f (fun i => (n i : ℝ)) j ≤ 6 * |R| := by
+      intro j
+      calc faceSum f j * placeR f (fun i => (n i : ℝ)) j ≤ |faceSum f j * placeR f (fun i => (n i : ℝ)) j| := le_abs_self _
+        _ = |faceSum f j| * |placeR f (fun i => (n i : ℝ)) j| := abs_mul _ _
+        _ ≤ 6 * |R| := mul_le_mul (faceSum_abs hf j) (hx j) (abs_nonneg _) (by norm_num)
+    linarith [t 0, t 1, t 2]
+  rw [hdot] at hb
+  have h0 : (0 : ℝ) ≤ n 0 := by exact_mod_cast hn 0
+  have h1 : (0 : ℝ) ≤ n 1 := by exact_mod_cast hn 1
+  have h2 : (0 : ℝ) ≤ n 2 := by exact_mod_cast hn 2
+  have hni : (n i : ℝ) ≤ 14 * |R| := by
+    have hs : (n i : ℝ) ≤ (n 0 : ℝ) + n 1 + n 2 := by fin_cases i <;> simp <;> linarith
+    nlinarith [abs_nonneg R]
+  have : (n i : ℝ) ≤ (B : ℝ) := hni.trans (Int.le_ceil _)
+  exact_mod_cast this
+
+/-- **not every integer point is selected**: a point with four nonzero coordinates is not -/
+theorem not_all_selected : (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) ∉ Sel := by
+  rw [sel_iff]
+  rintro ⟨f, hf, h⟩
+  have key : ∀ f ∈ faces, ¬ ∀ k : Fin 6, (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) k ≠ 0 →
+      ∃ i : Fin 3, (f.getD i (true, 0)).2 = k ∧ 0 < (if (f.getD i (true, 0)).1 then (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) k
+        else -(![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) k) := by decide
+  exact key f hf h
+
 end DictoHeptahedra.Shadow

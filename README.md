@@ -11,8 +11,9 @@ and one wall per edge; Fuller's jitterbug path from the cuboctahedron, where eve
 lattice, to the icosahedron, with every wall a seam for every t > 1 (one network, two lattices), and the second pair, cube to
 rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
 boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
-fifteen walls all continue; and the icosahedral network as the shadow of the cubic lattice in six dimensions (every point the
-projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so cells meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
+fifteen walls all continue; and the icosahedral network as the shadow of an explicit part of the cubic lattice in six dimensions (the selected integer
+points, `sel_iff`; grid vertices and cells as their projections, `vertices_eq`, `cell_proj`; the cones cover space and the
+vertices are discrete, `cones_cover`, `vertices_finite`; every point the projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so cells meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
 is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
@@ -20,7 +21,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 108 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 111 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -53,8 +54,9 @@ definitions block of `Challenge.lean`:
 | `cube_rd_classify`, `cube_rd_one_lattice_iff` | Theorem 2b | For 1 ≤ s ≤ 2: every wall continues exactly at s = 2, and all sectors span one lattice exactly at s = 2. |
 | `cubeS_convex` | Theorem 2b | For 1 ≤ s ≤ 2 every corner lies on the inner side of every face plane. |
 | `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
-| `sel_iff`, `projR_inj`, `vertices_eq`, `vertex_proj` | Theorem 5 | The selected integer points of six-dimensional space (nonzero coordinates on the axes of one face, with its corners' signs); the projection is one to one on the integer lattice; the vertices of the network are exactly the projections of the selected points. |
-| `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each cell is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, with selected corners; two cells meet exactly in the projection of the meeting of their lattice half-cubes. |
+| `sel_iff`, `projR_inj`, `vertices_eq`, `vertex_proj` | Theorem 5 | The selected integer points of six-dimensional space (nonzero coordinates on the axes of one face, with its corners' signs); the projection is one to one on the integer lattice; the grid vertices of the network (the corners of the cubes of the cut grid) are exactly the projections of the selected points. |
+| `cones_cover`, `vertices_finite`, `not_all_selected` | Theorem 5 | The cones over the twenty faces cover space; every bounded box holds finitely many grid vertices; not every integer point is selected. |
+| `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each cell is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, the eight corners of that cube being selected points; two cells meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two cells meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
@@ -123,7 +125,7 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lea
 official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
 dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
 far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
-one, the cone incidence proof without the cones, and the proof of which points are selected without the corners' signs.
+one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, and the proof that the cones cover space without the strict inequality at the faces.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

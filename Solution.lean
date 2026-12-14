@@ -395,4 +395,15 @@ theorem cells_meet_lattice {f g : List (Bool × Fin 6)} (hf : f ∈ faces) (hg :
     placeR f '' Families.piece b n ∩ placeR g '' Families.piece c m = projR '' (latCell f b n ∩ latCell g c m) :=
   by apply @_root_.DictoHeptahedra.Shadow.cells_meet_lattice <;> assumption
 
+theorem cones_cover (x : Fin 3 → ℝ) : ∃ f ∈ faces, ∃ u : Fin 3 → ℝ, (∀ i, 0 ≤ u i) ∧ x = placeR f u :=
+  by apply @_root_.DictoHeptahedra.Shadow.cones_cover <;> assumption
+
+theorem vertices_finite (R : ℝ) :
+    {x : Fin 3 → ℝ | (∃ f ∈ faces, ∃ n : Fin 3 → ℤ, (∀ i, 0 ≤ n i) ∧ x = placeR f (fun i => (n i : ℝ))) ∧
+      ∀ j, |x j| ≤ R}.Finite :=
+  by apply @_root_.DictoHeptahedra.Shadow.vertices_finite <;> assumption
+
+theorem not_all_selected : (![1, 1, 1, 1, 0, 0] : Fin 6 → ℤ) ∉ Sel :=
+  by apply @_root_.DictoHeptahedra.Shadow.not_all_selected <;> assumption
+
 end DictoHeptahedra.Networks

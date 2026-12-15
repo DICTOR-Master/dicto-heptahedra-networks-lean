@@ -9,20 +9,19 @@ project:
     faces; in the frame of each cone the network is the cut cube grid (the
     #126 piece is the half-cube; every point of a cone lies in a piece),
     and a linear map sending a cone's corners to another's carries the grid
-    across. Each parent is a closed surface of oriented triangles with one wall
-    per edge, and every wall of the tetrahedron, octahedron, cube, rhombic
+    across. Each parent's list of oriented triangles is closed (every directed edge is met exactly once the other way,
+    a combinatorial check), with one wall per edge, and every wall of the tetrahedron, octahedron, cube, rhombic
     dodecahedron, cuboctahedron, icosahedron and dodecahedron is decided:
     the lattice continues, or the wall is a seam both ways (an exact
     checker over a + b√5, proved sound, run by the kernel); along Fuller's jitterbug path from the
     cuboctahedron (every wall continues) every wall is a seam for every
     t > 1, the icosahedron included; moving the cube's face centres to
     (s, 0, 0), every wall is a seam for 1 < s < 2 and every wall continues
-    at the rhombic dodecahedron (s = 2), the parents staying convex. Inside
+    at the rhombic dodecahedron (s = 2), every corner staying on the inner side of every face plane for 1 ≤ s ≤ 2. Inside
     a sector the convex unions of finite, nonempty sets of pieces are exactly the single pieces
     and the boxes of whole cells; in a sector's frame every plane x0 + x1 + x2 = c with c > 0 meets the interior of a piece; shell s
-    has (s + 1)(s + 2)/2 hexagons per cone. Across a wall the lattice continues exactly when the two
-    sectors span one lattice, so a parent ties exactly when all its
-    sectors do; a reshaped pentagonal bipyramid is convex with all fifteen
+    has (s + 1)(s + 2)/2 cubes of corner sum s per cone (one hexagonal cut in each, by hand). Across a wall with its far corners on opposite sides the lattice continues exactly when the two
+    sectors span one lattice, so, for wall data joining every two sectors, every wall continues exactly when all sectors span one lattice (the application to a parent's walls is by hand); a reshaped pentagonal bipyramid is convex with all fifteen
     walls continuing, each face a lattice basis.
     The icosahedron is cut out exactly by the planes of its twenty listed
     faces; its six corner vectors are independent over the whole numbers
@@ -39,14 +38,14 @@ project:
     its face, the eight corners of that cube being selected points; in
     space that cube is the prolate golden rhombohedron (Kowalewski 1938;
     equal edges at cos = 1/sqrt 5), so each piece is half of one, cut
-    through its centre, and each cell is a whole one; two pieces meet exactly in the projection of the
+    through its centre, and each cell (its two pieces together) is a whole one; two pieces meet exactly in the projection of the
     meeting of their lattice half-cubes. Across each of the thirty walls the
-    projected cube is the oblate golden rhombohedron, so the network carries
-    both rhombohedra of Ammann's three-dimensional Penrose tiling, prolate in
-    the cones and oblate across the walls; the twenty first cubes meet
+    projected cube on a shared corner and the two far corners is the oblate golden rhombohedron, so the axes of the network give
+    both rhombohedra of Ammann's three-dimensional Penrose tiling: the prolate one as the cells of
+    the cones, the oblate one across each wall (not a cell of the network); the twenty first cubes meet
     pairwise exactly in what their shared corners span, each central rhombus
     shared with exactly one neighbour, the arrangement of the rhombic
-    hexecontahedron. At the network's edge length the two rhombohedra have
+    hexecontahedron (the identification with that solid is by hand, not formalised). At the network's edge length the two rhombohedra have
     volumes (8/27)(3 + sqrt 5) and (8/27)(1 + sqrt 5), in ratio phi, and each
     piece has half the prolate volume, so no finite union of pieces meeting
     pairwise in measure zero has the volume of p prolate and q >= 1 oblate
@@ -74,9 +73,9 @@ sources:
     relationship: "formalizes"
     note: >-
       Theorems 1 (every wall of the five Platonic parents), 2 (the
-      jitterbug twin pair, every wall for every t), 2b (the cube to rhombic
-      dodecahedron twin pair, every wall for every s), 3 (the convex unions
-      of finite, nonempty sets of pieces classified, both directions), 4 (the lattice continues
+      jitterbug twin pair, every wall for every t ≥ 1), 2b (the cube to rhombic
+      dodecahedron twin pair, every wall for every s with 1 ≤ s ≤ 2), 3 (the convex unions
+      of finite, nonempty sets of pieces classified, both directions), 4 (for wall data with far corners on opposite sides joining every two sectors, the lattice continues
       across every wall exactly when all sectors span one lattice; the
       reshaped pentagonal bipyramid) and 5 (the six-dimensional lattice: the
       projection, and the incidence of points and cells in the cones) are
@@ -192,8 +191,8 @@ fidelity:
     derived from a convex hull. (2) The families are stated in the frame of
     one cone (the cut cube grid of whole-number cubes); same_fan and
     wall_agree carry it to any cone by the linear map of its corners. (3)
-    Theorem 4 is formalised as the equivalence for any parent whose sectors
-    are joined through walls, and for the reshaped pentagonal bipyramid;
+    Theorem 4 is formalised as the equivalence for any list of wall data (far corners on opposite sides)
+    joining every two sectors (that a parent's walls give such data is by hand), and for the reshaped pentagonal bipyramid;
     the bound on the number of corners and the classification of smooth
     Fano 3-polytopes are cited. (4) Theorem 5 is stated as independence
     over the whole numbers, the twenty faces as signed index triples, the
@@ -709,7 +708,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.cell_rhombohedron"
       module: "Challenge"
       status: "proved"
-      note: "Each piece is half of a prolate golden rhombohedron, cut through its centre; each cell is a whole one."
+      note: "Each piece is half of a prolate golden rhombohedron, cut through its centre; each cell (its two pieces together, immediate from the definition of piece) is a whole one."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.wall_rhombohedron"
       module: "Challenge"
@@ -795,6 +794,77 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "No finite union of pieces meeting in measure zero has the volume of p prolate and q >= 1 oblate rhombohedra."
+
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_inface_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Rhombic dodecahedron (face centres at (2, 0, 0)), wall inside a former face: the lattice continues."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_edge_same"
+      module: "Challenge"
+      status: "proved"
+      note: "Rhombic dodecahedron, wall across a former cube edge: the lattice continues."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cube_rd_inface_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "For every 1 < s < 2 (face centres at (s, 0, 0)) the wall inside a former face is a seam."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.cube_rd_edge_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "For every 1 < s < 2 the wall across a former cube edge is a seam."
+    - source: "Proposition 4"
+      lean: "DictoHeptahedra.Networks.no_flat_seam"
+      module: "Challenge"
+      status: "proved"
+      note: "In a sector's frame every plane x0 + x1 + x2 = c with c > 0 meets the interior of a piece: a point inside a grid cube n >= 0, on the plane and off that cube's cut plane."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_family_convex"
+      module: "Challenge"
+      status: "proved"
+      note: "For 1 ≤ s ≤ 2 all fourteen corners lie on the inner side of one face plane (all 24 face planes: cubeS_convex)."
+    - source: "Proposition 1"
+      lean: "DictoHeptahedra.Networks.cut_grid_fills"
+      module: "Challenge"
+      status: "proved"
+      note: "Every point of a cone (all frame coordinates >= 0) lies in the heptahedron or the window of a cube of the grid with n >= 0."
+    - source: "Proposition 2"
+      lean: "DictoHeptahedra.Networks.same_fan"
+      module: "Challenge"
+      status: "proved"
+      note: "A linear map sending a cone's corners to another's carries the grid placed by one frame onto the other's."
+    - source: "Proposition 2"
+      lean: "DictoHeptahedra.Networks.wall_agree"
+      module: "Challenge"
+      status: "proved"
+      note: "Two frames sharing the corners X, Y of a wall place every point with third frame coordinate 0 at the same place."
+    - source: "Proposition 3"
+      lean: "DictoHeptahedra.Networks.shell_count"
+      module: "Challenge"
+      status: "proved"
+      note: "Twice the number of cubes of corner sum s in a cone is (s + 1)(s + 2)."
+    - source: "Proposition 1"
+      lean: "DictoHeptahedra.Networks.piece_is_halfcube"
+      module: "Challenge"
+      status: "proved"
+      note: "The #126 piece (hull of its corners, in the cone's frame doubled) is the listed intersection of half-spaces, the half-cube."
+    - source: "Theorem 4"
+      lean: "DictoHeptahedra.Networks.bip_hull"
+      module: "Challenge"
+      status: "proved"
+      note: "The hull of the seven corners of the reshaped pentagonal bipyramid is cut out by its ten listed face planes."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_hull"
+      module: "Challenge"
+      status: "proved"
+      note: "The hull of the icosahedron's twelve corners is cut out by the planes of the twenty listed faces."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.ico_faces_on"
+      module: "Challenge"
+      status: "proved"
+      note: "Each listed face's three corners lie on its plane."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

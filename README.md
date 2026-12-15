@@ -1,16 +1,16 @@
 # The DICTO Heptahedra Networks in Lean
 
-A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3, 4 and 5, Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Theorem 4 (the equivalence and the reshaped bipyramid), Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
 (Cuboctahedral and Icosahedral: Seams, Shells and Families).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
 (DICTO, #126, doi:10.5281/zenodo.24698637); inside the cone over each face the cells follow one lattice, the cut cube grid. New
 here, machine-checked: every wall of the five Platonic parents and of the cuboctahedron and rhombic dodecahedron decided by
-the whole-number test (the lattice continues, or the wall is a seam both ways), with each parent a closed surface of triangles
+the whole-number test (the lattice continues, or the wall is a seam both ways), with each parent's triangle list closed (every directed edge is met exactly once the other way, a combinatorial check)
 and one wall per edge; Fuller's jitterbug path from the cuboctahedron, where every wall continues and all sectors share one
 lattice, to the icosahedron, with every wall a seam for every t > 1 (the sectors on the two sides of every wall span different lattices), and the second pair, cube to
-rhombic dodecahedron, for every s; the convex unions of finite, nonempty sets of pieces inside a sector classified (exactly the single pieces and the
-boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
+rhombic dodecahedron, for every s with 1 ≤ s ≤ 2; the convex unions of finite, nonempty sets of pieces inside a sector classified (exactly the single pieces and the
+boxes of whole cells); for wall data with far corners on opposite sides that join every two sectors, every wall continues exactly when all sectors span one lattice (`tied_iff`; that a parent's walls give such data is by hand), and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of an explicit part of the cubic lattice in six dimensions (the selected integer
 points, `sel_iff`; grid vertices and pieces as their projections, `vertices_eq`, `cell_proj`; the cones cover space and the
 vertices are discrete, `cones_cover`, `vertices_finite`; every point the projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so pieces meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
@@ -33,7 +33,7 @@ definitions block of `Challenge.lean`:
 - `E`, `N`, `S` (the reshaped pentagonal bipyramid), `φ`, `v` (the icosahedron's corners `±v k`), `faces`, `d2` (squared distance).
 - `det3`, `lat` (the lattice spanned by a sector's corners), `Wall` (lattice data for a wall: two sector indices `a`, `b` whose lattices equal `lat X Y Z` and `lat X Y Z'`, with `Z`, `Z'` on opposite sides of the plane of `X`, `Y`; the structure does not check that the two sectors are geometric neighbours or that their own corner triples are `X, Y, Z` and `X, Y, Z'`. Two sectors adjacent across a geometric wall, with `X`, `Y` their shared corners and `Z`, `Z'` their far corners, give such data: that is the application in Theorem 4).
 - `place`, `lift`, `proj` (a point of the network by its rational frame coordinates, its lift to six dimensions, the projection back); `placeR`, `liftR` (the same for real frame coordinates); `projR`, `axis`, `sel`, `Sel`, `latCell` (the real projection, the signed unit vectors, the selected integer points and the lattice half-cubes).
-- `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; a closed surface), `Tie`, `Break` (the
+- `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; `closed`: every directed edge is met exactly once the other way), `Tie`, `Break` (the
   lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
   with their triangles.
 
@@ -47,7 +47,7 @@ definitions block of `Challenge.lean`:
 | `cube_every_wall` | Theorem 1 | Every wall of the cube (36): the 12 edges are seams both ways, the 24 walls inside the faces continue. |
 | `icosahedron_every_wall`, `dodecahedron_every_wall` | Theorem 1 | Every wall of the icosahedron (30) and dodecahedron (90) is a seam both ways. |
 | `tetra_one_lattice`, `octa_one_lattice` | Theorem 1 | All sectors of the tetrahedron, of the octahedron, span one lattice. |
-| `walls_closed`, `walls_count` | Theorem 1 | Each parent is a closed surface of triangles; 6, 12, 36, 30 and 90 walls. |
+| `walls_closed`, `walls_count` | Theorem 1 | Each parent's triangle list is closed (every directed edge is met exactly once the other way, a combinatorial check); 6, 12, 36, 30 and 90 walls. |
 | `cuboct_every_wall`, `cuboct_one_lattice` | Theorem 2 | At t = 1 every one of the 30 walls continues; all twenty sectors span one lattice. |
 | `jitterbug_every_wall` | Theorem 2 | For every t > 1 every one of the 30 walls is a seam both ways. |
 | `jitterbug_classify`, `jitterbug_one_lattice_iff` | Theorem 2 | For t ≥ 1: every wall continues exactly at t = 1, and all sectors span one lattice exactly at t = 1. |
@@ -56,18 +56,18 @@ definitions block of `Challenge.lean`:
 | `cube_edge_count` | Theorem 1 | 12 of the cube's 36 walls are along its edges. |
 | `sel_iff`, `projR_inj`, `vertices_eq`, `vertex_proj` | Theorem 5 | The selected integer points of six-dimensional space (nonzero coordinates on the axes of one face, with its corners' signs); the projection is one to one on the integer lattice; the grid vertices of the network (the corners of the cubes of the cut grid) are exactly the projections of the selected points. |
 | `cones_cover`, `vertices_finite`, `not_all_selected` | Theorem 5 | The cones over the twenty faces cover space; every bounded box holds finitely many grid vertices; not every integer point is selected. |
-| `golden_rhombohedron`, `cell_rhombohedron` | Theorem 5 | Projected, the unit cube of every cone is the prolate golden rhombohedron (Kowalewski 1938): equal edges at cos = 1/√5; each piece is half of one, cut through its centre, each cell a whole one. |
+| `golden_rhombohedron`, `cell_rhombohedron` | Theorem 5 | Projected, the unit cube of every cone is the prolate golden rhombohedron (Kowalewski 1938): equal edges at cos = 1/√5; each piece is half of one, cut through its centre, each cell (its two pieces together, immediate from the definition of `piece`) a whole one. |
 | `wall_rhombohedron`, `wall_count`, `wall_total` | Theorem 5 | Across each of the thirty walls the projected cube is the oblate golden rhombohedron: with the prolate one, the two rhombohedra of Ammann's three-dimensional Penrose tiling. |
-| `first_cubes_meet`, `first_cubes_wall`, `central_face_nbr`, `first_cube_private`, `first_cubes_union_in_cone` | Theorem 5 | The twenty first cubes meet pairwise exactly in what their shared corners span, each central rhombus shared with one neighbour: the arrangement of the rhombic hexecontahedron. |
-| `prolate_det`, `oblate_det`, `prolate_oblate_ratio`, `half_cells_ne`, `volume_piece`, `volume_prolate`, `volume_oblate`, `volume_cell`, `cells_volume_ne` | Theorem 5 | Volumes (8/27)(3+√5) and (8/27)(1+√5), ratio φ; each piece half a prolate; no union of pieces has the volume of p prolate and q ≥ 1 oblate rhombohedra. |
+| `first_cubes_meet`, `first_cubes_wall`, `central_face_nbr`, `first_cube_private`, `first_cubes_union_in_cone` | Theorem 5 | The twenty first cubes meet pairwise exactly in what their shared corners span, each central rhombus shared with one neighbour: the arrangement of the rhombic hexecontahedron (the identification with that solid is by hand, not formalised). |
+| `prolate_det`, `oblate_det`, `prolate_oblate_ratio`, `half_cells_ne`, `volume_piece`, `volume_prolate`, `volume_oblate`, `volume_cell`, `cells_volume_ne` | Theorem 5 | Volumes (8/27)(3+√5) and (8/27)(1+√5), ratio φ; each piece half a prolate; no finite union of pieces meeting pairwise in measure zero has the volume of p prolate and q ≥ 1 oblate rhombohedra. |
 | `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each piece is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, the eight corners of that cube being selected points; two pieces meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two pieces meet exactly in the projection of the meeting of their lifts. |
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
 | `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |
 | `convex_iff` | Theorem 3 | The convex unions of finite, nonempty sets of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
-| `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice. For a list of `Wall` data whose walls join every two sector indices (`hconn`: the graph on the indices with an edge for each wall is connected), every wall continues exactly when all sectors span one lattice; applied to the walls of a parent, a parent ties exactly when all its sectors do. |
-| `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point with rational frame coordinates (every corner of every cell among them) is the projection of its lift; the projection is one to one; such points coincide exactly when their lifts do. |
+| `wall_iff`, `tied_iff` | Theorem 4 | Across a wall with its far corners on opposite sides, the lattice continues exactly when the two sectors span one lattice. For a list of `Wall` data whose walls join every two sector indices (`hconn`: the graph on the indices with an edge for each wall is connected), every wall continues exactly when all sectors span one lattice; applied by hand to the walls of a parent (not a compared theorem), a parent ties exactly when all its sectors do. |
+| `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point with rational frame coordinates (every corner of every cell among them) is the projection of its lift; the projection is one to one on rational points of six-dimensional space; such points coincide exactly when their lifts do. |
 | `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |
 | `octahedron_same` | Theorem 1 | Octahedron, edge wall: the lattice continues ((i, j) = (0, 0)). |
 | `cube_inface_same` | Theorem 1 | Cube, wall inside a face: the lattice continues ((i, j) = (2, 0)). |
@@ -102,9 +102,9 @@ definitions block of `Challenge.lean`:
 | `cut_grid_fills` | Proposition 1 | Every point of a cone lies in the heptahedron or the window of a cube of the grid. |
 | `same_fan` | Proposition 2 | A linear map sending a cone's corners to another's carries the grid placed by one frame onto the other's. |
 | `wall_agree` | Proposition 2 | Two cones sharing a wall place the same points on it. |
-| `shell_count` | Proposition 3 | Shell s has T(s + 1) = (s + 1)(s + 2)/2 hexagons per cone. |
+| `shell_count` | Proposition 3 | Shell s has T(s + 1) = (s + 1)(s + 2)/2 cubes of corner sum s per cone (one hexagonal cut in each, by hand). |
 | `piece_is_halfcube` | Proposition 1 | The #126 piece, in the cone's frame doubled, is the half-cube [0,2]³ ∩ {x + y + z ≤ 3}. |
-| `bip_hull` | Theorem 4 | The reshaped pentagonal bipyramid is convex with its ten listed face planes. |
+| `bip_hull` | Theorem 4 | The hull of the seven corners of the reshaped pentagonal bipyramid is cut out by its ten listed face planes. |
 | `ico_hull` | Theorem 5 | The icosahedron (hull of its twelve corners) is cut out by the planes of the twenty listed faces. |
 | `ico_faces_on` | Theorem 5 | Each listed face's three corners lie on its plane. |
 

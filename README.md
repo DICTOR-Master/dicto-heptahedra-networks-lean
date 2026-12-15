@@ -9,7 +9,7 @@ here, machine-checked: every wall of the five Platonic parents and of the cuboct
 the whole-number test (the lattice continues, or the wall is a seam both ways), with each parent a closed surface of triangles
 and one wall per edge; Fuller's jitterbug path from the cuboctahedron, where every wall continues and all sectors share one
 lattice, to the icosahedron, with every wall a seam for every t > 1 (the sectors on the two sides of every wall span different lattices), and the second pair, cube to
-rhombic dodecahedron, for every s; the convex unions of pieces inside a sector classified (exactly the single pieces and the
+rhombic dodecahedron, for every s; the convex unions of finite, nonempty sets of pieces inside a sector classified (exactly the single pieces and the
 boxes of whole cells); a parent ties exactly when all its sectors span one lattice, and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of an explicit part of the cubic lattice in six dimensions (the selected integer
 points, `sel_iff`; grid vertices and pieces as their projections, `vertices_eq`, `cell_proj`; the cones cover space and the
@@ -65,7 +65,7 @@ definitions block of `Challenge.lean`:
 | `ico_corners_lift`, `ico_tris_faces` | Theorem 5 | The icosahedron of the wall theorems is the lift's: each corner is ±v k, each triangle a listed face. |
 | `rd_every_wall`, `rd_one_lattice` | Theorem 2b | At s = 2 every one of the 36 walls continues; all twenty-four sectors span one lattice. |
 | `cube_rd_every_wall` | Theorem 2b | For every 1 < s < 2 every one of the 36 walls is a seam both ways. |
-| `convex_iff` | Theorem 3 | The convex unions of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
+| `convex_iff` | Theorem 3 | The convex unions of finite, nonempty sets of pieces are exactly the single pieces and the boxes of whole cells (both directions). |
 | `wall_iff`, `tied_iff` | Theorem 4 | The lattice continues across a wall exactly when both sectors span one lattice. For a list of `Wall` data whose walls join every two sector indices (`hconn`: the graph on the indices with an edge for each wall is connected), every wall continues exactly when all sectors span one lattice; applied to the walls of a parent, a parent ties exactly when all its sectors do. |
 | `place_eq_proj`, `proj_inj`, `incidence` | Theorem 5 | Every point with rational frame coordinates (every corner of every cell among them) is the projection of its lift; the projection is one to one; such points coincide exactly when their lifts do. |
 | `tetrahedron_same` | Theorem 1 | Tetrahedron, edge wall: the lattice continues ((i, j) = (−1, −1)). |

@@ -1,7 +1,7 @@
 # The DICTO Heptahedra Networks in Lean
 
 A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Table 2 (the seams of the non-Platonic deltahedra), Theorem 4 (the equivalence and the reshaped bipyramid), Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
-(Cuboctahedral and Icosahedral: Seams, Shells and Families).
+(Cuboctahedral and Icosahedral: Seams, Shells and Families), Version 3, 15 December 2026, DICTO DOI 10.5281/zenodo.25209516 (all versions 10.5281/zenodo.25179192).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
 (DICTO, #126, doi:10.5281/zenodo.24698637); inside the cone over each face the cells follow one lattice, the cut cube grid. New

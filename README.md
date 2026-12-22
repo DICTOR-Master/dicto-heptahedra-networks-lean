@@ -1,6 +1,6 @@
 # The DICTO Heptahedra Networks in Lean
 
-A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Theorem 4 (the equivalence and the reshaped bipyramid), Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
+A Lean 4 / Mathlib formalisation of Theorems 1, 2, 2b, 3 and 5, Table 2 (the seams of the non-Platonic deltahedra), Theorem 4 (the equivalence and the reshaped bipyramid), Propositions 1, 2 and 4, and the count in Proposition 3, of DICTO's paper *The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions*
 (Cuboctahedral and Icosahedral: Seams, Shells and Families).
 
 **Known, new, and what is answered.** The DICTO Heptahedra fill space, and around any convex parent they build concentric shells
@@ -13,7 +13,7 @@ rhombic dodecahedron, for every s with 1 ≤ s ≤ 2; the convex unions of finit
 boxes of whole cells); for wall data with far corners on opposite sides that join every two sectors, every wall continues exactly when all sectors span one lattice (`tied_iff`; that a parent's walls give such data is by hand), and a reshaped pentagonal bipyramid whose
 fifteen walls all continue; and the icosahedral network as the shadow of an explicit part of the cubic lattice in six dimensions (the selected integer
 points, `sel_iff`; grid vertices and pieces as their projections, `vertices_eq`, `cell_proj`; the cones cover space and the
-vertices are discrete, `cones_cover`, `vertices_finite`; every point the projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so pieces meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. The cut-and-project picture of icosahedral quasicrystals
+vertices are discrete, `cones_cover`, `vertices_finite`; every point the projection of its lift; in the cones over any two faces, points coincide exactly when their lifts do, so pieces meet exactly in the projection of the meeting of their lifts); along both movements, the lattice continues across every wall exactly at one stage, the same stage at which all sectors share one lattice. Also: every wall of the five Platonic parents is a mirror plane, the paper's reason for k = −1 (`platonic_mirror`, `mirror_k`); the single lattices are face-centred cubic at t = 1 and body-centred cubic at s = 2 (`cuboct_fcc`, `rd_bcc`); the seam table of the non-Platonic deltahedra, wall by wall; and the corners of the twenty first cubes are exactly those of the rhombic hexecontahedron (`hexecontahedron_corners`). The cut-and-project picture of icosahedral quasicrystals
 is known (Kramer and Neri 1984, Duneau and Katz 1985, Elser 1985); the statements here are for the networks of the paper.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`, section
@@ -21,7 +21,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-`Challenge.lean` states 130 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
+`Challenge.lean` states 147 theorems in the namespace `DictoHeptahedra.Networks`; `Solution.lean` proves them, each by the
 library theorem of the same name. The definitions they use are in `DictoHeptahedra/Statement.lean`, a verbatim copy of the
 definitions block of `Challenge.lean`:
 
@@ -36,6 +36,10 @@ definitions block of `Challenge.lean`:
 - `walls`, `closed` (the walls of a surface of oriented triangles, one per edge; `closed`: every directed edge is met exactly once the other way), `Tie`, `Break` (the
   lattice continues across a wall; the wall is a seam both ways), and the parents `tetra`, `octa`, `cubeS s`, `jit t`, `dodeca`
   with their triangles.
+- `cross`, `mirror` (the reflection in the plane through the centre and a wall), `fcc`, `bcc` (the face-centred and
+  body-centred cubic lattices as sets of whole points), the deltahedra `tbp h`, `pbp`, `snub t` (with `snubS`, `snubR`),
+  `ttp`, `gsb` (with `gsbQ`) and their triangles, `Equi` (every triangle equilateral), `orbit`, `rhex` (the 62 corners of the
+  rhombic hexecontahedron).
 
 `CLAIMS.md` maps every claim of the paper to the theorems that prove it, with what is not formalised.
 
@@ -58,7 +62,15 @@ definitions block of `Challenge.lean`:
 | `cones_cover`, `vertices_finite`, `not_all_selected` | Theorem 5 | The cones over the twenty faces cover space; every bounded box holds finitely many grid vertices; not every integer point is selected. |
 | `golden_rhombohedron`, `cell_rhombohedron` | Theorem 5 | Projected, the unit cube of every cone is the prolate golden rhombohedron (Kowalewski 1938): equal edges at cos = 1/√5; each piece is half of one, cut through its centre, each cell (its two pieces together, immediate from the definition of `piece`) a whole one. |
 | `wall_rhombohedron`, `wall_count`, `wall_total` | Theorem 5 | Across each of the thirty walls the projected cube is the oblate golden rhombohedron: with the prolate one, the two rhombohedra of Ammann's three-dimensional Penrose tiling. |
-| `first_cubes_meet`, `first_cubes_wall`, `central_face_nbr`, `first_cube_private`, `first_cubes_union_in_cone` | Theorem 5 | The twenty first cubes meet pairwise exactly in what their shared corners span, each central rhombus shared with one neighbour: the arrangement of the rhombic hexecontahedron (the identification with that solid is by hand, not formalised). |
+| `first_cubes_meet`, `first_cubes_wall`, `central_face_nbr`, `first_cube_private`, `first_cubes_union_in_cone` | Theorem 5 | The twenty first cubes meet pairwise exactly in what their shared corners span, each central rhombus shared with one neighbour. |
+| `first_cube_star`, `hexecontahedron_corners`, `rhex_card` | Theorem 5 | Each first cube is the cone from the centre over its three outer rhombi; their corners other than the centre are exactly the 62 corners of the rhombic hexecontahedron (scaled by 2/3): the arrangement of the rhombic hexecontahedron. |
+| `mirror_k`, `platonic_mirror` | Theorem 1 | Every wall of the five Platonic parents is a mirror plane through the centre; a mirror image is a X + b Y − Z, so k = −1. |
+| `cuboct_fcc`, `rd_bcc` | Theorems 2, 2b | The single lattices: face-centred cubic at t = 1, body-centred cubic at s = 2. |
+| `deltahedra_closed`, `deltahedra_walls_count`, `deltahedra_equilateral` | Table 2 | The five non-Platonic deltahedra: closed surfaces of equilateral triangles with 9, 15, 18, 21 and 24 walls. |
+| `tbp_every_wall` | Table 2 | Triangular bipyramid, any height: the lattice continues across all 9 walls. |
+| `pbp_every_wall`, `pbp_equator_count` | Table 2 | Pentagonal bipyramid: the 5 equator walls continue; the other 10 are seams both ways (coefficient (√5 − 1)/2 = 1/φ). |
+| `snub_root`, `snub_every_wall` | Table 2 | Snub disphenoid (t the root of 8t³ − 4t² − 3t + 1 in (1/2, 1)): every one of the 18 walls is a seam both ways. |
+| `ttp_every_wall`, `gsb_every_wall` | Table 2 | Triaugmented triangular prism (21 walls) and gyroelongated square bipyramid (24 walls): every wall a seam both ways. |
 | `prolate_det`, `oblate_det`, `prolate_oblate_ratio`, `half_cells_ne`, `volume_piece`, `volume_prolate`, `volume_oblate`, `volume_cell`, `cells_volume_ne` | Theorem 5 | Volumes (8/27)(3+√5) and (8/27)(1+√5), ratio φ; each piece half a prolate; no finite union of pieces meeting pairwise in measure zero has the volume of p prolate and q ≥ 1 oblate rhombohedra. |
 | `cell_proj`, `latCell_corners`, `cells_meet_lattice` | Theorem 5 | Each piece is the projection of half of a unit cube of the lattice at a selected point, spanned by the signed axes of its face, the eight corners of that cube being selected points; two pieces meet exactly in the projection of the meeting of their lattice half-cubes. |
 | `placeR_proj`, `cone_incidence`, `cells_meet`, `piece_nonneg` | Theorem 5 | Every real point is the projection of its lift; real points of the cones over any two faces coincide exactly when their lifts do; two pieces meet exactly in the projection of the meeting of their lifts. |
@@ -112,8 +124,7 @@ definitions block of `Challenge.lean`:
 
 Reading the six-dimensional statements. `place`, `placeR`, `lift`, `liftR`, `sel` and `latCell` take any list `f` of signed axes and any coordinates, and `f.getD i (true, 0)` reads a missing entry as `+v 0`. So `place_eq_proj`, `placeR_proj`, `vertex_proj` and `cell_proj` are algebraic identities that hold for every list and every coordinates, including lists that are not a face (the empty list collapses the frame to a line) and points outside the network (for a listed face, `sel f n` with a negative entry of `n` need not lie in `Sel`). Their geometric reading, a grid vertex or a piece of the network as the projection of a selected lattice point or lattice half-cube, holds when `f ∈ faces` and, for a network cube based at a selected point, `n ≥ 0`; these are the hypotheses of `vertices_eq`, `latCell_corners`, `piece_nonneg` and `cells_meet_lattice`, which state it.
 
-Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the exact seam counts of the other deltahedra (exact computer algebra in the paper's study), the identification
-of the single lattices as face-centred cubic (t = 1) and body-centred cubic (s = 2), and the classification of smooth Fano
+Not formalised (on the DICTO Lean roadmap): the Euler characteristic of the shells (Proposition 3). Not formalised: the classification of smooth Fano
 3-polytopes used in Theorem 4 (Batyrev 1999; Watanabe and Watanabe 1982), which is cited.
 
 ## Checking
@@ -131,7 +142,10 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound` only. The three kernels (Lea
 official Palomar workflow. Negative controls, each refused: a seam claimed at the cuboctahedron and at the rhombic
 dodecahedron, the cube's edges claimed to continue, the rhombic dodecahedron's walls claimed to be seams, a wall with both
 far corners on one side, an L of three cubes claimed convex, the convexity proof at s = 3, a projection that is not one to
-one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, the proof that the cones cover space without the strict inequality at the faces, the rhombohedron's edges claimed at 60°, the wall rhombohedron claimed prolate, and the volume inequality without at least one oblate piece.
+one, the cone incidence proof without the cones, the proof of which points are selected without the corners' signs, the proof that the cones cover space without the strict inequality at the faces, the rhombohedron's edges claimed at 60°, the wall rhombohedron claimed prolate, and the volume inequality without at least one oblate piece; every wall of the jitterbug at t = 2 claimed a mirror plane, the
+rhombic dodecahedron's sectors claimed face-centred cubic, the lattice claimed to continue across a wall of the
+triaugmented triangular prism, the snub disphenoid claimed to have 16 walls, and the rhombic hexecontahedron claimed to
+have 60 corners.
 
 The statements and proofs were written with an AI agent (Claude Code, Opus); no independent human line-by-line audit; the paper
 has not had human peer review.

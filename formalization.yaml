@@ -45,12 +45,18 @@ project:
     the cones, the oblate one across each wall (not a cell of the network); the twenty first cubes meet
     pairwise exactly in what their shared corners span, each central rhombus
     shared with exactly one neighbour, the arrangement of the rhombic
-    hexecontahedron (the identification with that solid is by hand, not formalised). At the network's edge length the two rhombohedra have
+    hexecontahedron: each first cube is the cone from the centre over its outer rhombi, and their corners are exactly
+    the 62 corners of the rhombic hexecontahedron (scaled by 2/3), checked exactly. At the network's edge length the two rhombohedra have
     volumes (8/27)(3 + sqrt 5) and (8/27)(1 + sqrt 5), in ratio phi, and each
     piece has half the prolate volume, so no finite union of pieces meeting
     pairwise in measure zero has the volume of p prolate and q >= 1 oblate
-    rhombohedra. This formalises
-    Theorems 1, 2, 2b, 3 and 5, Propositions 1, 2 and 4, the count in
+    rhombohedra. Every wall of the five Platonic parents is a mirror plane through the centre (the reason for k = −1:
+    a mirror image is a X + b Y − Z); the single lattices are the face-centred cubic (t = 1) and body-centred cubic
+    (s = 2) lattices. The seam table of the non-Platonic deltahedra, each a closed surface of equilateral triangles: the
+    triangular bipyramid continues across all 9 walls at any height; the pentagonal bipyramid across its 5 equator
+    walls, the other 10 being seams; every wall of the snub disphenoid (18), triaugmented triangular prism (21) and
+    gyroelongated square bipyramid (24) is a seam both ways. This formalises
+    Theorems 1, 2, 2b, 3 and 5, Table 2, Propositions 1, 2 and 4, the count in
     Proposition 3, and Theorem 4 (the equivalence and the reshaped bipyramid; the list of smooth Fano polytopes is cited) of
     DICTO's paper #136.
   authors:
@@ -64,7 +70,7 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 2b, 3, 5, Propositions 1, 2, 4, the count in Proposition 3, Theorem 4 (the equivalence and the reshaped bipyramid)"
+  - title: "The DICTO Heptahedra Networks: One Twin Lattice, the Shadow of a Lattice in Six Dimensions (Cuboctahedral and Icosahedral: Seams, Shells and Families); Theorems 1, 2, 2b, 3, 5, Table 2, Propositions 1, 2, 4, the count in Proposition 3, Theorem 4 (the equivalence and the reshaped bipyramid)"
     authors:
       - "DICTO"
     id: "doi:10.5281/zenodo.25179193"
@@ -91,10 +97,12 @@ sources:
       parent is closed (walls_closed: every directed edge is met once the
       other way, a combinatorial check), and the seam theorems decide the
       listed walls; neither shows that the triangles bound a convex
-      polyhedron, for instance along the whole jitterbug path. Not formalised: the
-      Euler characteristic of the shells in Proposition 3, the exact seam
-      counts of the other deltahedra, the identification of the single
-      lattices as face-centred and body-centred cubic, and the cited
+      polyhedron, for instance along the whole jitterbug path. Also formalised: every wall of the
+      five Platonic parents is a mirror plane (platonic_mirror, mirror_k: the reason for k = −1), the single lattices
+      are face-centred cubic at t = 1 and body-centred cubic at s = 2 (cuboct_fcc, rd_bcc), the seam table of the
+      non-Platonic deltahedra (Table 2), and the corners of the twenty first cubes as those of the rhombic
+      hexecontahedron (hexecontahedron_corners, rhex_card, first_cube_star). Not formalised: the
+      Euler characteristic of the shells in Proposition 3 and the cited
       classification of smooth Fano 3-polytopes used in Theorem 4.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
@@ -149,9 +157,8 @@ sources:
 
 status:
   scope: >-
-    Formalised (130 theorems, all compared by Comparator, namespace DictoHeptahedra.Networks, in the order of Challenge.lean):
-    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m, no_flat_seam, rd_family_convex, cut_grid_fills, same_fan, wall_agree, shell_count, piece_is_halfcube, bip_hull, ico_hull, ico_faces_on, tetra_every_wall, octa_every_wall, cube_every_wall, rd_every_wall, cuboct_every_wall, icosahedron_every_wall, dodecahedron_every_wall, cube_rd_every_wall, jitterbug_every_wall, walls_closed, walls_count, wall_iff, tied_iff, convex_iff, place_eq_proj, proj_inj, incidence, tetra_one_lattice, octa_one_lattice, cuboct_one_lattice, rd_one_lattice, jitterbug_classify, jitterbug_one_lattice_iff, cube_rd_classify, cube_rd_one_lattice_iff, cube_edge_count, cubeS_convex, ico_corners_lift, ico_tris_faces, cone_incidence, cells_meet, piece_nonneg, placeR_proj, sel_iff, vertex_proj, projR_inj, vertices_eq, cell_proj, latCell_corners, cells_meet_lattice, cones_cover, vertices_finite, not_all_selected, golden_rhombohedron, cell_rhombohedron, wall_rhombohedron, wall_count, wall_total, first_cubes_meet, first_cubes_wall, central_face_nbr, first_cube_private, first_cubes_union_in_cone, prolate_det, oblate_det, prolate_oblate_ratio, half_cells_ne, volume_piece, volume_prolate, volume_oblate, volume_cell, cells_volume_ne. Not formalised: the Euler characteristic of the shells (Proposition 3), the exact
-    seam counts of the other deltahedra, the classification of smooth Fano
+    Formalised (147 theorems, all compared by Comparator, namespace DictoHeptahedra.Networks, in the order of Challenge.lean):
+    tetrahedron_same, octahedron_same, cube_inface_same, cuboct_square_same, cuboct_edge_same, cube_edge_seam, jitterbug_square_seam, jitterbug_edge_seam, rd_inface_same, rd_edge_same, cube_rd_inface_seam, cube_rd_edge_seam, icosahedron_seam, dodecahedron_inface_seam, dodecahedron_edge_seam, H_imp_W, W_imp_H, pair, union_eq, box, pieces_box, equator_same, meridian_same_N, meridian_same_S, faces_unimodular, ico_indep, faces_card, faces_distinct, ico_edge_0p_1p, ico_edge_0p_4p, ico_edge_1p_4p, ico_edge_0p_5m, ico_edge_1p_5m, ico_edge_0p_2p, ico_edge_0p_3p, ico_edge_2p_3p, ico_edge_2p_4p, ico_edge_3p_5m, ico_edge_0m_1m, ico_edge_0m_4m, ico_edge_1m_4m, ico_edge_0m_5p, ico_edge_1m_5p, ico_edge_0m_2m, ico_edge_0m_3m, ico_edge_2m_3m, ico_edge_2m_4m, ico_edge_3m_5p, ico_edge_1p_2m, ico_edge_1p_3m, ico_edge_2m_5m, ico_edge_3m_4p, ico_edge_1m_2p, ico_edge_1m_3p, ico_edge_2p_5p, ico_edge_3p_4m, ico_edge_4p_5p, ico_edge_4m_5m, no_flat_seam, rd_family_convex, cut_grid_fills, same_fan, wall_agree, shell_count, piece_is_halfcube, bip_hull, ico_hull, ico_faces_on, tetra_every_wall, octa_every_wall, cube_every_wall, rd_every_wall, cuboct_every_wall, icosahedron_every_wall, dodecahedron_every_wall, cube_rd_every_wall, jitterbug_every_wall, walls_closed, walls_count, wall_iff, tied_iff, convex_iff, place_eq_proj, proj_inj, incidence, tetra_one_lattice, octa_one_lattice, cuboct_one_lattice, rd_one_lattice, jitterbug_classify, jitterbug_one_lattice_iff, cube_rd_classify, cube_rd_one_lattice_iff, cube_edge_count, cubeS_convex, ico_corners_lift, ico_tris_faces, cone_incidence, cells_meet, piece_nonneg, placeR_proj, sel_iff, vertex_proj, projR_inj, vertices_eq, cell_proj, latCell_corners, cells_meet_lattice, cones_cover, vertices_finite, not_all_selected, golden_rhombohedron, cell_rhombohedron, wall_rhombohedron, wall_count, wall_total, first_cubes_meet, first_cubes_wall, central_face_nbr, first_cube_private, first_cubes_union_in_cone, prolate_det, oblate_det, prolate_oblate_ratio, half_cells_ne, volume_piece, volume_prolate, volume_oblate, volume_cell, cells_volume_ne, mirror_k, platonic_mirror, cuboct_fcc, rd_bcc, deltahedra_closed, deltahedra_walls_count, tbp_every_wall, pbp_every_wall, pbp_equator_count, snub_root, snub_every_wall, ttp_every_wall, gsb_every_wall, deltahedra_equilateral, first_cube_star, hexecontahedron_corners, rhex_card. Not formalised: the Euler characteristic of the shells (Proposition 3) and the classification of smooth Fano
     3-polytopes (cited).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -168,7 +175,7 @@ automation:
         workstation; plain Mathlib tactics; the entry files (statement module,
         Challenge, Solution) generated from the library by scripts/gen_entry.py.
       cost:
-        wall_time: "one day (14 December 2026)"
+        wall_time: "one day (14 December 2026); additions 22 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -197,7 +204,9 @@ fidelity:
     Fano 3-polytopes are cited. (4) Theorem 5 is stated as independence
     over the whole numbers, the twenty faces as signed index triples, the
     thirty edges as squared lengths; incidence is stated for real points
-    of the cones (and for rational points of any cone).
+    of the cones (and for rational points of any cone). (5) The deltahedra of Table 2 are given by explicit corner
+    coordinates and triangle lists (closed, every face equilateral); the snub disphenoid for the root t of
+    8 t³ − 4 t² − 3 t + 1 in (1/2, 1); the rhombic hexecontahedron by its 62 corners.
 
 review:
   status: "self-assessed"
@@ -865,6 +874,91 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Each listed face's three corners lie on its plane."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.mirror_k"
+      module: "Challenge"
+      status: "proved"
+      note: "A mirror image of Z in the plane through the centre and the wall X, Y (det3 X Y Z ≠ 0) is a X + b Y − Z, and every expression of it in X, Y, Z has k = −1."
+    - source: "Theorem 1"
+      lean: "DictoHeptahedra.Networks.platonic_mirror"
+      module: "Challenge"
+      status: "proved"
+      note: "Every wall of the tetrahedron, octahedron, cube, icosahedron (jit φ) and dodecahedron is a mirror plane: the far corner is the mirror image of the near one (exact check over a + b√5, run by the kernel)."
+    - source: "Theorem 2"
+      lean: "DictoHeptahedra.Networks.cuboct_fcc"
+      module: "Challenge"
+      status: "proved"
+      note: "At t = 1 every one of the twenty sectors spans the face-centred cubic lattice (whole points of even coordinate sum)."
+    - source: "Theorem 2b"
+      lean: "DictoHeptahedra.Networks.rd_bcc"
+      module: "Challenge"
+      status: "proved"
+      note: "At s = 2 every one of the twenty-four sectors spans the body-centred cubic lattice (whole points with all coordinates even or all odd)."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.deltahedra_closed"
+      module: "Challenge"
+      status: "proved"
+      note: "The triangle lists of the triangular and pentagonal bipyramids, snub disphenoid, triaugmented triangular prism and gyroelongated square bipyramid are closed surfaces."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.deltahedra_walls_count"
+      module: "Challenge"
+      status: "proved"
+      note: "They have 9, 15, 18, 21 and 24 walls."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.tbp_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Triangular bipyramid, any height h: the lattice continues across all 9 walls."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.pbp_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Pentagonal bipyramid: the lattice continues across the equator walls; every other wall is a seam both ways (the far corners add up to (√5 − 1)/2 = 1/φ times a shared corner)."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.pbp_equator_count"
+      module: "Challenge"
+      status: "proved"
+      note: "5 of its 15 walls are equator walls."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.snub_root"
+      module: "Challenge"
+      status: "proved"
+      note: "8 t³ − 4 t² − 3 t + 1 has a root t with 1/2 < t < 1 (the parameter of the snub disphenoid)."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.snub_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Snub disphenoid, for that root: every one of the 18 walls is a seam both ways."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.ttp_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Triaugmented triangular prism: every one of the 21 walls is a seam both ways."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.gsb_every_wall"
+      module: "Challenge"
+      status: "proved"
+      note: "Gyroelongated square bipyramid: every one of the 24 walls is a seam both ways."
+    - source: "Table 2"
+      lean: "DictoHeptahedra.Networks.deltahedra_equilateral"
+      module: "Challenge"
+      status: "proved"
+      note: "Every face of each of the five solids is equilateral (squared edges 3, (5 − √5)/2, 4 t², 12, 4)."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.first_cube_star"
+      module: "Challenge"
+      status: "proved"
+      note: "Each first cube is the union of the segments from the centre to the points of its three outer rhombi."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.hexecontahedron_corners"
+      module: "Challenge"
+      status: "proved"
+      note: "The corners of the twenty first cubes other than the centre are exactly the corners of the rhombic hexecontahedron scaled by 2/3."
+    - source: "Theorem 5"
+      lean: "DictoHeptahedra.Networks.rhex_card"
+      module: "Challenge"
+      status: "proved"
+      note: "The rhombic hexecontahedron's corner set (icosahedron, dodecahedron scaled by φ², icosidodecahedron scaled by 2) has 62 points."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

@@ -15,6 +15,9 @@ public import DictoHeptahedra.Cones
 public import DictoHeptahedra.Lattice
 public import DictoHeptahedra.Ammann
 public import DictoHeptahedra.Volume
+public import DictoHeptahedra.Reasons
+public import DictoHeptahedra.Deltahedra
+public import DictoHeptahedra.Hexecontahedron
 
 @[expose] public section
 
@@ -506,5 +509,72 @@ theorem cells_volume_ne (S : Finset (List (Bool × Fin 6) × Bool × (Fin 3 → 
     volume (⋃ c ∈ S, placeR c.1 '' Families.piece c.2.1 c.2.2) ≠
       p * volume (placeR f₀ '' Families.cube 0) + q * volume (frame (sc a) (sc c) (sc d) '' Families.cube 0) :=
   DictoHeptahedra.Shadow.cells_volume_ne S hS hdisj hf₀ hf hg ha hb hc hd hab hag hbg hcg hdf p q hq
+
+theorem mirror_k {X Y Z : Fin 3 → ℝ} (hd : det3 X Y Z ≠ 0) :
+    (∃ a b : ℝ, mirror X Y Z = a • X + b • Y - Z) ∧ ∀ i j k : ℝ, mirror X Y Z = i • X + j • Y + k • Z → k = -1 :=
+  by apply @_root_.DictoHeptahedra.Walls.mirror_k <;> assumption
+
+theorem platonic_mirror :
+    (∀ w ∈ walls tetraTris, mirror (tetra w.1) (tetra w.2.1) (tetra w.2.2.1) = tetra w.2.2.2) ∧
+    (∀ w ∈ walls octaTris, mirror (octa w.1) (octa w.2.1) (octa w.2.2.1) = octa w.2.2.2) ∧
+    (∀ w ∈ walls cubeTris, mirror (cubeS 1 w.1) (cubeS 1 w.2.1) (cubeS 1 w.2.2.1) = cubeS 1 w.2.2.2) ∧
+    (∀ w ∈ walls jitTris, mirror (jit ((1 + √5) / 2) w.1) (jit ((1 + √5) / 2) w.2.1) (jit ((1 + √5) / 2) w.2.2.1) =
+      jit ((1 + √5) / 2) w.2.2.2) ∧
+    (∀ w ∈ walls dodecaTris, mirror (dodeca w.1) (dodeca w.2.1) (dodeca w.2.2.1) = dodeca w.2.2.2) :=
+  @_root_.DictoHeptahedra.Walls.platonic_mirror
+
+theorem cuboct_fcc : ∀ t ∈ jitTris, (lat (jit 1 t.1) (jit 1 t.2.1) (jit 1 t.2.2) : Set (Fin 3 → ℝ)) = fcc :=
+  @_root_.DictoHeptahedra.Walls.cuboct_fcc
+
+theorem rd_bcc : ∀ t ∈ cubeTris, (lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) : Set (Fin 3 → ℝ)) = bcc :=
+  @_root_.DictoHeptahedra.Walls.rd_bcc
+
+theorem deltahedra_closed : closed tbpTris = true ∧ closed pbpTris = true ∧ closed snubTris = true ∧
+    closed ttpTris = true ∧ closed gsbTris = true :=
+  @_root_.DictoHeptahedra.Walls.deltahedra_closed
+
+theorem deltahedra_walls_count : (walls tbpTris).length = 9 ∧ (walls pbpTris).length = 15 ∧
+    (walls snubTris).length = 18 ∧ (walls ttpTris).length = 21 ∧ (walls gsbTris).length = 24 :=
+  @_root_.DictoHeptahedra.Walls.deltahedra_walls_count
+
+theorem tbp_every_wall (h : ℝ) : ∀ w ∈ walls tbpTris, Tie (tbp h) w :=
+  by apply @_root_.DictoHeptahedra.Walls.tbp_every_wall <;> assumption
+
+theorem pbp_every_wall : ∀ w ∈ walls pbpTris, (w.2.1 < 5 → Tie pbp w) ∧ (5 ≤ w.2.1 → Break pbp w) :=
+  @_root_.DictoHeptahedra.Walls.pbp_every_wall
+
+theorem pbp_equator_count : ((walls pbpTris).filter (fun w => decide (w.2.1 < 5))).length = 5 :=
+  @_root_.DictoHeptahedra.Walls.pbp_equator_count
+
+theorem snub_root : ∃ t : ℝ, 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0 ∧ 1 / 2 < t ∧ t < 1 :=
+  @_root_.DictoHeptahedra.Walls.snub_root
+
+theorem snub_every_wall {t : ℝ} (ht : 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0) (h1 : 1 / 2 < t) (h2 : t < 1) :
+    ∀ w ∈ walls snubTris, Break (snub t) w :=
+  by apply @_root_.DictoHeptahedra.Walls.snub_every_wall <;> assumption
+
+theorem ttp_every_wall : ∀ w ∈ walls ttpTris, Break ttp w :=
+  @_root_.DictoHeptahedra.Walls.ttp_every_wall
+
+theorem gsb_every_wall : ∀ w ∈ walls gsbTris, Break gsb w :=
+  @_root_.DictoHeptahedra.Walls.gsb_every_wall
+
+theorem deltahedra_equilateral {t : ℝ} (ht : 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0) (h1 : 1 / 2 < t) (h2 : t < 1) :
+    Equi (tbp √2) tbpTris 3 ∧ Equi pbp pbpTris ((5 - √5) / 2) ∧ Equi (snub t) snubTris (4 * t ^ 2) ∧
+      Equi ttp ttpTris 12 ∧ Equi gsb gsbTris 4 :=
+  by apply @_root_.DictoHeptahedra.Walls.deltahedra_equilateral <;> assumption
+
+theorem first_cube_star (f : List (Bool × Fin 6)) :
+    placeR f '' Families.cube 0 =
+      {x | ∃ i : Fin 3, ∃ τ ∈ Set.Icc (0 : ℝ) 1, ∃ u ∈ Families.cube 0, u i = 1 ∧ x = τ • placeR f u} :=
+  @_root_.DictoHeptahedra.Shadow.first_cube_star f
+
+theorem hexecontahedron_corners :
+    {x | ∃ f ∈ faces, ∃ δ : Fin 3 → Bool, δ ≠ (fun _ => false) ∧ x = placeR f (fun i => if δ i then 1 else 0)} =
+      {x | ∃ y ∈ rhex, x = (2 / 3 : ℝ) • y} :=
+  @_root_.DictoHeptahedra.Shadow.hexecontahedron_corners
+
+theorem rhex_card : rhex.ncard = 62 :=
+  @_root_.DictoHeptahedra.Shadow.rhex_card
 
 end DictoHeptahedra.Networks

@@ -19,6 +19,12 @@ Every wall: each parent is a closed surface of oriented triangles (`closed`), an
 `Tie p w`: the lattice continues across `w`; `Break p w`: `w` is a seam both ways. Every wall of the tetrahedron,
 octahedron, cube (`cubeS 1`), rhombic dodecahedron (`cubeS 2`), cuboctahedron (`jit 1`), icosahedron and dodecahedron is
 decided, and every wall for every `t > 1` and every `1 < s < 2`; the sectors of each tied parent share one lattice.
+Why `k = −1`: every wall of the five Platonic parents is a mirror plane (`mirror`), and a mirror image is `a X + b Y − Z`.
+The single lattices: face-centred cubic (`fcc`) at `t = 1`, body-centred cubic (`bcc`) at `s = 2`. The seam table of the
+non-Platonic deltahedra, each a closed surface of equilateral triangles (`Equi`): triangular bipyramid (`tbp h`, every
+wall continues at any height), pentagonal bipyramid (`pbp`, the 5 equator walls continue, the other 10 are seams), snub
+disphenoid (`snub t`, `t` the root of `8 t³ − 4 t² − 3 t + 1` in `(1/2, 1)`), triaugmented triangular prism (`ttp`) and
+gyroelongated square bipyramid (`gsb`): every wall a seam.
 
 **Families** (Theorem 3). The cut cube grid: each unit cube `cube n` is cut by the plane `x+y+z = n0+n1+n2+3/2` into two
 pieces, `piece true n` (the DICTO heptahedron side) and `piece false n`; `K S` is the union of a finite set `S` of pieces.
@@ -33,7 +39,8 @@ whose walls all continue and whose faces are lattice bases.
 **Six dimensions** (Theorem 5). The icosahedron's corners `±v k` with `v 0 … v 5` independent over the whole numbers, each
 face `±v a, ±v b, ±v c` with distinct indices, edges of squared length 4 (`d2`). Every point of the network is the
 projection of its lift (`place`, `lift`, `proj`); the projection is one to one on rational points, so two points of the
-network coincide exactly when their lifts do (`incidence`).
+network coincide exactly when their lifts do (`incidence`). Each first cube is the cone from the centre over its outer
+rhombi; their corners are exactly the 62 corners of the rhombic hexecontahedron scaled by `2/3` (`orbit`, `rhex`).
 
 With Claude (Anthropic).
 -/
@@ -204,6 +211,15 @@ cut as the piece `b` -/
 def latCell (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) : Set (Fin 6 → ℝ) :=
   {y | ∃ t ∈ Families.piece b 0, y = (fun k => (sel f n k : ℝ)) + ∑ i : Fin 3, t i • (fun k => (axis (f.getD i (true, 0)) k : ℝ))}
 
+/-- the orbit of `x` under cyclic shifts of the coordinates and changes of sign -/
+def orbit (x : Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
+  {y | ∃ (k : Fin 3) (e : Fin 3 → Bool), y = fun i => (if e i then -1 else 1) * x (i + k)}
+
+/-- the 62 corners of the rhombic hexecontahedron: the icosahedron `±v k`, the dodecahedron scaled by `φ²` (cube and
+golden-rectangle corners) and the icosidodecahedron scaled by `2` (axis and golden corners) -/
+noncomputable def rhex : Set (Fin 3 → ℝ) := orbit ![0, 1, φ] ∪ (orbit ![φ ^ 2, φ ^ 2, φ ^ 2] ∪ orbit ![0, φ ^ 3, φ]) ∪
+  (orbit ![0, 0, 2 * φ] ∪ orbit ![φ, 1, φ ^ 2])
+
 end Shadow
 
 namespace Walls
@@ -328,6 +344,65 @@ noncomputable def dodeca : Fin 32 → Fin 3 → ℝ := ![![1, 1, 1],
     ![-3*√5/10 - 1/2, -1/2 - √5/10, 0]]
 
 def dodecaTris : List (Fin 32 × Fin 32 × Fin 32) := [(20, 1, 16), (20, 16, 0), (20, 0, 12), (20, 12, 14), (20, 14, 1), (21, 2, 12), (21, 12, 0), (21, 0, 8), (21, 8, 10), (21, 10, 2), (22, 4, 8), (22, 8, 0), (22, 0, 16), (22, 16, 18), (22, 18, 4), (23, 11, 9), (23, 9, 1), (23, 1, 14), (23, 14, 3), (23, 3, 11), (24, 18, 16), (24, 16, 1), (24, 1, 9), (24, 9, 5), (24, 5, 18), (25, 14, 12), (25, 12, 2), (25, 2, 17), (25, 17, 3), (25, 3, 14), (26, 19, 17), (26, 17, 2), (26, 2, 10), (26, 10, 6), (26, 6, 19), (27, 7, 11), (27, 11, 3), (27, 3, 17), (27, 17, 19), (27, 19, 7), (28, 15, 13), (28, 13, 4), (28, 4, 18), (28, 18, 5), (28, 5, 15), (29, 10, 8), (29, 8, 4), (29, 4, 13), (29, 13, 6), (29, 6, 10), (30, 7, 15), (30, 15, 5), (30, 5, 9), (30, 9, 11), (30, 11, 7), (31, 7, 19), (31, 19, 6), (31, 6, 13), (31, 13, 15), (31, 15, 7)]
+
+/-- the cross product -/
+def cross (X Y : Fin 3 → ℝ) : Fin 3 → ℝ := ![X 1 * Y 2 - X 2 * Y 1, X 2 * Y 0 - X 0 * Y 2, X 0 * Y 1 - X 1 * Y 0]
+
+/-- the mirror image of `x` in the plane through the centre and the wall `X, Y` -/
+noncomputable def mirror (X Y x : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  x - (2 * (x ⬝ᵥ cross X Y) / (cross X Y ⬝ᵥ cross X Y)) • cross X Y
+
+/-- the face-centred cubic lattice: whole points with even coordinate sum -/
+def fcc : Set (Fin 3 → ℝ) := {x | ∃ n : Fin 3 → ℤ, x = (fun i => (n i : ℝ)) ∧ Even (n 0 + n 1 + n 2)}
+
+/-- the body-centred cubic lattice: whole points with all coordinates even or all odd -/
+def bcc : Set (Fin 3 → ℝ) := {x | ∃ n : Fin 3 → ℤ, x = (fun i => (n i : ℝ)) ∧ ((∀ i, Even (n i)) ∨ ∀ i, Odd (n i))}
+
+/-- The triangular bipyramid of height `h`: equator `0, 1, 2`, apexes `3, 4`. -/
+noncomputable def tbp (h : ℝ) : Fin 5 → Fin 3 → ℝ := ![![1, 0, 0], ![-1 / 2, √3 / 2, 0], ![-1 / 2, -(√3 / 2), 0],
+  ![0, 0, h], ![0, 0, -h]]
+
+def tbpTris : List (Fin 5 × Fin 5 × Fin 5) := [(3, 0, 1), (3, 1, 2), (3, 2, 0), (4, 0, 2), (4, 1, 0), (4, 2, 1)]
+
+/-- The regular pentagonal bipyramid: equator `0 … 4`, apexes `5, 6`. -/
+noncomputable def pbp : Fin 7 → Fin 3 → ℝ := ![![1, 0, 0], ![(√5 - 1) / 4, √(10 + 2 * √5) / 4, 0],
+  ![-(√5 + 1) / 4, √(10 - 2 * √5) / 4, 0], ![-(√5 + 1) / 4, -(√(10 - 2 * √5) / 4), 0],
+  ![(√5 - 1) / 4, -(√(10 + 2 * √5) / 4), 0], ![0, 0, (√5 - 1) / 2], ![0, 0, -((√5 - 1) / 2)]]
+
+def pbpTris : List (Fin 7 × Fin 7 × Fin 7) :=
+  [(1, 0, 6), (1, 2, 5), (1, 5, 0), (1, 6, 2), (3, 2, 6), (3, 4, 5), (3, 5, 2), (3, 6, 4), (5, 4, 0), (6, 0, 4)]
+
+noncomputable def snubS (t : ℝ) : ℝ := √(t ^ 2 - 1 / 2)
+
+noncomputable def snubR (t : ℝ) : ℝ := snubS t * (8 * t ^ 3 + 4 * t ^ 2 - 3 * t)
+
+/-- The snub disphenoid (for `t` the root of `8 t³ − 4 t² − 3 t + 1` between `1/2` and `1`, edges `2 t`). -/
+noncomputable def snub (t : ℝ) : Fin 8 → Fin 3 → ℝ := ![![t, snubR t, 0], ![-t, snubR t, 0], ![0, -snubR t, t],
+  ![0, -snubR t, -t], ![1, -snubS t, 0], ![-1, -snubS t, 0], ![0, snubS t, 1], ![0, snubS t, -1]]
+
+def snubTris : List (Fin 8 × Fin 8 × Fin 8) := [(1, 0, 7), (1, 5, 6), (1, 6, 0), (1, 7, 5), (2, 3, 4), (2, 4, 6),
+  (2, 5, 3), (2, 6, 5), (3, 5, 7), (3, 7, 4), (6, 4, 0), (7, 0, 4)]
+
+/-- The triaugmented triangular prism: prism `0 … 5`, caps `6, 7, 8`. -/
+noncomputable def ttp : Fin 9 → Fin 3 → ℝ := ![![2, 0, √3], ![2, 0, -√3], ![-1, √3, √3], ![-1, √3, -√3],
+  ![-1, -√3, √3], ![-1, -√3, -√3], ![(1 + √6) / 2, (√3 + 3 * √2) / 2, 0], ![-1 - √6, 0, 0],
+  ![(1 + √6) / 2, -((√3 + 3 * √2) / 2), 0]]
+
+def ttpTris : List (Fin 9 × Fin 9 × Fin 9) := [(1, 0, 8), (2, 0, 6), (2, 4, 0), (2, 7, 4), (3, 1, 5), (3, 2, 6),
+  (3, 5, 7), (3, 6, 1), (3, 7, 2), (4, 8, 0), (5, 1, 8), (5, 4, 7), (5, 8, 4), (6, 0, 1)]
+
+noncomputable def gsbQ : ℝ := √(√2 / 2)
+
+/-- The gyroelongated square bipyramid: antiprism `0 … 7`, apexes `8, 9`. -/
+noncomputable def gsb : Fin 10 → Fin 3 → ℝ := ![![√2, 0, gsbQ], ![0, √2, gsbQ], ![-√2, 0, gsbQ], ![0, -√2, gsbQ],
+  ![1, 1, -gsbQ], ![-1, 1, -gsbQ], ![-1, -1, -gsbQ], ![1, -1, -gsbQ], ![0, 0, gsbQ + √2], ![0, 0, -gsbQ - √2]]
+
+def gsbTris : List (Fin 10 × Fin 10 × Fin 10) := [(1, 2, 8), (1, 8, 0), (4, 0, 7), (4, 1, 0), (4, 7, 9), (5, 1, 4),
+  (5, 2, 1), (5, 4, 9), (5, 6, 2), (5, 9, 6), (6, 3, 2), (7, 0, 3), (7, 3, 6), (7, 6, 9), (8, 2, 3), (8, 3, 0)]
+
+/-- every triangle of `T` has all three squared edges `e` -/
+def Equi {n : ℕ} (p : Fin n → Fin 3 → ℝ) (T : List (Fin n × Fin n × Fin n)) (e : ℝ) : Prop :=
+  ∀ x ∈ T, Lift.d2 (p x.1) (p x.2.1) = e ∧ Lift.d2 (p x.2.1) (p x.2.2) = e ∧ Lift.d2 (p x.2.2) (p x.1) = e
 
 end Walls
 
@@ -822,6 +897,73 @@ theorem cells_volume_ne (S : Finset (List (Bool × Fin 6) × Bool × (Fin 3 → 
     (p q : ℕ) (hq : q ≠ 0) :
     volume (⋃ c ∈ S, placeR c.1 '' Families.piece c.2.1 c.2.2) ≠
       p * volume (placeR f₀ '' Families.cube 0) + q * volume (frame (sc a) (sc c) (sc d) '' Families.cube 0) :=
+  sorry
+
+theorem mirror_k {X Y Z : Fin 3 → ℝ} (hd : det3 X Y Z ≠ 0) :
+    (∃ a b : ℝ, mirror X Y Z = a • X + b • Y - Z) ∧ ∀ i j k : ℝ, mirror X Y Z = i • X + j • Y + k • Z → k = -1 :=
+  sorry
+
+theorem platonic_mirror :
+    (∀ w ∈ walls tetraTris, mirror (tetra w.1) (tetra w.2.1) (tetra w.2.2.1) = tetra w.2.2.2) ∧
+    (∀ w ∈ walls octaTris, mirror (octa w.1) (octa w.2.1) (octa w.2.2.1) = octa w.2.2.2) ∧
+    (∀ w ∈ walls cubeTris, mirror (cubeS 1 w.1) (cubeS 1 w.2.1) (cubeS 1 w.2.2.1) = cubeS 1 w.2.2.2) ∧
+    (∀ w ∈ walls jitTris, mirror (jit ((1 + √5) / 2) w.1) (jit ((1 + √5) / 2) w.2.1) (jit ((1 + √5) / 2) w.2.2.1) =
+      jit ((1 + √5) / 2) w.2.2.2) ∧
+    (∀ w ∈ walls dodecaTris, mirror (dodeca w.1) (dodeca w.2.1) (dodeca w.2.2.1) = dodeca w.2.2.2) :=
+  sorry
+
+theorem cuboct_fcc : ∀ t ∈ jitTris, (lat (jit 1 t.1) (jit 1 t.2.1) (jit 1 t.2.2) : Set (Fin 3 → ℝ)) = fcc :=
+  sorry
+
+theorem rd_bcc : ∀ t ∈ cubeTris, (lat (cubeS 2 t.1) (cubeS 2 t.2.1) (cubeS 2 t.2.2) : Set (Fin 3 → ℝ)) = bcc :=
+  sorry
+
+theorem deltahedra_closed : closed tbpTris = true ∧ closed pbpTris = true ∧ closed snubTris = true ∧
+    closed ttpTris = true ∧ closed gsbTris = true :=
+  sorry
+
+theorem deltahedra_walls_count : (walls tbpTris).length = 9 ∧ (walls pbpTris).length = 15 ∧
+    (walls snubTris).length = 18 ∧ (walls ttpTris).length = 21 ∧ (walls gsbTris).length = 24 :=
+  sorry
+
+theorem tbp_every_wall (h : ℝ) : ∀ w ∈ walls tbpTris, Tie (tbp h) w :=
+  sorry
+
+theorem pbp_every_wall : ∀ w ∈ walls pbpTris, (w.2.1 < 5 → Tie pbp w) ∧ (5 ≤ w.2.1 → Break pbp w) :=
+  sorry
+
+theorem pbp_equator_count : ((walls pbpTris).filter (fun w => decide (w.2.1 < 5))).length = 5 :=
+  sorry
+
+theorem snub_root : ∃ t : ℝ, 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0 ∧ 1 / 2 < t ∧ t < 1 :=
+  sorry
+
+theorem snub_every_wall {t : ℝ} (ht : 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0) (h1 : 1 / 2 < t) (h2 : t < 1) :
+    ∀ w ∈ walls snubTris, Break (snub t) w :=
+  sorry
+
+theorem ttp_every_wall : ∀ w ∈ walls ttpTris, Break ttp w :=
+  sorry
+
+theorem gsb_every_wall : ∀ w ∈ walls gsbTris, Break gsb w :=
+  sorry
+
+theorem deltahedra_equilateral {t : ℝ} (ht : 8 * t ^ 3 - 4 * t ^ 2 - 3 * t + 1 = 0) (h1 : 1 / 2 < t) (h2 : t < 1) :
+    Equi (tbp √2) tbpTris 3 ∧ Equi pbp pbpTris ((5 - √5) / 2) ∧ Equi (snub t) snubTris (4 * t ^ 2) ∧
+      Equi ttp ttpTris 12 ∧ Equi gsb gsbTris 4 :=
+  sorry
+
+theorem first_cube_star (f : List (Bool × Fin 6)) :
+    placeR f '' Families.cube 0 =
+      {x | ∃ i : Fin 3, ∃ τ ∈ Set.Icc (0 : ℝ) 1, ∃ u ∈ Families.cube 0, u i = 1 ∧ x = τ • placeR f u} :=
+  sorry
+
+theorem hexecontahedron_corners :
+    {x | ∃ f ∈ faces, ∃ δ : Fin 3 → Bool, δ ≠ (fun _ => false) ∧ x = placeR f (fun i => if δ i then 1 else 0)} =
+      {x | ∃ y ∈ rhex, x = (2 / 3 : ℝ) • y} :=
+  sorry
+
+theorem rhex_card : rhex.ncard = 62 :=
   sorry
 
 end DictoHeptahedra.Networks

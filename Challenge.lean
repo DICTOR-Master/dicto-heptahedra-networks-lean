@@ -19,11 +19,14 @@ Every wall: each parent is a closed surface of oriented triangles (`closed`), an
 `Tie p w`: the lattice continues across `w`; `Break p w`: `w` is a seam both ways. Every wall of the tetrahedron,
 octahedron, cube (`cubeS 1`), rhombic dodecahedron (`cubeS 2`), cuboctahedron (`jit 1`), icosahedron and dodecahedron is
 decided, and every wall for every `t > 1` and every `1 < s < 2`; the sectors of each tied parent share one lattice.
-Why `k = −1`: every wall of the five Platonic parents is a mirror plane (`mirror`), and a mirror image is `a X + b Y − Z`.
+Why `k = −1`: across every wall of the five Platonic parents the far corner of the neighbouring sector is the mirror
+image of this sector's far corner in the plane through the centre and the wall (`mirror`), and a mirror image is
+`a X + b Y − Z`.
 The single lattices: face-centred cubic (`fcc`) at `t = 1`, body-centred cubic (`bcc`) at `s = 2`. The seam table of the
 non-Platonic deltahedra, each a closed surface of equilateral triangles (`Equi`): triangular bipyramid (`tbp h`, every
 wall continues at any height), pentagonal bipyramid (`pbp`, the 5 equator walls continue, the other 10 are seams), snub
-disphenoid (`snub t`, `t` the root of `8 t³ − 4 t² − 3 t + 1` in `(1/2, 1)`), triaugmented triangular prism (`ttp`) and
+disphenoid (`snub t`, `t` any root of `8 t³ − 4 t² − 3 t + 1` in `(1/2, 1)`; one exists, `snub_root`; uniqueness is
+not stated), triaugmented triangular prism (`ttp`) and
 gyroelongated square bipyramid (`gsb`): every wall a seam.
 
 **Families** (Theorem 3). The cut cube grid: each unit cube `cube n` is cut by the plane `x+y+z = n0+n1+n2+3/2` into two
@@ -39,8 +42,9 @@ whose walls all continue and whose faces are lattice bases.
 **Six dimensions** (Theorem 5). The icosahedron's corners `±v k` with `v 0 … v 5` independent over the whole numbers, each
 face `±v a, ±v b, ±v c` with distinct indices, edges of squared length 4 (`d2`). Every point of the network is the
 projection of its lift (`place`, `lift`, `proj`); the projection is one to one on rational points, so two points of the
-network coincide exactly when their lifts do (`incidence`). Each first cube is the cone from the centre over its outer
-rhombi; their corners are exactly the 62 corners of the rhombic hexecontahedron scaled by `2/3` (`orbit`, `rhex`).
+network coincide exactly when their lifts do (`incidence`). Each first cube is the union of the segments from the centre
+to its three outer rhombi; their corners other than the centre are exactly the 62 points of `rhex` scaled by `2/3`
+(`orbit`, `rhex`; that `rhex` is the corner set of the rhombic hexecontahedron is by hand).
 
 With Claude (Anthropic).
 -/
@@ -215,7 +219,8 @@ def latCell (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) : Set (Fin
 def orbit (x : Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
   {y | ∃ (k : Fin 3) (e : Fin 3 → Bool), y = fun i => (if e i then -1 else 1) * x (i + k)}
 
-/-- the 62 corners of the rhombic hexecontahedron: the icosahedron `±v k`, the dodecahedron scaled by `φ²` (cube and
+/-- 62 points, taken by hand as the corners of the rhombic hexecontahedron (no polyhedron of that name is defined): the
+icosahedron `±v k`, the dodecahedron scaled by `φ²` (cube and
 golden-rectangle corners) and the icosidodecahedron scaled by `2` (axis and golden corners) -/
 noncomputable def rhex : Set (Fin 3 → ℝ) := orbit ![0, 1, φ] ∪ (orbit ![φ ^ 2, φ ^ 2, φ ^ 2] ∪ orbit ![0, φ ^ 3, φ]) ∪
   (orbit ![0, 0, 2 * φ] ∪ orbit ![φ, 1, φ ^ 2])
@@ -376,7 +381,8 @@ noncomputable def snubS (t : ℝ) : ℝ := √(t ^ 2 - 1 / 2)
 
 noncomputable def snubR (t : ℝ) : ℝ := snubS t * (8 * t ^ 3 + 4 * t ^ 2 - 3 * t)
 
-/-- The snub disphenoid (for `t` the root of `8 t³ − 4 t² − 3 t + 1` between `1/2` and `1`, edges `2 t`). -/
+/-- The snub disphenoid (for `t` any root of `8 t³ − 4 t² − 3 t + 1` between `1/2` and `1`, edges `2 t`; one exists,
+`snub_root`; uniqueness is not stated). -/
 noncomputable def snub (t : ℝ) : Fin 8 → Fin 3 → ℝ := ![![t, snubR t, 0], ![-t, snubR t, 0], ![0, -snubR t, t],
   ![0, -snubR t, -t], ![1, -snubS t, 0], ![-1, -snubS t, 0], ![0, snubS t, 1], ![0, snubS t, -1]]
 

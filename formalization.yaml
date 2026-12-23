@@ -45,12 +45,14 @@ project:
     the cones, the oblate one across each wall (not a cell of the network); the twenty first cubes meet
     pairwise exactly in what their shared corners span, each central rhombus
     shared with exactly one neighbour, the arrangement of the rhombic
-    hexecontahedron: each first cube is the cone from the centre over its outer rhombi, and their corners are exactly
-    the 62 corners of the rhombic hexecontahedron (scaled by 2/3), checked exactly. At the network's edge length the two rhombohedra have
+    hexecontahedron: each first cube is the cone from the centre over its outer rhombi, and their corners other than the
+    centre are exactly the 62 points of rhex scaled by 2/3, a set equality checked exactly (that rhex is the corner set
+    of the rhombic hexecontahedron is by hand). At the network's edge length the two rhombohedra have
     volumes (8/27)(3 + sqrt 5) and (8/27)(1 + sqrt 5), in ratio phi, and each
     piece has half the prolate volume, so no finite union of pieces meeting
     pairwise in measure zero has the volume of p prolate and q >= 1 oblate
-    rhombohedra. Every wall of the five Platonic parents is a mirror plane through the centre (the reason for k = −1:
+    rhombohedra. Across every wall of the five Platonic parents the far corner of the neighbouring sector is the mirror
+    image of this sector's far corner in the plane through the centre and the wall (the reason for k = −1:
     a mirror image is a X + b Y − Z); the single lattices are the face-centred cubic (t = 1) and body-centred cubic
     (s = 2) lattices. The seam table of the non-Platonic deltahedra, each a closed surface of equilateral triangles: the
     triangular bipyramid continues across all 9 walls at any height; the pentagonal bipyramid across its 5 equator
@@ -98,7 +100,7 @@ sources:
       other way, a combinatorial check), and the seam theorems decide the
       listed walls; neither shows that the triangles bound a convex
       polyhedron, for instance along the whole jitterbug path. Also formalised: every wall of the
-      five Platonic parents is a mirror plane (platonic_mirror, mirror_k: the reason for k = −1), the single lattices
+      five Platonic parents has the far corners as mirror images (platonic_mirror, mirror_k: the reason for k = −1), the single lattices
       are face-centred cubic at t = 1 and body-centred cubic at s = 2 (cuboct_fcc, rd_bcc), the seam table of the
       non-Platonic deltahedra (Table 2), and the corners of the twenty first cubes as those of the rhombic
       hexecontahedron (hexecontahedron_corners, rhex_card, first_cube_star). Not formalised: the
@@ -155,6 +157,15 @@ sources:
     note: "The eighteen smooth Fano 3-polytopes (Theorem 2.5.2 there), cited in Theorem 4; not formalised."
     author_endorsement: "n/a"
 
+related_formalizations:
+  - id: "https://github.com/DICTOR-Master/heptahedra-carbon-cages-lean"
+    relationship: "other"
+    note: >-
+      DICTO's entry for paper #126 (PALOMAR-2026-12-04-000069): the DICTO
+      Heptahedra and the cut cube grid of a cone. piece_is_halfcube here
+      states the #126 piece as the half-cube; no theorem of that entry is
+      imported.
+
 status:
   scope: >-
     Formalised (147 theorems, all compared by Comparator, namespace DictoHeptahedra.Networks, in the order of Challenge.lean):
@@ -205,8 +216,9 @@ fidelity:
     over the whole numbers, the twenty faces as signed index triples, the
     thirty edges as squared lengths; incidence is stated for real points
     of the cones (and for rational points of any cone). (5) The deltahedra of Table 2 are given by explicit corner
-    coordinates and triangle lists (closed, every face equilateral); the snub disphenoid for the root t of
-    8 t³ − 4 t² − 3 t + 1 in (1/2, 1); the rhombic hexecontahedron by its 62 corners.
+    coordinates and triangle lists (closed, every face equilateral); the snub disphenoid for any root t of
+    8 t³ − 4 t² − 3 t + 1 in (1/2, 1) (one exists, snub_root; uniqueness is not stated); the rhombic hexecontahedron by
+    its 62 corners; the triangular bipyramid is equilateral at height √2; convexity of the five solids is not stated.
 
 review:
   status: "self-assessed"
@@ -883,7 +895,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.platonic_mirror"
       module: "Challenge"
       status: "proved"
-      note: "Every wall of the tetrahedron, octahedron, cube, icosahedron (jit φ) and dodecahedron is a mirror plane: the far corner is the mirror image of the near one (exact check over a + b√5, run by the kernel)."
+      note: "Every wall of the tetrahedron, octahedron, cube, icosahedron (jit φ) and dodecahedron has the far corner of the neighbouring sector as the mirror image of this sector's far corner (exact check over a + b√5, run by the kernel)."
     - source: "Theorem 2"
       lean: "DictoHeptahedra.Networks.cuboct_fcc"
       module: "Challenge"
@@ -943,7 +955,7 @@ alignment:
       lean: "DictoHeptahedra.Networks.deltahedra_equilateral"
       module: "Challenge"
       status: "proved"
-      note: "Every face of each of the five solids is equilateral (squared edges 3, (5 − √5)/2, 4 t², 12, 4)."
+      note: "Every face of each of the five solids is equilateral (squared edges 3, (5 − √5)/2, 4 t², 12, 4); the triangular bipyramid at height √2."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.first_cube_star"
       module: "Challenge"
@@ -953,12 +965,12 @@ alignment:
       lean: "DictoHeptahedra.Networks.hexecontahedron_corners"
       module: "Challenge"
       status: "proved"
-      note: "The corners of the twenty first cubes other than the centre are exactly the corners of the rhombic hexecontahedron scaled by 2/3."
+      note: "The corners of the twenty first cubes other than the centre are exactly the 62 points of rhex scaled by 2/3 (rhex as the corner set of the rhombic hexecontahedron: by hand)."
     - source: "Theorem 5"
       lean: "DictoHeptahedra.Networks.rhex_card"
       module: "Challenge"
       status: "proved"
-      note: "The rhombic hexecontahedron's corner set (icosahedron, dodecahedron scaled by φ², icosidodecahedron scaled by 2) has 62 points."
+      note: "The set rhex (icosahedron, dodecahedron scaled by φ², icosidodecahedron scaled by 2; taken by hand as the rhombic hexecontahedron's corner set) has 62 points."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

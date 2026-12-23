@@ -184,7 +184,8 @@ def latCell (f : List (Bool × Fin 6)) (b : Bool) (n : Fin 3 → ℤ) : Set (Fin
 def orbit (x : Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
   {y | ∃ (k : Fin 3) (e : Fin 3 → Bool), y = fun i => (if e i then -1 else 1) * x (i + k)}
 
-/-- the 62 corners of the rhombic hexecontahedron: the icosahedron `±v k`, the dodecahedron scaled by `φ²` (cube and
+/-- 62 points, taken by hand as the corners of the rhombic hexecontahedron (no polyhedron of that name is defined): the
+icosahedron `±v k`, the dodecahedron scaled by `φ²` (cube and
 golden-rectangle corners) and the icosidodecahedron scaled by `2` (axis and golden corners) -/
 noncomputable def rhex : Set (Fin 3 → ℝ) := orbit ![0, 1, φ] ∪ (orbit ![φ ^ 2, φ ^ 2, φ ^ 2] ∪ orbit ![0, φ ^ 3, φ]) ∪
   (orbit ![0, 0, 2 * φ] ∪ orbit ![φ, 1, φ ^ 2])
@@ -345,7 +346,8 @@ noncomputable def snubS (t : ℝ) : ℝ := √(t ^ 2 - 1 / 2)
 
 noncomputable def snubR (t : ℝ) : ℝ := snubS t * (8 * t ^ 3 + 4 * t ^ 2 - 3 * t)
 
-/-- The snub disphenoid (for `t` the root of `8 t³ − 4 t² − 3 t + 1` between `1/2` and `1`, edges `2 t`). -/
+/-- The snub disphenoid (for `t` any root of `8 t³ − 4 t² − 3 t + 1` between `1/2` and `1`, edges `2 t`; one exists,
+`snub_root`; uniqueness is not stated). -/
 noncomputable def snub (t : ℝ) : Fin 8 → Fin 3 → ℝ := ![![t, snubR t, 0], ![-t, snubR t, 0], ![0, -snubR t, t],
   ![0, -snubR t, -t], ![1, -snubS t, 0], ![-1, -snubS t, 0], ![0, snubS t, 1], ![0, snubS t, -1]]
 
